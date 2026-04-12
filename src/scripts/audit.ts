@@ -1,4 +1,4 @@
-import type { RuleData, FixableBy } from "../types.js";
+import type { RuleData, RuleSet, FixableBy } from "../types.js";
 import { plugins } from "../index.js";
 import type { RuleMeta } from "./plugin-loaders.js";
 import { pluginLoaders } from "./plugin-loaders.js";
@@ -17,20 +17,20 @@ type SyncableFields = Pick<
   | "fixable"
   | "hasSuggestions"
   | "requiresTypeChecking"
-  | "recommended"
+  | "belongsToSet"
   | "docs"
 >;
 
-function normalizeRecommended(
-  raw: unknown,
-): boolean | "strict" | "stylistic" {
-  if (raw === true || raw === "recommended") return true;
+function normalizeSet(raw: unknown): RuleSet | null {
+  if (raw === true || raw === "recommended") return "recommended";
   if (raw === "strict") return "strict";
   if (raw === "stylistic") return "stylistic";
   if (typeof raw === "object" && raw !== null && "recommended" in raw) {
-    return !!(raw as { recommended?: boolean }).recommended;
+    return (raw as { recommended?: boolean }).recommended
+      ? "recommended"
+      : null;
   }
-  return false;
+  return null;
 }
 
 function extractReplacedBy(meta: RuleMeta): string[] {
@@ -60,7 +60,7 @@ function normalize(meta: RuleMeta): SyncableFields {
     fixable: (meta.fixable as FixableBy) ?? null,
     hasSuggestions: !!meta.hasSuggestions,
     requiresTypeChecking: !!meta.docs?.requiresTypeChecking,
-    recommended: normalizeRecommended(meta.docs?.recommended),
+    belongsToSet: normalizeSet(meta.docs?.recommended),
     docs: meta.docs?.url ?? "",
   };
 }
@@ -98,7 +98,7 @@ const SYNCABLE_KEYS: (keyof SyncableFields)[] = [
   "fixable",
   "hasSuggestions",
   "requiresTypeChecking",
-  "recommended",
+  "belongsToSet",
   "docs",
 ];
 

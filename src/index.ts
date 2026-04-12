@@ -1,6 +1,7 @@
-export { tags } from "./types.js";
+export { tags, sets } from "./types.js";
 export type {
   RuleTag,
+  RuleSet,
   Complexity,
   Usefulness,
   Controversiness,

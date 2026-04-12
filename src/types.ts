@@ -55,6 +55,15 @@ export type Usefulness = 1 | 2 | 3 | 4 | 5;
 /** 1 = universally agreed, 5 = highly debated */
 export type Controversiness = 1 | 2 | 3 | 4 | 5;
 
+/** Enum-like set objects for plugin config sets (recommended, strict, etc.). */
+export const sets = {
+  recommended: "recommended",
+  strict: "strict",
+  stylistic: "stylistic",
+} as const;
+
+export type RuleSet = (typeof sets)[keyof typeof sets];
+
 export type RuleType = "problem" | "suggestion" | "layout";
 
 export type RuleSeverity = "off" | "warn" | "error";
@@ -62,20 +71,23 @@ export type RuleSeverity = "off" | "warn" | "error";
 export type FixableBy = "code" | "whitespace" | null;
 
 export interface RuleData {
+  // --- Syncable fields (auto-populated from plugin meta) ---
   name: string;
   description: string;
-  tags: RuleTag[];
   type: RuleType;
   deprecated: boolean;
   replacedBy: string[];
   fixable: FixableBy;
   hasSuggestions: boolean;
   requiresTypeChecking: boolean;
+  belongsToSet: RuleSet | null;
+  docs: string;
+
+  // --- Curated fields (nullable until human-reviewed) ---
+  tags: RuleTag[];
   complexity: Complexity | null;
   usefulness: Usefulness | null;
   controversiness: Controversiness | null;
-  recommended: boolean | "strict" | "stylistic";
-  docs: string;
 }
 
 export interface ConfigData {

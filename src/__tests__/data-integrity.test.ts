@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { plugins, relationships, tags } from "../index.js";
+import { plugins, relationships, tags, sets } from "../index.js";
 import type {
   RuleType,
   RelationshipType,
@@ -112,9 +112,9 @@ describe("plugin data", () => {
             expect(Array.isArray(rule.replacedBy)).toBe(true);
           });
 
-          it("should have a valid recommended value", () => {
-            expect([true, false, "strict", "stylistic"]).toContain(
-              rule.recommended,
+          it("should have a valid belongsToSet value", () => {
+            expect([null, ...Object.values(sets)]).toContain(
+              rule.belongsToSet,
             );
           });
 
