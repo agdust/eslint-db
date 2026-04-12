@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "eqeqeq",
   description: "Require the use of `===` and `!==`",
-  category: "best-practices",
+  tags: [tags.type.bestPractice],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

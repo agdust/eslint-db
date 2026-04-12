@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-unused-vars",
   description: "Disallow unused variables",
-  category: "variables",
+  tags: [tags.type.error, tags.scope.typescript, tags.feature.variable],
   type: "problem",
   deprecated: false,
   replacedBy: [],

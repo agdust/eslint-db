@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "strict-boolean-expressions",
   description: "Disallow certain types in boolean expressions",
-  category: "typescript",
+  tags: [tags.type.bestPractice, tags.scope.typescript],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

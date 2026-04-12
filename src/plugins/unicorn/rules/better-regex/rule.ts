@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "better-regex",
   description: "Improve regexes by making them shorter, consistent, and safer.",
-  category: "regexp",
+  tags: [tags.type.bestPractice, tags.feature.regex],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-template",
   description: "Require template literals instead of string concatenation",
-  category: "es6",
+  tags: [tags.type.style, tags.feature.string],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

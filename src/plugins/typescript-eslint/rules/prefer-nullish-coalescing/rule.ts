@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-nullish-coalescing",
   description: "Enforce using the nullish coalescing operator instead of logical assignments or chaining",
-  category: "typescript",
+  tags: [tags.type.bestPractice, tags.scope.typescript],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

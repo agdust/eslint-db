@@ -1,27 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { plugins, relationships } from "../index.js";
+import { plugins, relationships, tags } from "../index.js";
 import type {
-  RuleCategory,
   RuleType,
   RelationshipType,
 } from "../types.js";
 
-const validCategories: RuleCategory[] = [
-  "possible-errors",
-  "best-practices",
-  "style",
-  "es6",
-  "variables",
-  "performance",
-  "security",
-  "accessibility",
-  "typescript",
-  "react",
-  "vue",
-  "node",
-  "imports",
-  "regexp",
-  "other",
+const validTags = [
+  ...Object.values(tags.type),
+  ...Object.values(tags.scope),
+  ...Object.values(tags.feature),
 ];
 
 const validRuleTypes: RuleType[] = ["problem", "suggestion", "layout"];
@@ -76,24 +63,33 @@ describe("plugin data", () => {
             expect(rule.description).toBeTruthy();
           });
 
-          it("should have a valid category", () => {
-            expect(validCategories).toContain(rule.category);
+          it("should have valid tags", () => {
+            expect(Array.isArray(rule.tags)).toBe(true);
+            for (const tag of rule.tags) {
+              expect(validTags).toContain(tag);
+            }
           });
 
           it("should have a valid type", () => {
             expect(validRuleTypes).toContain(rule.type);
           });
 
-          it("should have a valid complexity score", () => {
-            expect(validScores).toContain(rule.complexity);
+          it("should have a valid complexity score or null", () => {
+            if (rule.complexity !== null) {
+              expect(validScores).toContain(rule.complexity);
+            }
           });
 
-          it("should have a valid usefulness score", () => {
-            expect(validScores).toContain(rule.usefulness);
+          it("should have a valid usefulness score or null", () => {
+            if (rule.usefulness !== null) {
+              expect(validScores).toContain(rule.usefulness);
+            }
           });
 
-          it("should have a valid controversiness score", () => {
-            expect(validScores).toContain(rule.controversiness);
+          it("should have a valid controversiness score or null", () => {
+            if (rule.controversiness !== null) {
+              expect(validScores).toContain(rule.controversiness);
+            }
           });
 
           it("should have a valid fixable value", () => {

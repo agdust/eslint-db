@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-number-properties",
   description: "Prefer `Number` static properties over global ones.",
-  category: "best-practices",
+  tags: [tags.type.bestPractice, tags.feature.number],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

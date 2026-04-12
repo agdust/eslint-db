@@ -1,5 +1,6 @@
+export { tags } from "./types.js";
 export type {
-  RuleCategory,
+  RuleTag,
   Complexity,
   Usefulness,
   Controversiness,

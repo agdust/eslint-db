@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-debugger",
   description: "Disallow the use of `debugger`",
-  category: "possible-errors",
+  tags: [tags.type.error],
   type: "problem",
   deprecated: false,
   replacedBy: [],

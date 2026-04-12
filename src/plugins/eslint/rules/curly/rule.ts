@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "curly",
   description: "Enforce consistent brace style for all control statements",
-  category: "best-practices",
+  tags: [tags.type.style],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

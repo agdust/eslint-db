@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "filename-case",
   description: "Enforce a case style for filenames.",
-  category: "style",
+  tags: [tags.type.naming],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

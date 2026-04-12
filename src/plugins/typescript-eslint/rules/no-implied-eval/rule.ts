@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-implied-eval",
   description: "Disallow the use of `eval()`-like functions",
-  category: "security",
+  tags: [tags.type.security, tags.scope.typescript],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

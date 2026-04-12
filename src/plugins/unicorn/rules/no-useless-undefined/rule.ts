@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-useless-undefined",
   description: "Disallow useless `undefined`.",
-  category: "style",
+  tags: [tags.type.style],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

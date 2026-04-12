@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-empty",
   description: "Disallow empty block statements",
-  category: "possible-errors",
+  tags: [tags.type.error],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

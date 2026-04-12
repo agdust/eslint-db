@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-node-protocol",
   description: "Prefer using the `node:` protocol when importing Node.js builtin modules.",
-  category: "imports",
+  tags: [tags.type.bestPractice, tags.scope.node, tags.feature.import],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

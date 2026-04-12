@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-const",
   description: "Require `const` declarations for variables that are never reassigned after declared",
-  category: "es6",
+  tags: [tags.type.bestPractice, tags.feature.variable],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-else-return",
   description: "Disallow `else` blocks after `return` statements in `if` statements",
-  category: "best-practices",
+  tags: [tags.type.bestPractice],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

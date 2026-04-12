@@ -1,19 +1,50 @@
-export type RuleCategory =
-  | "possible-errors"
-  | "best-practices"
-  | "style"
-  | "es6"
-  | "variables"
-  | "performance"
-  | "security"
-  | "accessibility"
-  | "typescript"
-  | "react"
-  | "vue"
-  | "node"
-  | "imports"
-  | "regexp"
-  | "other";
+/** Enum-like tag objects to avoid typos in rule data. */
+export const tags = {
+  /** type: — what kind of problem does it address? */
+  type: {
+    error: "type:error",
+    bestPractice: "type:best-practice",
+    style: "type:style",
+    naming: "type:naming",
+    performance: "type:performance",
+    security: "type:security",
+    a11y: "type:a11y",
+  },
+  /** scope: — what ecosystem/runtime does it apply to? */
+  scope: {
+    typescript: "scope:typescript",
+    react: "scope:react",
+    vue: "scope:vue",
+    svelte: "scope:svelte",
+    astro: "scope:astro",
+    node: "scope:node",
+    browser: "scope:browser",
+  },
+  /** feature: — what code area does it address? */
+  feature: {
+    variable: "feature:variable",
+    import: "feature:import",
+    async: "feature:async",
+    regex: "feature:regex",
+    type: "feature:type",
+    dom: "feature:dom",
+    testing: "feature:testing",
+    class: "feature:class",
+    function: "feature:function",
+    module: "feature:module",
+    array: "feature:array",
+    object: "feature:object",
+    string: "feature:string",
+    number: "feature:number",
+    errorHandling: "feature:error-handling",
+  },
+} as const;
+
+type TagValues<T> = T[keyof T];
+export type RuleTag =
+  | TagValues<typeof tags.type>
+  | TagValues<typeof tags.scope>
+  | TagValues<typeof tags.feature>;
 
 /** 1 = trivial, 5 = very complex */
 export type Complexity = 1 | 2 | 3 | 4 | 5;
@@ -33,16 +64,16 @@ export type FixableBy = "code" | "whitespace" | null;
 export interface RuleData {
   name: string;
   description: string;
-  category: RuleCategory;
+  tags: RuleTag[];
   type: RuleType;
   deprecated: boolean;
   replacedBy: string[];
   fixable: FixableBy;
   hasSuggestions: boolean;
   requiresTypeChecking: boolean;
-  complexity: Complexity;
-  usefulness: Usefulness;
-  controversiness: Controversiness;
+  complexity: Complexity | null;
+  usefulness: Usefulness | null;
+  controversiness: Controversiness | null;
   recommended: boolean | "strict" | "stylistic";
   docs: string;
 }

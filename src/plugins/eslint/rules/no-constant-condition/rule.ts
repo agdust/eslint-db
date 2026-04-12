@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-constant-condition",
   description: "Disallow constant expressions in conditions",
-  category: "possible-errors",
+  tags: [tags.type.error],
   type: "problem",
   deprecated: false,
   replacedBy: [],

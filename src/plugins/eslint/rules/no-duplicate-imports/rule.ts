@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-duplicate-imports",
   description: "Disallow duplicate module imports",
-  category: "imports",
+  tags: [tags.type.error, tags.feature.import],
   type: "problem",
   deprecated: false,
   replacedBy: [],

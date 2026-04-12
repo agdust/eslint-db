@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-console",
   description: "Disallow the use of `console`",
-  category: "best-practices",
+  tags: [tags.type.bestPractice],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

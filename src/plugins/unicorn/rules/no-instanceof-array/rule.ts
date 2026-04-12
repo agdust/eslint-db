@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-instanceof-array",
   description: "Replaced by `unicorn/no-instanceof-builtins` which covers more cases.",
-  category: "possible-errors",
+  tags: [tags.type.error, tags.feature.array],
   type: "suggestion",
   deprecated: true,
   replacedBy: [],

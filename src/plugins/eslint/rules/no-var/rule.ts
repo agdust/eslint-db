@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-var",
   description: "Require `let` or `const` instead of `var`",
-  category: "es6",
+  tags: [tags.type.bestPractice, tags.feature.variable],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-explicit-any",
   description: "Disallow the `any` type",
-  category: "typescript",
+  tags: [tags.type.bestPractice, tags.scope.typescript, tags.feature.type],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

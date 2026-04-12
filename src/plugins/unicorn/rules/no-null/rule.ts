@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-null",
   description: "Disallow the use of the `null` literal.",
-  category: "style",
+  tags: [tags.type.style],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],

@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "error-message",
   description: "Enforce passing a `message` value when creating a built-in error.",
-  category: "best-practices",
+  tags: [tags.type.bestPractice, tags.feature.errorHandling],
   type: "problem",
   deprecated: false,
   replacedBy: [],

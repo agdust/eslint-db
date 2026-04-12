@@ -1,9 +1,10 @@
 import type { RuleData } from "../../../../types.js";
+import { tags } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-shadow",
   description: "Disallow variable declarations from shadowing variables declared in the outer scope",
-  category: "variables",
+  tags: [tags.type.error, tags.scope.typescript, tags.feature.variable],
   type: "suggestion",
   deprecated: false,
   replacedBy: [],
