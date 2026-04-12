@@ -14,10 +14,13 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "audit": "tsx src/scripts/audit.ts"
   },
   "devDependencies": {
     "eslint": "^9.0.0",
+    "eslint-plugin-unicorn": "^58.0.0",
+    "tsx": "^4.0.0",
     "typescript": "^5.7.0",
     "typescript-eslint": "^8.0.0",
     "vitest": "^3.0.0"

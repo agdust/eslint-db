@@ -13,15 +13,15 @@ export type {
   RuleRelationship,
 } from "./types.js";
 
-export { eslint } from "./plugins/eslint.js";
-export { typescriptEslint } from "./plugins/typescript-eslint.js";
-export { unicorn } from "./plugins/unicorn.js";
+export { eslint } from "./plugins/eslint/index.js";
+export { typescriptEslint } from "./plugins/typescript-eslint/index.js";
+export { unicorn } from "./plugins/unicorn/index.js";
 export { relationships } from "./relationships.js";
 
 import type { PluginData } from "./types.js";
-import { eslint } from "./plugins/eslint.js";
-import { typescriptEslint } from "./plugins/typescript-eslint.js";
-import { unicorn } from "./plugins/unicorn.js";
+import { eslint } from "./plugins/eslint/index.js";
+import { typescriptEslint } from "./plugins/typescript-eslint/index.js";
+import { unicorn } from "./plugins/unicorn/index.js";
 
 export const plugins: Record<string, PluginData> = {
   eslint,

@@ -1,0 +1,18 @@
+import type { RuleData } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "prefer-node-protocol",
+  description: "Prefer using the node: protocol when importing Node.js builtin modules",
+  category: "imports",
+  type: "suggestion",
+  deprecated: false,
+  replacedBy: [],
+  fixable: "code",
+  hasSuggestions: false,
+  requiresTypeChecking: false,
+  complexity: 1,
+  usefulness: 4,
+  controversiness: 1,
+  recommended: true,
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-node-protocol.md",
+};
