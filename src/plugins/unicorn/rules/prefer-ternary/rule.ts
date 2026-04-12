@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-ternary",
-  description: "Prefer ternary expressions over simple if-else statements",
+  description: "Prefer ternary expressions over simple `if-else` statements.",
   category: "style",
   type: "suggestion",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 2,
   controversiness: 5,
   recommended: true,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-ternary.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/prefer-ternary.md",
 };

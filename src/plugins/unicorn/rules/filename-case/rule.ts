@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "filename-case",
-  description: "Enforce a case style for filenames",
+  description: "Enforce a case style for filenames.",
   category: "style",
   type: "suggestion",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 3,
   controversiness: 3,
   recommended: true,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/filename-case.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/filename-case.md",
 };

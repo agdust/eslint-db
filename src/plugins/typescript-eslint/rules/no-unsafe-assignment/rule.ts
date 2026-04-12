@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-unsafe-assignment",
-  description: "Disallow assigning a value with type any to variables and properties",
+  description: "Disallow assigning a value with type `any` to variables and properties",
   category: "typescript",
   type: "problem",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 4,
   controversiness: 2,
   recommended: true,
-  docs: "https://typescript-eslint.io/rules/no-unsafe-assignment/",
+  docs: "https://typescript-eslint.io/rules/no-unsafe-assignment",
 };

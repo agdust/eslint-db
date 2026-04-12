@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-array-flat-map",
-  description: "Prefer Array#flatMap over Array#map followed by Array#flat",
+  description: "Prefer `.flatMap(…)` over `.map(…).flat()`.",
   category: "best-practices",
   type: "suggestion",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 3,
   controversiness: 1,
   recommended: true,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-array-flat-map.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/prefer-array-flat-map.md",
 };

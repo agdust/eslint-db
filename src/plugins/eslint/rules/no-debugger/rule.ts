@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-debugger",
-  description: "Disallow the use of debugger",
+  description: "Disallow the use of `debugger`",
   category: "possible-errors",
   type: "problem",
   deprecated: false,

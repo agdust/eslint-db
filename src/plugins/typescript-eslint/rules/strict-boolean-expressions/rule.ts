@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 3,
   controversiness: 4,
   recommended: false,
-  docs: "https://typescript-eslint.io/rules/strict-boolean-expressions/",
+  docs: "https://typescript-eslint.io/rules/strict-boolean-expressions",
 };

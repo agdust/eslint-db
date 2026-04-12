@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "error-message",
-  description: "Enforce passing a message value when creating a built-in error",
+  description: "Enforce passing a `message` value when creating a built-in error.",
   category: "best-practices",
   type: "problem",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 4,
   controversiness: 1,
   recommended: true,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/error-message.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/error-message.md",
 };

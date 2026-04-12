@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-number-properties",
-  description: "Prefer Number static properties over global ones",
+  description: "Prefer `Number` static properties over global ones.",
   category: "best-practices",
   type: "suggestion",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 3,
   controversiness: 1,
   recommended: true,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-number-properties.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/prefer-number-properties.md",
 };

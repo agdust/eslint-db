@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-undef",
-  description: "Disallow the use of undeclared variables",
+  description: "Disallow the use of undeclared variables unless mentioned in `/*global */` comments",
   category: "variables",
   type: "problem",
   deprecated: false,

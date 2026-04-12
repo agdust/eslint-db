@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 5,
   controversiness: 1,
   recommended: true,
-  docs: "https://typescript-eslint.io/rules/no-floating-promises/",
+  docs: "https://typescript-eslint.io/rules/no-floating-promises",
 };

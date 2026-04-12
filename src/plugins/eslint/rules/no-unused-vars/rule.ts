@@ -8,7 +8,7 @@ export const rule: RuleData = {
   deprecated: false,
   replacedBy: [],
   fixable: null,
-  hasSuggestions: false,
+  hasSuggestions: true,
   requiresTypeChecking: false,
   complexity: 2,
   usefulness: 5,

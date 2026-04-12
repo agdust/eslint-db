@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-console",
-  description: "Disallow the use of console",
+  description: "Disallow the use of `console`",
   category: "best-practices",
   type: "suggestion",
   deprecated: false,

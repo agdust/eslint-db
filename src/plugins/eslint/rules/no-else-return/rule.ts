@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-else-return",
-  description: "Disallow else blocks after return statements in if statements",
+  description: "Disallow `else` blocks after `return` statements in `if` statements",
   category: "best-practices",
   type: "suggestion",
   deprecated: false,

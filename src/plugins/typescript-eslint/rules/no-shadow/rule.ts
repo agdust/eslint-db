@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-shadow",
-  description: "Disallow variable declarations from shadowing variables declared in the outer scope (TypeScript-aware)",
+  description: "Disallow variable declarations from shadowing variables declared in the outer scope",
   category: "variables",
   type: "suggestion",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 4,
   controversiness: 2,
   recommended: false,
-  docs: "https://typescript-eslint.io/rules/no-shadow/",
+  docs: "https://typescript-eslint.io/rules/no-shadow",
 };

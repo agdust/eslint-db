@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-eval",
-  description: "Disallow the use of eval()",
+  description: "Disallow the use of `eval()`",
   category: "security",
   type: "suggestion",
   deprecated: false,

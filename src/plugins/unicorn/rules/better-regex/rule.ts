@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "better-regex",
-  description: "Improve regexes by making them shorter, consistent, and safer",
+  description: "Improve regexes by making them shorter, consistent, and safer.",
   category: "regexp",
   type: "suggestion",
   deprecated: false,
@@ -13,6 +13,6 @@ export const rule: RuleData = {
   complexity: 3,
   usefulness: 3,
   controversiness: 1,
-  recommended: true,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/better-regex.md",
+  recommended: false,
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/better-regex.md",
 };

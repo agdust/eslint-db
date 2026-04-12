@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 4,
   controversiness: 2,
   recommended: false,
-  docs: "https://typescript-eslint.io/rules/consistent-type-imports/",
+  docs: "https://typescript-eslint.io/rules/consistent-type-imports",
 };

@@ -2,7 +2,7 @@ import type { RuleData } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-unsafe-call",
-  description: "Disallow calling a value with type any",
+  description: "Disallow calling a value with type `any`",
   category: "typescript",
   type: "problem",
   deprecated: false,
@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 4,
   controversiness: 2,
   recommended: true,
-  docs: "https://typescript-eslint.io/rules/no-unsafe-call/",
+  docs: "https://typescript-eslint.io/rules/no-unsafe-call",
 };

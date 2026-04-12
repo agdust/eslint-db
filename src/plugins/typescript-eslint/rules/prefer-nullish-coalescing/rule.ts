@@ -14,5 +14,5 @@ export const rule: RuleData = {
   usefulness: 4,
   controversiness: 2,
   recommended: "stylistic",
-  docs: "https://typescript-eslint.io/rules/prefer-nullish-coalescing/",
+  docs: "https://typescript-eslint.io/rules/prefer-nullish-coalescing",
 };
