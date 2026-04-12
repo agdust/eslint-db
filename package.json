@@ -1,7 +1,12 @@
 {
   "name": "eslint-db",
   "version": "0.1.0",
+  "author": "Mikhail Nekrytov",
   "description": "A typed catalogue of ESLint plugins, rules, configs, and relationships",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agdust/eslint-db"
+  },
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
