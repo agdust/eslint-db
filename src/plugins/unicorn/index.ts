@@ -20,6 +20,7 @@ export const unicorn: PluginData = {
     "More than 100 powerful ESLint rules for cleaner, more readable JavaScript",
   url: "https://github.com/sindresorhus/eslint-plugin-unicorn",
   npmUrl: "https://www.npmjs.com/package/eslint-plugin-unicorn",
+  verifiedVersion: "58.0.0",
   rules: {
     [noArrayForEach.name]: noArrayForEach,
     [noNull.name]: noNull,

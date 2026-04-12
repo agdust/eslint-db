@@ -102,6 +102,7 @@ export interface PluginData {
   description: string;
   url: string;
   npmUrl: string;
+  verifiedVersion: string;
   rules: Record<string, RuleData>;
   configs: Record<string, ConfigData>;
 }

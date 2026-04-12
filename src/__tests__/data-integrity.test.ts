@@ -41,6 +41,8 @@ describe("plugin data", () => {
         expect(plugin.description).toBeTruthy();
         expect(plugin.url).toMatch(/^https?:\/\//);
         expect(plugin.npmUrl).toMatch(/^https:\/\/www\.npmjs\.com\/package\//);
+        expect(plugin.verifiedVersion).toBeTruthy();
+        expect(plugin.verifiedVersion).toMatch(/^\d+\.\d+\.\d+/);
       });
 
       it("should have at least one rule", () => {

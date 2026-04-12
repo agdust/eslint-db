@@ -24,6 +24,7 @@ export const eslint: PluginData = {
   description: "ESLint core rules",
   url: "https://eslint.org/docs/latest/rules/",
   npmUrl: "https://www.npmjs.com/package/eslint",
+  verifiedVersion: "9.39.4",
   rules: {
     [noConsole.name]: noConsole,
     [noDebugger.name]: noDebugger,
