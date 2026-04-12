@@ -28,3 +28,7 @@ TypeScript source in `src/`, compiled to `dist/`. ES module output.
 - ESM package (`"type": "module"`)
 - Test framework: **Vitest**
 - When adding a new plugin: create a file in `src/plugins/`, export it from `src/index.ts`
+
+## Restrictions
+
+DO NOT perform any git operations ever. Never commit anything, only edit files.
