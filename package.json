@@ -2,15 +2,28 @@
   "name": "eslint-db",
   "version": "0.1.0",
   "description": "A typed catalogue of ESLint plugins, rules, configs, and relationships",
+  "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
   },
+  "keywords": [
+    "eslint",
+    "eslint-rules",
+    "eslint-config",
+    "eslint-database",
+    "linting",
+    "typescript-eslint",
+    "flat-config"
+  ],
   "scripts": {
     "build": "tsc",
     "test": "vitest run",

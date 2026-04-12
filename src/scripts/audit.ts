@@ -264,14 +264,11 @@ async function main(): Promise<void> {
 
   printReport(audits);
 
-  const hasDifferences = audits.some(
-    (a) =>
-      a.newRules.length > 0 ||
-      a.removedRules.length > 0 ||
-      a.drifted.length > 0,
+  const hasProblems = audits.some(
+    (a) => a.removedRules.length > 0 || a.drifted.length > 0,
   );
 
-  process.exit(hasDifferences ? 1 : 0);
+  process.exit(hasProblems ? 1 : 0);
 }
 
 main();
