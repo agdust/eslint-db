@@ -1,0 +1,22 @@
+import type { RuleData } from "../../../../types.js";
+import { eslintTypes } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "prefer-named-capture-group",
+  description: "Enforce using named capture group in regular expression",
+  eslintType: eslintTypes.suggestion,
+  isDeprecated: false,
+  replacedBy: [],
+  hasAutoFix: false,
+  hasSuggestions: true,
+  requiresTypeChecking: false,
+  belongsToSet: null,
+  docs: "https://eslint.org/docs/latest/rules/prefer-named-capture-group",
+  tags: [],
+  rates: {
+    complexity: null,
+    usefulness: null,
+    controversiness: null,
+    universality: null,
+  },
+};

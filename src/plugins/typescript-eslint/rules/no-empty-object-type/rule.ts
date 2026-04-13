@@ -1,0 +1,22 @@
+import type { RuleData } from "../../../../types.js";
+import { sets, eslintTypes } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "no-empty-object-type",
+  description: "Disallow accidentally using the \"empty object\" type",
+  eslintType: eslintTypes.suggestion,
+  isDeprecated: false,
+  replacedBy: [],
+  hasAutoFix: false,
+  hasSuggestions: true,
+  requiresTypeChecking: false,
+  belongsToSet: sets.recommended,
+  docs: "https://typescript-eslint.io/rules/no-empty-object-type",
+  tags: [],
+  rates: {
+    complexity: null,
+    usefulness: null,
+    controversiness: null,
+    universality: null,
+  },
+};

@@ -1,0 +1,22 @@
+import type { RuleData } from "../../../../types.js";
+import { sets, eslintTypes } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "prefer-return-this-type",
+  description: "Enforce that `this` is used when only `this` type is returned",
+  eslintType: eslintTypes.suggestion,
+  isDeprecated: false,
+  replacedBy: [],
+  hasAutoFix: true,
+  hasSuggestions: false,
+  requiresTypeChecking: true,
+  belongsToSet: sets.strict,
+  docs: "https://typescript-eslint.io/rules/prefer-return-this-type",
+  tags: [],
+  rates: {
+    complexity: null,
+    usefulness: null,
+    controversiness: null,
+    universality: null,
+  },
+};

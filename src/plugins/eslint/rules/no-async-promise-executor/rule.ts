@@ -1,0 +1,22 @@
+import type { RuleData } from "../../../../types.js";
+import { sets, eslintTypes } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "no-async-promise-executor",
+  description: "Disallow using an async function as a Promise executor",
+  eslintType: eslintTypes.problem,
+  isDeprecated: false,
+  replacedBy: [],
+  hasAutoFix: false,
+  hasSuggestions: false,
+  requiresTypeChecking: false,
+  belongsToSet: sets.recommended,
+  docs: "https://eslint.org/docs/latest/rules/no-async-promise-executor",
+  tags: [],
+  rates: {
+    complexity: null,
+    usefulness: null,
+    controversiness: null,
+    universality: null,
+  },
+};
