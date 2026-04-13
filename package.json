@@ -34,7 +34,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "audit": "tsx src/scripts/audit.ts"
+    "audit": "tsx src/scripts/audit.ts",
+    "generate": "tsx src/scripts/generate.ts"
   },
   "devDependencies": {
     "eslint": "^9.0.0",
