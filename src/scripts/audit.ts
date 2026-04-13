@@ -1,8 +1,18 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { RuleData } from "../types.js";
 import { plugins } from "../index.js";
 import type { RuleMeta } from "./plugin-loaders.js";
 import { pluginLoaders } from "./plugin-loaders.js";
 import { normalize, type SyncableFields } from "./normalize.js";
+
+// ---------------------------------------------------------------------------
+// Argument parsing
+// ---------------------------------------------------------------------------
+
+const args = new Set(process.argv.slice(2));
+const fixMode = args.has("--fix");
+const jsonMode = args.has("--json");
 
 // ---------------------------------------------------------------------------
 // Diff logic
@@ -27,6 +37,7 @@ interface PluginAudit {
   removedRules: string[];
   drifted: RuleDiff[];
   matched: number;
+  fixed: number;
 }
 
 const SYNCABLE_KEYS: (keyof SyncableFields)[] = [
@@ -62,6 +73,119 @@ function diffRule(dbRule: RuleData, pluginFields: SyncableFields): FieldDiff[] {
 }
 
 // ---------------------------------------------------------------------------
+// Fix logic
+// ---------------------------------------------------------------------------
+
+/** "@typescript-eslint" → "typescript-eslint", "eslint" → "eslint" */
+function pluginDirName(key: string): string {
+  return key.replace(/^@/, "");
+}
+
+/** Serialize a syncable field value as it should appear in rule.ts source code. */
+function fieldToSource(field: string, value: unknown): string {
+  switch (field) {
+    case "eslintType":
+      return `eslintTypes.${value}`;
+    case "belongsToSet":
+      return value === null ? "null" : `sets.${value}`;
+    case "description":
+    case "docs":
+      return JSON.stringify(value);
+    case "replacedBy":
+      if (Array.isArray(value) && value.length === 0) return "[]";
+      return `[${(value as string[]).map((r) => JSON.stringify(r)).join(", ")}]`;
+    default:
+      // booleans: isDeprecated, hasAutoFix, hasSuggestions, requiresTypeChecking
+      return String(value);
+  }
+}
+
+function fixRuleFile(filePath: string, diffs: FieldDiff[]): boolean {
+  if (!fs.existsSync(filePath)) return false;
+
+  let content = fs.readFileSync(filePath, "utf-8");
+
+  for (const diff of diffs) {
+    const sourceValue = fieldToSource(diff.field, diff.plugin);
+    // Match the field line: `  fieldName: <value>,`
+    // The value can span simple expressions like `eslintTypes.problem`, `sets.recommended`,
+    // `"some string"`, `true`, `false`, `null`, `[]`, or `["a", "b"]`.
+    const fieldRegex = new RegExp(
+      `^(\\s+${diff.field}:\\s*)(.+?)(,\\s*)$`,
+      "m",
+    );
+    const match = content.match(fieldRegex);
+    if (match) {
+      content = content.replace(fieldRegex, `$1${sourceValue}$3`);
+    }
+  }
+
+  // Handle `sets` import: ensure it's present if belongsToSet is non-null,
+  // or absent if belongsToSet is null.
+  const belongsToSetDiff = diffs.find((d) => d.field === "belongsToSet");
+  if (belongsToSetDiff) {
+    const needsSets = belongsToSetDiff.plugin !== null;
+    const hasSetsImport = /\bsets\b/.test(
+      (content.match(/^import \{[^}]+\} from ".*types\.js";$/m) ?? [""])[0],
+    );
+
+    if (needsSets && !hasSetsImport) {
+      // Add `sets` to the value import line
+      content = content.replace(
+        /^(import \{)(.*?)(\} from ".*types\.js";)$/m,
+        (_, prefix: string, middle: string, suffix: string) => {
+          const imports = middle
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+          imports.push("sets");
+          imports.sort();
+          return `${prefix} ${imports.join(", ")} ${suffix}`;
+        },
+      );
+    } else if (!needsSets && hasSetsImport) {
+      // Remove `sets` from the value import line
+      content = content.replace(
+        /^(import \{)(.*?)(\} from ".*types\.js";)$/m,
+        (_, prefix: string, middle: string, suffix: string) => {
+          const imports = middle
+            .split(",")
+            .map((s) => s.trim())
+            .filter((s) => s !== "sets");
+          return `${prefix} ${imports.join(", ")} ${suffix}`;
+        },
+      );
+    }
+  }
+
+  fs.writeFileSync(filePath, content);
+  return true;
+}
+
+function fixDriftedRules(
+  pluginKey: string,
+  driftedRules: RuleDiff[],
+): number {
+  const dirName = pluginDirName(pluginKey);
+  let fixed = 0;
+
+  for (const rule of driftedRules) {
+    const filePath = path.resolve(
+      "src/plugins",
+      dirName,
+      "rules",
+      rule.name,
+      "rule.ts",
+    );
+    if (fixRuleFile(filePath, rule.diffs)) {
+      fixed++;
+    }
+  }
+
+  return fixed;
+}
+
+// ---------------------------------------------------------------------------
 // Report output
 // ---------------------------------------------------------------------------
 
@@ -93,7 +217,10 @@ function printReport(audits: PluginAudit[]): void {
     }
 
     if (audit.drifted.length > 0) {
-      console.log(`  METADATA DRIFT (${audit.drifted.length}):`);
+      const label = audit.fixed > 0
+        ? `METADATA DRIFT (${audit.drifted.length}, fixed ${audit.fixed})`
+        : `METADATA DRIFT (${audit.drifted.length})`;
+      console.log(`  ${label}:`);
       for (const rule of audit.drifted) {
         console.log(`    ${rule.name}:`);
         for (const d of rule.diffs) {
@@ -123,9 +250,14 @@ function printReport(audits: PluginAudit[]): void {
       `${audit.drifted.length} drifted`,
       `${audit.matched} matched`,
     ];
+    if (audit.fixed > 0) parts.push(`${audit.fixed} fixed`);
     console.log(`  ${audit.key.padEnd(25)} ${parts.join(", ")}`);
   }
   console.log();
+}
+
+function printJsonReport(audits: PluginAudit[]): void {
+  console.log(JSON.stringify(audits, null, 2));
 }
 
 // ---------------------------------------------------------------------------
@@ -190,6 +322,12 @@ async function main(): Promise<void> {
       }
     }
 
+    // Fix drifted rules if --fix
+    let fixed = 0;
+    if (fixMode && drifted.length > 0) {
+      fixed = fixDriftedRules(loader.key, drifted);
+    }
+
     audits.push({
       key: loader.key,
       pluginCount: pluginNames.size,
@@ -198,13 +336,20 @@ async function main(): Promise<void> {
       removedRules,
       drifted,
       matched,
+      fixed,
     });
   }
 
-  printReport(audits);
+  if (jsonMode) {
+    printJsonReport(audits);
+  } else {
+    printReport(audits);
+  }
 
   const hasProblems = audits.some(
-    (a) => a.removedRules.length > 0 || a.drifted.length > 0,
+    (a) =>
+      a.removedRules.length > 0 ||
+      (a.drifted.length > 0 && a.fixed < a.drifted.length),
   );
 
   process.exit(hasProblems ? 1 : 0);

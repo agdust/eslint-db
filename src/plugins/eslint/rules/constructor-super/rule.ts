@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { eslintTypes, sets } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "constructor-super",
