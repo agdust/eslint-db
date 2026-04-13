@@ -10,7 +10,7 @@ import { pluginLoaders } from "./plugin-loaders.js";
 // Fields that can be compared automatically between the plugin and the db.
 type SyncableFields = Pick<
   RuleData,
-  | "type"
+  | "eslintType"
   | "description"
   | "isDeprecated"
   | "replacedBy"
@@ -53,7 +53,7 @@ function extractReplacedBy(meta: RuleMeta): string[] {
 
 function normalize(meta: RuleMeta): SyncableFields {
   return {
-    type: (meta.type as RuleData["type"]) ?? "suggestion",
+    eslintType: (meta.type as RuleData["eslintType"]) ?? "suggestion",
     description: meta.docs?.description ?? "",
     isDeprecated: typeof meta.deprecated === "object" ? true : !!meta.deprecated,
     replacedBy: extractReplacedBy(meta),
@@ -91,7 +91,7 @@ interface PluginAudit {
 }
 
 const SYNCABLE_KEYS: (keyof SyncableFields)[] = [
-  "type",
+  "eslintType",
   "description",
   "isDeprecated",
   "replacedBy",

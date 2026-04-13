@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "strict-boolean-expressions",
   description: "Disallow certain types in boolean expressions",
-  type: "suggestion",
+  eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: false,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/strict-boolean-expressions",
-  tags: [tags.type.bestPractice, tags.scope.typescript],
+  tags: [tags.category.bestPractice, tags.scope.typescript],
   rates: {
     complexity: 4,
     usefulness: 3,

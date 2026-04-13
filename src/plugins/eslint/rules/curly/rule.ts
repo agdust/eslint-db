@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "curly",
   description: "Enforce consistent brace style for all control statements",
-  type: "suggestion",
+  eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: true,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/curly",
-  tags: [tags.type.style],
+  tags: [tags.category.style],
   rates: {
     complexity: 1,
     usefulness: 4,

@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-null",
   description: "Disallow the use of the `null` literal.",
-  type: "suggestion",
+  eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: true,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/no-null.md",
-  tags: [tags.type.style],
+  tags: [tags.category.style],
   rates: {
     complexity: 2,
     usefulness: 2,

@@ -4,17 +4,17 @@ import {
   relationships,
   tags,
   sets,
+  eslintTypes,
   relationshipTypes,
 } from "../index.js";
-import type { RuleType } from "../types.js";
 
 const validTags = [
-  ...Object.values(tags.type),
+  ...Object.values(tags.category),
   ...Object.values(tags.scope),
   ...Object.values(tags.feature),
 ];
 
-const validRuleTypes: RuleType[] = ["problem", "suggestion", "layout"];
+const validEslintTypes = Object.values(eslintTypes);
 const validScores = [1, 2, 3, 4, 5];
 const validRelationshipTypes = Object.values(relationshipTypes);
 
@@ -68,8 +68,8 @@ describe("plugin data", () => {
             }
           });
 
-          it("should have a valid type", () => {
-            expect(validRuleTypes).toContain(rule.type);
+          it("should have a valid eslintType", () => {
+            expect(validEslintTypes).toContain(rule.eslintType);
           });
 
           it("should have valid rates", () => {

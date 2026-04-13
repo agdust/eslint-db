@@ -33,6 +33,7 @@
     "build": "tsc",
     "test": "vitest run",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "audit": "tsx src/scripts/audit.ts"
   },
   "devDependencies": {

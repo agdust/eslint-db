@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-unsafe-return",
   description: "Disallow returning a value with type `any` from a function",
-  type: "problem",
+  eslintType: eslintTypes.problem,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: false,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-unsafe-return",
-  tags: [tags.type.error, tags.scope.typescript, tags.feature.type],
+  tags: [tags.category.error, tags.scope.typescript, tags.feature.type],
   rates: {
     complexity: 3,
     usefulness: 4,

@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "error-message",
   description: "Enforce passing a `message` value when creating a built-in error.",
-  type: "problem",
+  eslintType: eslintTypes.problem,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: false,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/error-message.md",
-  tags: [tags.type.bestPractice, tags.feature.errorHandling],
+  tags: [tags.category.bestPractice, tags.feature.errorHandling],
   rates: {
     complexity: 1,
     usefulness: 4,

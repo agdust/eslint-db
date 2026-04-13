@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "better-regex",
   description: "Improve regexes by making them shorter, consistent, and safer.",
-  type: "suggestion",
+  eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: true,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/better-regex.md",
-  tags: [tags.type.bestPractice, tags.feature.regex],
+  tags: [tags.category.bestPractice, tags.feature.regex],
   rates: {
     complexity: 3,
     usefulness: 3,

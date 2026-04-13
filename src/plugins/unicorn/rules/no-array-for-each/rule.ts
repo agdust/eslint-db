@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-array-for-each",
   description: "Prefer `for…of` over the `forEach` method.",
-  type: "suggestion",
+  eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: true,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/no-array-for-each.md",
-  tags: [tags.type.bestPractice, tags.feature.array],
+  tags: [tags.category.bestPractice, tags.feature.array],
   rates: {
     complexity: 3,
     usefulness: 3,

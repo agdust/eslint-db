@@ -1,10 +1,10 @@
-export { tags, sets, relationshipTypes } from "./types.js";
+export { tags, sets, eslintTypes, relationshipTypes } from "./types.js";
 export type {
   RuleTag,
   RuleSet,
   Rating,
   RuleRates,
-  RuleType,
+  EslintType,
   RuleSeverity,
   RuleData,
   ConfigData,

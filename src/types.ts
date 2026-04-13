@@ -1,14 +1,14 @@
 /** Enum-like tag objects to avoid typos in rule data. */
 export const tags = {
-  /** type: — what kind of problem does it address? */
-  type: {
-    error: "type:error",
-    bestPractice: "type:best-practice",
-    style: "type:style",
-    naming: "type:naming",
-    performance: "type:performance",
-    security: "type:security",
-    a11y: "type:a11y",
+  /** category: — what kind of problem does it address? */
+  category: {
+    error: "category:error",
+    bestPractice: "category:best-practice",
+    style: "category:style",
+    naming: "category:naming",
+    performance: "category:performance",
+    security: "category:security",
+    a11y: "category:a11y",
   },
   /** scope: — what ecosystem/runtime does it apply to? */
   scope: {
@@ -42,7 +42,7 @@ export const tags = {
 
 type TagValues<T> = T[keyof T];
 export type RuleTag =
-  | TagValues<typeof tags.type>
+  | TagValues<typeof tags.category>
   | TagValues<typeof tags.scope>
   | TagValues<typeof tags.feature>;
 
@@ -69,7 +69,14 @@ export const sets = {
 
 export type RuleSet = (typeof sets)[keyof typeof sets];
 
-export type RuleType = "problem" | "suggestion" | "layout";
+/** Enum-like ESLint rule type classification. */
+export const eslintTypes = {
+  problem: "problem",
+  suggestion: "suggestion",
+  layout: "layout",
+} as const;
+
+export type EslintType = (typeof eslintTypes)[keyof typeof eslintTypes];
 
 export type RuleSeverity = "off" | "warn" | "error";
 
@@ -77,7 +84,7 @@ export interface RuleData {
   // --- Syncable fields (auto-populated from plugin meta) ---
   name: string;
   description: string;
-  type: RuleType;
+  eslintType: EslintType;
   isDeprecated: boolean;
   replacedBy: string[];
   hasAutoFix: boolean;

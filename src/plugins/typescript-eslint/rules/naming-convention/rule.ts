@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "naming-convention",
   description: "Enforce naming conventions for everything across a codebase",
-  type: "suggestion",
+  eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: false,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/naming-convention",
-  tags: [tags.type.naming, tags.scope.typescript],
+  tags: [tags.category.naming, tags.scope.typescript],
   rates: {
     complexity: 5,
     usefulness: 3,

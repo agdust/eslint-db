@@ -1,10 +1,10 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-nullish-coalescing",
   description: "Enforce using the nullish coalescing operator instead of logical assignments or chaining",
-  type: "suggestion",
+  eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
   hasAutoFix: false,
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/prefer-nullish-coalescing",
-  tags: [tags.type.bestPractice, tags.scope.typescript],
+  tags: [tags.category.bestPractice, tags.scope.typescript],
   rates: {
     complexity: 2,
     usefulness: 4,
