@@ -46,14 +46,19 @@ export type RuleTag =
   | TagValues<typeof tags.scope>
   | TagValues<typeof tags.feature>;
 
-/** 1 = trivial, 5 = very complex */
-export type Complexity = 1 | 2 | 3 | 4 | 5;
+/** 1–5 scale for curated rule ratings. */
+export type Rating = 1 | 2 | 3 | 4 | 5;
 
-/** 1 = niche, 5 = essential */
-export type Usefulness = 1 | 2 | 3 | 4 | 5;
-
-/** 1 = universally agreed, 5 = highly debated */
-export type Controversiness = 1 | 2 | 3 | 4 | 5;
+export interface RuleRates {
+  /** 1 = trivial, 5 = very complex */
+  complexity: Rating | null;
+  /** 1 = niche, 5 = essential */
+  usefulness: Rating | null;
+  /** 1 = universally agreed, 5 = highly debated */
+  controversiness: Rating | null;
+  /** 1 = very project-specific, 5 = applies to every codebase */
+  universality: Rating | null;
+}
 
 /** Enum-like set objects for plugin config sets (recommended, strict, etc.). */
 export const sets = {
@@ -68,16 +73,14 @@ export type RuleType = "problem" | "suggestion" | "layout";
 
 export type RuleSeverity = "off" | "warn" | "error";
 
-export type FixableBy = "code" | "whitespace" | null;
-
 export interface RuleData {
   // --- Syncable fields (auto-populated from plugin meta) ---
   name: string;
   description: string;
   type: RuleType;
-  deprecated: boolean;
+  isDeprecated: boolean;
   replacedBy: string[];
-  fixable: FixableBy;
+  hasAutoFix: boolean;
   hasSuggestions: boolean;
   requiresTypeChecking: boolean;
   belongsToSet: RuleSet | null;
@@ -85,9 +88,7 @@ export interface RuleData {
 
   // --- Curated fields (nullable until human-reviewed) ---
   tags: RuleTag[];
-  complexity: Complexity | null;
-  usefulness: Usefulness | null;
-  controversiness: Controversiness | null;
+  rates: RuleRates;
 }
 
 export interface ConfigData {

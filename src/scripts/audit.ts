@@ -1,4 +1,4 @@
-import type { RuleData, RuleSet, FixableBy } from "../types.js";
+import type { RuleData, RuleSet } from "../types.js";
 import { plugins } from "../index.js";
 import type { RuleMeta } from "./plugin-loaders.js";
 import { pluginLoaders } from "./plugin-loaders.js";
@@ -12,9 +12,9 @@ type SyncableFields = Pick<
   RuleData,
   | "type"
   | "description"
-  | "deprecated"
+  | "isDeprecated"
   | "replacedBy"
-  | "fixable"
+  | "hasAutoFix"
   | "hasSuggestions"
   | "requiresTypeChecking"
   | "belongsToSet"
@@ -55,9 +55,9 @@ function normalize(meta: RuleMeta): SyncableFields {
   return {
     type: (meta.type as RuleData["type"]) ?? "suggestion",
     description: meta.docs?.description ?? "",
-    deprecated: typeof meta.deprecated === "object" ? true : !!meta.deprecated,
+    isDeprecated: typeof meta.deprecated === "object" ? true : !!meta.deprecated,
     replacedBy: extractReplacedBy(meta),
-    fixable: (meta.fixable as FixableBy) ?? null,
+    hasAutoFix: !!meta.fixable,
     hasSuggestions: !!meta.hasSuggestions,
     requiresTypeChecking: !!meta.docs?.requiresTypeChecking,
     belongsToSet: normalizeSet(meta.docs?.recommended),
@@ -93,9 +93,9 @@ interface PluginAudit {
 const SYNCABLE_KEYS: (keyof SyncableFields)[] = [
   "type",
   "description",
-  "deprecated",
+  "isDeprecated",
   "replacedBy",
-  "fixable",
+  "hasAutoFix",
   "hasSuggestions",
   "requiresTypeChecking",
   "belongsToSet",

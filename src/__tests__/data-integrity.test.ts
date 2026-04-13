@@ -72,30 +72,27 @@ describe("plugin data", () => {
             expect(validRuleTypes).toContain(rule.type);
           });
 
-          it("should have a valid complexity score or null", () => {
-            if (rule.complexity !== null) {
-              expect(validScores).toContain(rule.complexity);
+          it("should have valid rates", () => {
+            expect(rule.rates).toBeDefined();
+            for (const key of [
+              "complexity",
+              "usefulness",
+              "controversiness",
+              "universality",
+            ] as const) {
+              const val = rule.rates[key];
+              if (val !== null) {
+                expect(validScores).toContain(val);
+              }
             }
           });
 
-          it("should have a valid usefulness score or null", () => {
-            if (rule.usefulness !== null) {
-              expect(validScores).toContain(rule.usefulness);
-            }
+          it("should have boolean isDeprecated flag", () => {
+            expect(typeof rule.isDeprecated).toBe("boolean");
           });
 
-          it("should have a valid controversiness score or null", () => {
-            if (rule.controversiness !== null) {
-              expect(validScores).toContain(rule.controversiness);
-            }
-          });
-
-          it("should have a valid fixable value", () => {
-            expect([null, "code", "whitespace"]).toContain(rule.fixable);
-          });
-
-          it("should have boolean deprecated flag", () => {
-            expect(typeof rule.deprecated).toBe("boolean");
+          it("should have boolean hasAutoFix flag", () => {
+            expect(typeof rule.hasAutoFix).toBe("boolean");
           });
 
           it("should have boolean hasSuggestions flag", () => {
