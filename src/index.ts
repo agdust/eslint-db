@@ -1,4 +1,4 @@
-export { tags, sets } from "./types.js";
+export { tags, sets, relationshipTypes } from "./types.js";
 export type {
   RuleTag,
   RuleSet,

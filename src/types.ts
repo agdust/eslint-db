@@ -107,13 +107,20 @@ export interface PluginData {
   configs: Record<string, ConfigData>;
 }
 
+/** Enum-like relationship type objects to avoid typos. */
+export const relationshipTypes = {
+  identical: "identical",
+  semiIdentical: "semi-identical",
+  opposite: "opposite",
+  superset: "superset",
+  subset: "subset",
+  related: "related",
+  conflict: "conflict",
+  replacement: "replacement",
+} as const;
+
 export type RelationshipType =
-  | "identical"
-  | "semi-identical"
-  | "opposite"
-  | "superset"
-  | "subset"
-  | "related";
+  (typeof relationshipTypes)[keyof typeof relationshipTypes];
 
 export interface RuleRelationship {
   type: RelationshipType;

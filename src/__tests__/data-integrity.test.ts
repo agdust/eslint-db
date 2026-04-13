@@ -1,9 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { plugins, relationships, tags, sets } from "../index.js";
-import type {
-  RuleType,
-  RelationshipType,
-} from "../types.js";
+import {
+  plugins,
+  relationships,
+  tags,
+  sets,
+  relationshipTypes,
+} from "../index.js";
+import type { RuleType } from "../types.js";
 
 const validTags = [
   ...Object.values(tags.type),
@@ -13,14 +16,7 @@ const validTags = [
 
 const validRuleTypes: RuleType[] = ["problem", "suggestion", "layout"];
 const validScores = [1, 2, 3, 4, 5];
-const validRelationshipTypes: RelationshipType[] = [
-  "identical",
-  "semi-identical",
-  "opposite",
-  "superset",
-  "subset",
-  "related",
-];
+const validRelationshipTypes = Object.values(relationshipTypes);
 
 function getAllQualifiedRuleIds(): Set<string> {
   const ids = new Set<string>();
