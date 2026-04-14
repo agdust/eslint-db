@@ -38,6 +38,7 @@
     "generate": "tsx src/scripts/generate.ts"
   },
   "devDependencies": {
+    "@types/node": "^24.12.2",
     "eslint": "^9.0.0",
     "eslint-plugin-unicorn": "^58.0.0",
     "tsx": "^4.0.0",
