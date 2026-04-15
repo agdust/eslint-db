@@ -35,7 +35,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "audit": "tsx src/scripts/audit.ts",
-    "generate": "tsx src/scripts/generate.ts"
+    "generate": "tsx src/scripts/generate.ts",
+    "discover-relationships": "tsx src/scripts/discover-relationships.ts"
   },
   "devDependencies": {
     "@types/node": "^24.12.2",
