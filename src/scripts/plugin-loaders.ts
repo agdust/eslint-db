@@ -48,4 +48,57 @@ export const pluginLoaders: PluginLoader[] = [
           ),
       ),
   },
+  {
+    key: "import-x",
+    loadRules: () =>
+      import("eslint-plugin-import-x").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              (m.default as { rules: Record<string, { meta?: RuleMeta }> })
+                .rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "react-hooks",
+    loadRules: () =>
+      import("eslint-plugin-react-hooks").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              (m.default as { rules: Record<string, { meta?: RuleMeta }> })
+                .rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "react",
+    loadRules: () =>
+      import("eslint-plugin-react").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "jsx-a11y",
+    loadRules: () =>
+      import("eslint-plugin-jsx-a11y").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              (m.default as { rules: Record<string, { meta?: RuleMeta }> })
+                .rules,
+            ),
+          ),
+      ),
+  },
 ];

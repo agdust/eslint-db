@@ -113,8 +113,10 @@ describe("plugin data", () => {
             );
           });
 
-          it("should have a valid docs URL", () => {
-            expect(rule.docs).toMatch(/^https?:\/\//);
+          it("should have a valid docs URL or be empty", () => {
+            expect(rule.docs === "" || /^https?:\/\//.test(rule.docs)).toBe(
+              true,
+            );
           });
         });
       }

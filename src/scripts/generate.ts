@@ -8,9 +8,19 @@ import { normalize, type SyncableFields } from "./normalize.js";
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** "no-console" → "noConsole", "eqeqeq" → "eqeqeq" */
+const RESERVED_WORDS = new Set([
+  "break", "case", "catch", "continue", "debugger", "default", "delete",
+  "do", "else", "export", "extends", "finally", "for", "function", "if",
+  "import", "in", "instanceof", "new", "return", "super", "switch", "this",
+  "throw", "try", "typeof", "var", "void", "while", "with", "yield",
+  "class", "const", "enum", "let", "static", "implements", "interface",
+  "package", "private", "protected", "public",
+]);
+
+/** "no-console" → "noConsole", "default" → "default_" (reserved word) */
 function toCamelCase(name: string): string {
-  return name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+  const camel = name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+  return RESERVED_WORDS.has(camel) ? `${camel}_` : camel;
 }
 
 /** "@typescript-eslint" → "typescript-eslint", "eslint" → "eslint" */
@@ -78,8 +88,17 @@ function updatePluginIndex(
   // Sort new rules alphabetically by name
   const sorted = [...newRules].sort((a, b) => a.name.localeCompare(b.name));
 
+  const importLines = sorted.map(
+    (r) =>
+      `import { rule as ${r.camelName} } from "./rules/${r.name}/rule.js";`,
+  );
+  const entryLines = sorted.map(
+    (r) => `    [${r.camelName}.name]: ${r.camelName},`,
+  );
+
   // --- Insert imports ---
-  // Find the last `import { rule as ...` line
+  // Find the last `import { rule as ...` line, or fall back to the last
+  // top-level import line (for fresh skeletons with no rule imports yet)
   let lastImportIdx = -1;
   for (let i = 0; i < lines.length; i++) {
     if (lines[i].startsWith("import { rule as ")) {
@@ -87,17 +106,21 @@ function updatePluginIndex(
     }
   }
   if (lastImportIdx === -1) {
-    console.error(`ERROR: No rule imports found in ${indexPath}`);
+    // Fresh skeleton — insert after last top-level import
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].startsWith("import ")) {
+        lastImportIdx = i;
+      }
+    }
+  }
+  if (lastImportIdx === -1) {
+    console.error(`ERROR: No import lines found in ${indexPath}`);
     process.exit(1);
   }
 
-  const importLines = sorted.map(
-    (r) =>
-      `import { rule as ${r.camelName} } from "./rules/${r.name}/rule.js";`,
-  );
-
   // --- Insert rule entries ---
-  // Find the last `[...name]: ...,` line inside the rules block
+  // Find the last `[...name]: ...,` line inside the rules block,
+  // or fall back to the `rules: {}` or `rules: {` line for fresh skeletons
   let lastEntryIdx = -1;
   for (let i = 0; i < lines.length; i++) {
     if (/^\s+\[.*\.name\]:/.test(lines[i])) {
@@ -105,13 +128,26 @@ function updatePluginIndex(
     }
   }
   if (lastEntryIdx === -1) {
-    console.error(`ERROR: No rule entries found in ${indexPath}`);
+    // Fresh skeleton — find `rules: {},` or `rules: {` and insert inside
+    for (let i = 0; i < lines.length; i++) {
+      if (/^\s+rules:\s*\{\s*\},?\s*$/.test(lines[i])) {
+        // Expand `rules: {},` to `rules: {\n  },`
+        const indent = lines[i].match(/^(\s+)/)?.[1] ?? "  ";
+        lines[i] = `${indent}rules: {`;
+        lines.splice(i + 1, 0, `${indent}},`);
+        lastEntryIdx = i;
+        break;
+      }
+      if (/^\s+rules:\s*\{\s*$/.test(lines[i])) {
+        lastEntryIdx = i;
+        break;
+      }
+    }
+  }
+  if (lastEntryIdx === -1) {
+    console.error(`ERROR: No rules block found in ${indexPath}`);
     process.exit(1);
   }
-
-  const entryLines = sorted.map(
-    (r) => `    [${r.camelName}.name]: ${r.camelName},`,
-  );
 
   // Insert entries first (higher index) so that import insertion indices stay valid
   lines.splice(lastEntryIdx + 1, 0, ...entryLines);
