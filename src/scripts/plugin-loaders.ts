@@ -101,4 +101,60 @@ export const pluginLoaders: PluginLoader[] = [
           ),
       ),
   },
+  {
+    key: "n",
+    loadRules: () =>
+      import("eslint-plugin-n").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "promise",
+    loadRules: () =>
+      import("eslint-plugin-promise").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "jest",
+    loadRules: () =>
+      import("eslint-plugin-jest").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "vitest",
+    loadRules: () =>
+      import("@vitest/eslint-plugin").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
 ];

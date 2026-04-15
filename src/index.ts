@@ -20,6 +20,10 @@ export { importX } from "./plugins/import-x/index.js";
 export { reactHooks } from "./plugins/react-hooks/index.js";
 export { react } from "./plugins/react/index.js";
 export { jsxA11y } from "./plugins/jsx-a11y/index.js";
+export { n } from "./plugins/n/index.js";
+export { promise } from "./plugins/promise/index.js";
+export { jest } from "./plugins/jest/index.js";
+export { vitest } from "./plugins/vitest/index.js";
 export { relationships } from "./relationships.js";
 
 import type { PluginData } from "./types.js";
@@ -30,6 +34,10 @@ import { importX } from "./plugins/import-x/index.js";
 import { reactHooks } from "./plugins/react-hooks/index.js";
 import { react } from "./plugins/react/index.js";
 import { jsxA11y } from "./plugins/jsx-a11y/index.js";
+import { n } from "./plugins/n/index.js";
+import { promise } from "./plugins/promise/index.js";
+import { jest } from "./plugins/jest/index.js";
+import { vitest } from "./plugins/vitest/index.js";
 
 export const plugins: Record<string, PluginData> = {
   eslint,
@@ -39,4 +47,8 @@ export const plugins: Record<string, PluginData> = {
   "react-hooks": reactHooks,
   react,
   "jsx-a11y": jsxA11y,
+  n,
+  promise,
+  jest,
+  vitest,
 };

@@ -1,0 +1,22 @@
+import type { RuleData } from "../../../../types.js";
+import { sets, eslintTypes } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "process-exit-as-throw",
+  description: "require that `process.exit()` expressions use the same code path as `throw`",
+  eslintType: eslintTypes.problem,
+  isDeprecated: false,
+  replacedBy: [],
+  hasAutoFix: false,
+  hasSuggestions: false,
+  requiresTypeChecking: false,
+  belongsToSet: sets.recommended,
+  docs: "https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/process-exit-as-throw.md",
+  tags: [],
+  rates: {
+    complexity: null,
+    usefulness: null,
+    controversiness: null,
+    universality: null,
+  },
+};

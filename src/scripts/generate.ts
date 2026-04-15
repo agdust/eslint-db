@@ -17,9 +17,9 @@ const RESERVED_WORDS = new Set([
   "package", "private", "protected", "public",
 ]);
 
-/** "no-console" → "noConsole", "default" → "default_" (reserved word) */
+/** "no-console" → "noConsole", "prefer-global/buffer" → "preferGlobalBuffer" */
 function toCamelCase(name: string): string {
-  const camel = name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+  const camel = name.replace(/[-/]([a-z])/g, (_, c: string) => c.toUpperCase());
   return RESERVED_WORDS.has(camel) ? `${camel}_` : camel;
 }
 
@@ -43,17 +43,23 @@ function belongsToSetExpr(value: string | null): string {
 // ---------------------------------------------------------------------------
 
 function generateRuleFile(name: string, fields: SyncableFields): string {
+  // Base depth is 4 (src/plugins/<plugin>/rules/<rule>/rule.ts → src/types.ts)
+  // Each slash in the rule name adds one more level of nesting
+  const slashCount = (name.match(/\//g) ?? []).length;
+  const depth = 4 + slashCount;
+  const typesPath = "../".repeat(depth) + "types.js";
+
   const needsSets = fields.belongsToSet !== null;
   const imports = needsSets
-    ? `import { sets, eslintTypes } from "../../../../types.js";`
-    : `import { eslintTypes } from "../../../../types.js";`;
+    ? `import { sets, eslintTypes } from "${typesPath}";`
+    : `import { eslintTypes } from "${typesPath}";`;
 
   const replacedByStr =
     fields.replacedBy.length === 0
       ? "[]"
       : `[${fields.replacedBy.map((r) => JSON.stringify(r)).join(", ")}]`;
 
-  return `import type { RuleData } from "../../../../types.js";
+  return `import type { RuleData } from "${typesPath}";
 ${imports}
 
 export const rule: RuleData = {
