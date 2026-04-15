@@ -11,7 +11,7 @@ export const rule: RuleData = {
   hasSuggestions: false,
   requiresTypeChecking: false,
   belongsToSet: null,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/no-keyword-prefix.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/no-keyword-prefix.md",
   tags: [],
   rates: {
     complexity: null,

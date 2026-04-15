@@ -11,7 +11,7 @@ export const rule: RuleData = {
   hasSuggestions: true,
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/no-for-loop.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/no-for-loop.md",
   tags: [],
   rates: {
     complexity: null,

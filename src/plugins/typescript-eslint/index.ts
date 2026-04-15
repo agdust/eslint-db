@@ -140,7 +140,7 @@ export const typescriptEslint: PluginData = {
   description: "TypeScript-specific linting rules for ESLint",
   url: "https://typescript-eslint.io/",
   npmUrl: "https://www.npmjs.com/package/typescript-eslint",
-  verifiedVersion: "8.56.1",
+  verifiedVersion: "8.58.2",
   rules: {
     [noExplicitAny.name]: noExplicitAny,
     [noUnusedVars.name]: noUnusedVars,

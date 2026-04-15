@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets, eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "error-message",
@@ -10,8 +10,8 @@ export const rule: RuleData = {
   hasAutoFix: false,
   hasSuggestions: false,
   requiresTypeChecking: false,
-  belongsToSet: sets.recommended,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/error-message.md",
+  belongsToSet: null,
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/error-message.md",
   tags: [tags.category.bestPractice, tags.feature.errorHandling],
   rates: {
     complexity: 1,

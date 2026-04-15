@@ -7,11 +7,11 @@ export const rule: RuleData = {
   eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
-  hasAutoFix: true,
+  hasAutoFix: false,
   hasSuggestions: true,
   requiresTypeChecking: false,
   belongsToSet: null,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/consistent-destructuring.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/consistent-destructuring.md",
   tags: [],
   rates: {
     complexity: null,

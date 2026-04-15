@@ -11,7 +11,7 @@ export const rule: RuleData = {
   hasSuggestions: false,
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/no-await-expression-member.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/no-await-expression-member.md",
   tags: [],
   rates: {
     complexity: null,

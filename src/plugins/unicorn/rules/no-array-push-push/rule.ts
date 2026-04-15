@@ -1,17 +1,17 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-array-push-push",
-  description: "Enforce combining multiple `Array#push()` into one call.",
+  description: "Replaced by `unicorn/prefer-single-call` which covers more cases.",
   eslintType: eslintTypes.suggestion,
-  isDeprecated: false,
-  replacedBy: [],
-  hasAutoFix: true,
-  hasSuggestions: true,
+  isDeprecated: true,
+  replacedBy: ["unicorn/prefer-single-call"],
+  hasAutoFix: false,
+  hasSuggestions: false,
   requiresTypeChecking: false,
-  belongsToSet: sets.recommended,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/no-array-push-push.md",
+  belongsToSet: null,
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/deleted-and-deprecated-rules.md#no-array-push-push",
   tags: [],
   rates: {
     complexity: null,

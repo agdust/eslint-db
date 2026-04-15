@@ -11,7 +11,7 @@ export const rule: RuleData = {
   hasSuggestions: false,
   requiresTypeChecking: false,
   belongsToSet: null,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/better-regex.md",
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/better-regex.md",
   tags: [tags.category.bestPractice, tags.feature.regex],
   rates: {
     complexity: 3,

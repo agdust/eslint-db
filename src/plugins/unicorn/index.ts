@@ -127,6 +127,27 @@ import { rule as switchCaseBraces } from "./rules/switch-case-braces/rule.js";
 import { rule as templateIndent } from "./rules/template-indent/rule.js";
 import { rule as textEncodingIdentifierCase } from "./rules/text-encoding-identifier-case/rule.js";
 import { rule as throwNewError } from "./rules/throw-new-error/rule.js";
+import { rule as consistentTemplateLiteralEscape } from "./rules/consistent-template-literal-escape/rule.js";
+import { rule as isolatedFunctions } from "./rules/isolated-functions/rule.js";
+import { rule as noArrayReverse } from "./rules/no-array-reverse/rule.js";
+import { rule as noArraySort } from "./rules/no-array-sort/rule.js";
+import { rule as noImmediateMutation } from "./rules/no-immediate-mutation/rule.js";
+import { rule as noUnnecessaryArrayFlatDepth } from "./rules/no-unnecessary-array-flat-depth/rule.js";
+import { rule as noUnnecessaryArraySpliceCount } from "./rules/no-unnecessary-array-splice-count/rule.js";
+import { rule as noUnnecessarySliceEnd } from "./rules/no-unnecessary-slice-end/rule.js";
+import { rule as noUselessCollectionArgument } from "./rules/no-useless-collection-argument/rule.js";
+import { rule as noUselessErrorCaptureStackTrace } from "./rules/no-useless-error-capture-stack-trace/rule.js";
+import { rule as noUselessIteratorToArray } from "./rules/no-useless-iterator-to-array/rule.js";
+import { rule as preferBigintLiterals } from "./rules/prefer-bigint-literals/rule.js";
+import { rule as preferClassFields } from "./rules/prefer-class-fields/rule.js";
+import { rule as preferClasslistToggle } from "./rules/prefer-classlist-toggle/rule.js";
+import { rule as preferImportMetaProperties } from "./rules/prefer-import-meta-properties/rule.js";
+import { rule as preferResponseStaticJson } from "./rules/prefer-response-static-json/rule.js";
+import { rule as preferSimpleConditionFirst } from "./rules/prefer-simple-condition-first/rule.js";
+import { rule as preferSingleCall } from "./rules/prefer-single-call/rule.js";
+import { rule as requireModuleAttributes } from "./rules/require-module-attributes/rule.js";
+import { rule as requireModuleSpecifiers } from "./rules/require-module-specifiers/rule.js";
+import { rule as switchCaseBreakPosition } from "./rules/switch-case-break-position/rule.js";
 
 export const unicorn: PluginData = {
   name: "unicorn",
@@ -135,7 +156,7 @@ export const unicorn: PluginData = {
     "More than 100 powerful ESLint rules for cleaner, more readable JavaScript",
   url: "https://github.com/sindresorhus/eslint-plugin-unicorn",
   npmUrl: "https://www.npmjs.com/package/eslint-plugin-unicorn",
-  verifiedVersion: "58.0.0",
+  verifiedVersion: "64.0.0",
   rules: {
     [noArrayForEach.name]: noArrayForEach,
     [noNull.name]: noNull,
@@ -265,6 +286,27 @@ export const unicorn: PluginData = {
     [templateIndent.name]: templateIndent,
     [textEncodingIdentifierCase.name]: textEncodingIdentifierCase,
     [throwNewError.name]: throwNewError,
+    [consistentTemplateLiteralEscape.name]: consistentTemplateLiteralEscape,
+    [isolatedFunctions.name]: isolatedFunctions,
+    [noArrayReverse.name]: noArrayReverse,
+    [noArraySort.name]: noArraySort,
+    [noImmediateMutation.name]: noImmediateMutation,
+    [noUnnecessaryArrayFlatDepth.name]: noUnnecessaryArrayFlatDepth,
+    [noUnnecessaryArraySpliceCount.name]: noUnnecessaryArraySpliceCount,
+    [noUnnecessarySliceEnd.name]: noUnnecessarySliceEnd,
+    [noUselessCollectionArgument.name]: noUselessCollectionArgument,
+    [noUselessErrorCaptureStackTrace.name]: noUselessErrorCaptureStackTrace,
+    [noUselessIteratorToArray.name]: noUselessIteratorToArray,
+    [preferBigintLiterals.name]: preferBigintLiterals,
+    [preferClassFields.name]: preferClassFields,
+    [preferClasslistToggle.name]: preferClasslistToggle,
+    [preferImportMetaProperties.name]: preferImportMetaProperties,
+    [preferResponseStaticJson.name]: preferResponseStaticJson,
+    [preferSimpleConditionFirst.name]: preferSimpleConditionFirst,
+    [preferSingleCall.name]: preferSingleCall,
+    [requireModuleAttributes.name]: requireModuleAttributes,
+    [requireModuleSpecifiers.name]: requireModuleSpecifiers,
+    [switchCaseBreakPosition.name]: switchCaseBreakPosition,
   },
   configs: {
     recommended: {

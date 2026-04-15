@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets, eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-node-protocol",
@@ -10,8 +10,8 @@ export const rule: RuleData = {
   hasAutoFix: true,
   hasSuggestions: false,
   requiresTypeChecking: false,
-  belongsToSet: sets.recommended,
-  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v58.0.0/docs/rules/prefer-node-protocol.md",
+  belongsToSet: null,
+  docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/prefer-node-protocol.md",
   tags: [tags.category.bestPractice, tags.scope.node, tags.feature.import],
   rates: {
     complexity: 1,
