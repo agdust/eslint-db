@@ -8,7 +8,11 @@
     "url": "https://github.com/agdust/eslint-db"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
+  "sideEffects": false,
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -36,7 +40,8 @@
     "lint:fix": "eslint . --fix",
     "audit": "tsx src/scripts/audit.ts",
     "generate": "tsx src/scripts/generate.ts",
-    "discover-relationships": "tsx src/scripts/discover-relationships.ts"
+    "discover-relationships": "tsx src/scripts/discover-relationships.ts",
+    "generate-docs": "tsx src/scripts/generate-docs.ts"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.10.0",
