@@ -9,16 +9,14 @@ for (const rel of relationships) {
   typeCounts.set(rel.type, (typeCounts.get(rel.type) ?? 0) + 1);
 }
 
-// Helper: resolve "plugin/rule" to a link
-function ruleUrl(qualifiedName: string): string | null {
+// Helper: resolve "plugin/rule" to an internal page link
+function rulePageUrl(qualifiedName: string): string | null {
   const slashIndex = qualifiedName.indexOf("/");
   if (slashIndex === -1) return null;
   const pluginKey = qualifiedName.slice(0, slashIndex);
   const ruleName = qualifiedName.slice(slashIndex + 1);
-  const plugin = plugins[pluginKey];
-  if (!plugin) return null;
-  const rule = plugin.rules[ruleName];
-  return rule?.docs ?? null;
+  if (!plugins[pluginKey]?.rules[ruleName]) return null;
+  return `/plugins/${pluginKey}/${ruleName}`;
 }
 ---
 
@@ -53,21 +51,21 @@ function ruleUrl(qualifiedName: string): string | null {
       </thead>
       <tbody>
         {relationships.map((rel) => {
-          const urlA = ruleUrl(rel.rules[0]);
-          const urlB = ruleUrl(rel.rules[1]);
+          const urlA = rulePageUrl(rel.rules[0]);
+          const urlB = rulePageUrl(rel.rules[1]);
           return (
             <tr>
               <td><RelTypeBadge type={rel.type} /></td>
               <td>
                 {urlA ? (
-                  <a href={urlA} target="_blank" rel="noopener noreferrer">{rel.rules[0]}</a>
+                  <a href={urlA}>{rel.rules[0]}</a>
                 ) : (
                   <code>{rel.rules[0]}</code>
                 )}
               </td>
               <td>
                 {urlB ? (
-                  <a href={urlB} target="_blank" rel="noopener noreferrer">{rel.rules[1]}</a>
+                  <a href={urlB}>{rel.rules[1]}</a>
                 ) : (
                   <code>{rel.rules[1]}</code>
                 )}

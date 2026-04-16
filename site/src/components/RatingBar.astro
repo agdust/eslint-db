@@ -1,0 +1,60 @@
+---
+interface Props {
+  label: string;
+  value: number | null;
+  description: string;
+}
+
+const { label, value, description } = Astro.props;
+---
+
+<div class="rating-row" title={description}>
+  <span class="rating-label">{label}</span>
+  <div class="rating-dots">
+    {[1, 2, 3, 4, 5].map((n) => (
+      <span class:list={["dot", { filled: value !== null && n <= value }]} />
+    ))}
+  </div>
+  <span class="rating-value">{value ?? "\u2013"}</span>
+</div>
+
+<style>
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.0625rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .rating-label {
+    width: 130px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .rating-dots {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+  }
+
+  .dot.filled {
+    background: var(--link);
+    border-color: var(--link);
+  }
+
+  .rating-value {
+    font-size: 1rem;
+    color: var(--text-muted);
+    width: 1.5rem;
+    text-align: center;
+  }
+</style>

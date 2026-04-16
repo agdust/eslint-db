@@ -37,13 +37,9 @@ const rows = Object.values(rules).sort((a, b) => {
       {rows.map((rule) => (
         <tr class:list={[{ deprecated: rule.isDeprecated }]}>
           <td>
-            {rule.docs ? (
-              <a href={rule.docs} target="_blank" rel="noopener noreferrer">
-                {rule.name}
-              </a>
-            ) : (
-              rule.name
-            )}
+            <a href={`/plugins/${pluginKey}/${rule.name}`}>
+              {rule.name}
+            </a>
           </td>
           <td class="wrap">{rule.description}</td>
           <td><TypeBadge type={rule.eslintType} /></td>

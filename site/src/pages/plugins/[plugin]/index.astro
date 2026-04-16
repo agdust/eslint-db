@@ -1,0 +1,174 @@
+---
+import Base from "../../../layouts/Base.astro";
+import RuleTable from "../../../components/RuleTable.astro";
+import RelTypeBadge from "../../../components/RelTypeBadge.astro";
+import { plugins, relationships } from "../../../../../dist/index.js";
+import type { PluginData } from "../../../../../dist/index.js";
+
+export function getStaticPaths() {
+  return Object.entries(plugins).map(([name, data]) => ({
+    params: { plugin: name },
+    props: { pluginKey: name, plugin: data },
+  }));
+}
+
+interface Props {
+  pluginKey: string;
+  plugin: PluginData;
+}
+
+const { pluginKey, plugin } = Astro.props;
+const rules = Object.values(plugin.rules);
+const ruleCount = rules.length;
+const deprecatedCount = rules.filter((r) => r.isDeprecated).length;
+const autofixCount = rules.filter((r) => r.hasAutoFix).length;
+const suggestionsCount = rules.filter((r) => r.hasSuggestions).length;
+const typeCheckingCount = rules.filter((r) => r.requiresTypeChecking).length;
+
+const typeCounts = { problem: 0, suggestion: 0, layout: 0 };
+for (const r of rules) {
+  if (r.eslintType in typeCounts) typeCounts[r.eslintType as keyof typeof typeCounts]++;
+}
+
+const setCounts = { recommended: 0, strict: 0, stylistic: 0 };
+for (const r of rules) {
+  if (r.belongsToSet && r.belongsToSet in setCounts) setCounts[r.belongsToSet as keyof typeof setCounts]++;
+}
+
+// Relationships involving this plugin's rules
+const pluginPrefix = pluginKey + "/";
+const pluginRelationships = relationships.filter(
+  (rel) => rel.rules[0].startsWith(pluginPrefix) || rel.rules[1].startsWith(pluginPrefix)
+);
+
+// Configs
+const configs = Object.values(plugin.configs);
+
+// Helper: resolve rule to internal link
+function rulePageUrl(qualifiedName: string): string | null {
+  const slashIndex = qualifiedName.indexOf("/");
+  if (slashIndex === -1) return null;
+  const pKey = qualifiedName.slice(0, slashIndex);
+  const rName = qualifiedName.slice(slashIndex + 1);
+  if (!plugins[pKey]?.rules[rName]) return null;
+  return `/plugins/${pKey}/${rName}`;
+}
+---
+
+<Base title={plugin.name}>
+  <div class="plugin-header">
+    <h1>{plugin.name}</h1>
+    <p>{plugin.description}</p>
+    <div class="plugin-meta">
+      <span><a href={plugin.npmUrl} target="_blank" rel="noopener noreferrer">{plugin.packageName}</a></span>
+      <span>v{plugin.verifiedVersion}</span>
+      <span>{ruleCount} rules</span>
+      {deprecatedCount > 0 && <span>{deprecatedCount} deprecated</span>}
+      <span>{autofixCount} autofixable</span>
+      <span><a href={plugin.url} target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="value">{ruleCount}</span>
+      <span class="label">Rules</span>
+    </div>
+    <div class="stat-card">
+      <span class="value">{autofixCount}</span>
+      <span class="label">Autofixable</span>
+    </div>
+    <div class="stat-card">
+      <span class="value">{suggestionsCount}</span>
+      <span class="label">Suggestions</span>
+    </div>
+    <div class="stat-card">
+      <span class="value">{typeCheckingCount}</span>
+      <span class="label">Type-checking</span>
+    </div>
+    <div class="stat-card">
+      <span class="value">{typeCounts.problem}</span>
+      <span class="label">Problem</span>
+    </div>
+    <div class="stat-card">
+      <span class="value">{typeCounts.suggestion}</span>
+      <span class="label">Suggestion</span>
+    </div>
+  </div>
+
+  {configs.length > 0 && (
+    <>
+      <h2>Configs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Config</th>
+              <th>Description</th>
+              <th>Rules</th>
+            </tr>
+          </thead>
+          <tbody>
+            {configs.map((cfg) => (
+              <tr>
+                <td><code>{cfg.name}</code></td>
+                <td class="wrap">{cfg.description}</td>
+                <td>{Object.keys(cfg.rules).length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  {pluginRelationships.length > 0 && (
+    <>
+      <h2>Relationships</h2>
+      <p style="color: var(--text-muted); margin-bottom: 0.75rem; font-size: 1.125rem;">
+        Cross-plugin relationships involving {plugin.name} rules.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Rule A</th>
+              <th>Rule B</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pluginRelationships.map((rel) => {
+              const urlA = rulePageUrl(rel.rules[0]);
+              const urlB = rulePageUrl(rel.rules[1]);
+              return (
+                <tr>
+                  <td><RelTypeBadge type={rel.type} /></td>
+                  <td>
+                    {urlA ? (
+                      <a href={urlA}>{rel.rules[0]}</a>
+                    ) : (
+                      <code>{rel.rules[0]}</code>
+                    )}
+                  </td>
+                  <td>
+                    {urlB ? (
+                      <a href={urlB}>{rel.rules[1]}</a>
+                    ) : (
+                      <code>{rel.rules[1]}</code>
+                    )}
+                  </td>
+                  <td class="wrap">{rel.description}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <h2>Rules</h2>
+  <RuleTable rules={plugin.rules} pluginKey={pluginKey} />
+</Base>
