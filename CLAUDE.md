@@ -9,6 +9,9 @@ npm run build     # tsc
 npm test          # vitest run
 npm run lint      # eslint .
 npm run audit     # compare db data against installed plugins, report differences
+npm run dev:site      # astro dev server for the site
+npm run build:site    # astro build → site/dist/
+npm run preview:site  # preview built site
 ```
 
 ## Architecture

@@ -1,0 +1,330 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --max-width: 1100px;
+
+  /* Light mode */
+  --bg: #ffffff;
+  --bg-surface: #f8f9fa;
+  --bg-muted: #e9ecef;
+  --text: #1a1a2e;
+  --text-muted: #6c757d;
+  --border: #dee2e6;
+  --link: #0d6efd;
+  --link-hover: #0a58ca;
+
+  /* Badge colors */
+  --problem-bg: #fee2e2;
+  --problem-text: #991b1b;
+  --suggestion-bg: #fef3c7;
+  --suggestion-text: #92400e;
+  --layout-bg: #dbeafe;
+  --layout-text: #1e40af;
+
+  --recommended-bg: #dcfce7;
+  --recommended-text: #166534;
+  --strict-bg: #fce7f3;
+  --strict-text: #9d174d;
+  --stylistic-bg: #e0e7ff;
+  --stylistic-text: #3730a3;
+
+  /* Tag pill colors */
+  --tag-category-bg: #ede9fe;
+  --tag-category-text: #5b21b6;
+  --tag-scope-bg: #ecfdf5;
+  --tag-scope-text: #065f46;
+  --tag-feature-bg: #fff7ed;
+  --tag-feature-text: #9a3412;
+
+  /* Relationship type colors */
+  --rel-identical-bg: #dbeafe;
+  --rel-identical-text: #1e40af;
+  --rel-semi-identical-bg: #e0e7ff;
+  --rel-semi-identical-text: #3730a3;
+  --rel-opposite-bg: #fee2e2;
+  --rel-opposite-text: #991b1b;
+  --rel-superset-bg: #dcfce7;
+  --rel-superset-text: #166534;
+  --rel-subset-bg: #ecfdf5;
+  --rel-subset-text: #065f46;
+  --rel-related-bg: #fef3c7;
+  --rel-related-text: #92400e;
+  --rel-conflict-bg: #fce7f3;
+  --rel-conflict-text: #9d174d;
+  --rel-replacement-bg: #f3e8ff;
+  --rel-replacement-text: #6b21a8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-muted: #334155;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #475569;
+    --link: #60a5fa;
+    --link-hover: #93bbfd;
+
+    --problem-bg: #450a0a;
+    --problem-text: #fca5a5;
+    --suggestion-bg: #451a03;
+    --suggestion-text: #fcd34d;
+    --layout-bg: #172554;
+    --layout-text: #93c5fd;
+
+    --recommended-bg: #052e16;
+    --recommended-text: #86efac;
+    --strict-bg: #500724;
+    --strict-text: #f9a8d4;
+    --stylistic-bg: #1e1b4b;
+    --stylistic-text: #a5b4fc;
+
+    --tag-category-bg: #2e1065;
+    --tag-category-text: #c4b5fd;
+    --tag-scope-bg: #022c22;
+    --tag-scope-text: #6ee7b7;
+    --tag-feature-bg: #431407;
+    --tag-feature-text: #fdba74;
+
+    --rel-identical-bg: #172554;
+    --rel-identical-text: #93c5fd;
+    --rel-semi-identical-bg: #1e1b4b;
+    --rel-semi-identical-text: #a5b4fc;
+    --rel-opposite-bg: #450a0a;
+    --rel-opposite-text: #fca5a5;
+    --rel-superset-bg: #052e16;
+    --rel-superset-text: #86efac;
+    --rel-subset-bg: #022c22;
+    --rel-subset-text: #6ee7b7;
+    --rel-related-bg: #451a03;
+    --rel-related-text: #fcd34d;
+    --rel-conflict-bg: #500724;
+    --rel-conflict-text: #f9a8d4;
+    --rel-replacement-bg: #3b0764;
+    --rel-replacement-text: #d8b4fe;
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+body {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  margin-top: 2rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Stats cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-card .value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  display: block;
+}
+
+.stat-card .label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  background: var(--bg-surface);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+tr:hover {
+  background: var(--bg-surface);
+}
+
+td.wrap {
+  white-space: normal;
+  min-width: 200px;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Tag pills */
+.pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+  margin: 0.1rem;
+}
+
+/* Bool icon */
+.bool-icon {
+  font-size: 0.85rem;
+}
+
+.bool-icon.yes {
+  color: #16a34a;
+}
+
+.bool-icon.no {
+  color: var(--text-muted);
+}
+
+/* Details/summary */
+details {
+  margin-bottom: 0.5rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0.25rem 0;
+}
+
+summary:hover {
+  color: var(--link);
+}
+
+details .rule-list {
+  padding-left: 1.25rem;
+  margin-top: 0.25rem;
+  columns: 2;
+  column-gap: 2rem;
+  font-size: 0.85rem;
+}
+
+details .rule-list li {
+  break-inside: avoid;
+  margin-bottom: 0.15rem;
+}
+
+/* Plugin header */
+.plugin-header {
+  margin-bottom: 1.5rem;
+}
+
+.plugin-header p {
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.plugin-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.plugin-meta span {
+  color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  details .rule-list {
+    columns: 1;
+  }
+}

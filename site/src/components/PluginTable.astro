@@ -1,0 +1,52 @@
+---
+import type { PluginData } from "../../../dist/index.js";
+
+interface Props {
+  plugins: Record<string, PluginData>;
+}
+
+const { plugins } = Astro.props;
+
+const rows = Object.entries(plugins).map(([key, p]) => {
+  const rules = Object.values(p.rules);
+  return {
+    key,
+    name: p.name,
+    packageName: p.packageName,
+    version: p.verifiedVersion,
+    total: rules.length,
+    deprecated: rules.filter((r) => r.isDeprecated).length,
+    autofix: rules.filter((r) => r.hasAutoFix).length,
+    recommended: rules.filter((r) => r.belongsToSet === "recommended").length,
+  };
+}).sort((a, b) => b.total - a.total);
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Plugin</th>
+        <th>Package</th>
+        <th>Version</th>
+        <th>Rules</th>
+        <th>Deprecated</th>
+        <th>Autofix</th>
+        <th>Recommended</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <td><a href={`/plugins/${row.key}`}>{row.name}</a></td>
+          <td><code>{row.packageName}</code></td>
+          <td>{row.version}</td>
+          <td>{row.total}</td>
+          <td>{row.deprecated}</td>
+          <td>{row.autofix}</td>
+          <td>{row.recommended}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import RelTypeBadge from "../components/RelTypeBadge.astro";
+import { plugins, relationships } from "../../../dist/index.js";
+
+// Count by type
+const typeCounts = new Map<string, number>();
+for (const rel of relationships) {
+  typeCounts.set(rel.type, (typeCounts.get(rel.type) ?? 0) + 1);
+}
+
+// Helper: resolve "plugin/rule" to a link
+function ruleUrl(qualifiedName: string): string | null {
+  const slashIndex = qualifiedName.indexOf("/");
+  if (slashIndex === -1) return null;
+  const pluginKey = qualifiedName.slice(0, slashIndex);
+  const ruleName = qualifiedName.slice(slashIndex + 1);
+  const plugin = plugins[pluginKey];
+  if (!plugin) return null;
+  const rule = plugin.rules[ruleName];
+  return rule?.docs ?? null;
+}
+---
+
+<Base title="Relationships">
+  <h1>Rule Relationships</h1>
+  <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+    Cross-plugin rule relationships: how rules from different plugins interact.
+  </p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="value">{relationships.length}</span>
+      <span class="label">Total</span>
+    </div>
+    {[...typeCounts.entries()].sort((a, b) => b[1] - a[1]).map(([type, count]) => (
+      <div class="stat-card">
+        <span class="value">{count}</span>
+        <span class="label">{type}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Rule A</th>
+          <th>Rule B</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {relationships.map((rel) => {
+          const urlA = ruleUrl(rel.rules[0]);
+          const urlB = ruleUrl(rel.rules[1]);
+          return (
+            <tr>
+              <td><RelTypeBadge type={rel.type} /></td>
+              <td>
+                {urlA ? (
+                  <a href={urlA} target="_blank" rel="noopener noreferrer">{rel.rules[0]}</a>
+                ) : (
+                  <code>{rel.rules[0]}</code>
+                )}
+              </td>
+              <td>
+                {urlB ? (
+                  <a href={urlB} target="_blank" rel="noopener noreferrer">{rel.rules[1]}</a>
+                ) : (
+                  <code>{rel.rules[1]}</code>
+                )}
+              </td>
+              <td class="wrap">{rel.description}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</Base>

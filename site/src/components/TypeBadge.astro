@@ -1,0 +1,32 @@
+---
+interface Props {
+  type: string;
+}
+
+const { type } = Astro.props;
+
+const classMap: Record<string, string> = {
+  problem: "badge-problem",
+  suggestion: "badge-suggestion",
+  layout: "badge-layout",
+};
+---
+
+<span class:list={["badge", classMap[type] ?? "badge-suggestion"]}>{type}</span>
+
+<style>
+  .badge-problem {
+    background: var(--problem-bg);
+    color: var(--problem-text);
+  }
+
+  .badge-suggestion {
+    background: var(--suggestion-bg);
+    color: var(--suggestion-text);
+  }
+
+  .badge-layout {
+    background: var(--layout-bg);
+    color: var(--layout-text);
+  }
+</style>

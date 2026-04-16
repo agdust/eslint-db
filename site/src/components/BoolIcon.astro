@@ -1,0 +1,11 @@
+---
+interface Props {
+  value: boolean;
+}
+
+const { value } = Astro.props;
+---
+
+<span class:list={["bool-icon", value ? "yes" : "no"]} title={value ? "Yes" : "No"}>
+  {value ? "\u2713" : "\u2013"}
+</span>

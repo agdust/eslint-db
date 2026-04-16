@@ -1,0 +1,33 @@
+---
+interface Props {
+  tag: string;
+}
+
+const { tag } = Astro.props;
+
+const group = tag.split(":")[0];
+const classMap: Record<string, string> = {
+  category: "pill-category",
+  scope: "pill-scope",
+  feature: "pill-feature",
+};
+---
+
+<span class:list={["pill", classMap[group] ?? "pill-feature"]}>{tag}</span>
+
+<style>
+  .pill-category {
+    background: var(--tag-category-bg);
+    color: var(--tag-category-text);
+  }
+
+  .pill-scope {
+    background: var(--tag-scope-bg);
+    color: var(--tag-scope-text);
+  }
+
+  .pill-feature {
+    background: var(--tag-feature-bg);
+    color: var(--tag-feature-text);
+  }
+</style>

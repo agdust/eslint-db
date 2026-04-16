@@ -1,0 +1,66 @@
+---
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/relationships", label: "Relationships" },
+  { href: "/tags", label: "Tags" },
+];
+const currentPath = Astro.url.pathname;
+---
+
+<nav>
+  <div class="nav-inner container">
+    <a href="/" class="nav-brand">eslint-db</a>
+    <div class="nav-links">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[{ active: currentPath === link.href || (link.href !== "/" && currentPath.startsWith(link.href)) }]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
+    margin-bottom: 2rem;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+
+  .nav-brand:hover {
+    text-decoration: none;
+    color: var(--link);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--link);
+    text-decoration: none;
+  }
+</style>

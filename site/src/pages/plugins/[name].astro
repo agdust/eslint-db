@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import RuleTable from "../../components/RuleTable.astro";
+import { plugins } from "../../../../dist/index.js";
+import type { PluginData } from "../../../../dist/index.js";
+
+export function getStaticPaths() {
+  return Object.entries(plugins).map(([name, data]) => ({
+    params: { name },
+    props: { pluginKey: name, plugin: data },
+  }));
+}
+
+interface Props {
+  pluginKey: string;
+  plugin: PluginData;
+}
+
+const { pluginKey, plugin } = Astro.props;
+const ruleCount = Object.keys(plugin.rules).length;
+const deprecatedCount = Object.values(plugin.rules).filter((r) => r.isDeprecated).length;
+const autofixCount = Object.values(plugin.rules).filter((r) => r.hasAutoFix).length;
+---
+
+<Base title={plugin.name}>
+  <div class="plugin-header">
+    <h1>{plugin.name}</h1>
+    <p>{plugin.description}</p>
+    <div class="plugin-meta">
+      <span><a href={plugin.npmUrl} target="_blank" rel="noopener noreferrer">{plugin.packageName}</a></span>
+      <span>v{plugin.verifiedVersion}</span>
+      <span>{ruleCount} rules</span>
+      {deprecatedCount > 0 && <span>{deprecatedCount} deprecated</span>}
+      <span>{autofixCount} autofixable</span>
+      <span><a href={plugin.url} target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </div>
+
+  <h2>Rules</h2>
+  <RuleTable rules={plugin.rules} pluginKey={pluginKey} />
+</Base>

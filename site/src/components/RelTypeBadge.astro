@@ -1,0 +1,62 @@
+---
+interface Props {
+  type: string;
+}
+
+const { type } = Astro.props;
+
+const classMap: Record<string, string> = {
+  identical: "rel-identical",
+  "semi-identical": "rel-semi-identical",
+  opposite: "rel-opposite",
+  superset: "rel-superset",
+  subset: "rel-subset",
+  related: "rel-related",
+  conflict: "rel-conflict",
+  replacement: "rel-replacement",
+};
+---
+
+<span class:list={["badge", classMap[type] ?? "rel-related"]}>{type}</span>
+
+<style>
+  .rel-identical {
+    background: var(--rel-identical-bg);
+    color: var(--rel-identical-text);
+  }
+
+  .rel-semi-identical {
+    background: var(--rel-semi-identical-bg);
+    color: var(--rel-semi-identical-text);
+  }
+
+  .rel-opposite {
+    background: var(--rel-opposite-bg);
+    color: var(--rel-opposite-text);
+  }
+
+  .rel-superset {
+    background: var(--rel-superset-bg);
+    color: var(--rel-superset-text);
+  }
+
+  .rel-subset {
+    background: var(--rel-subset-bg);
+    color: var(--rel-subset-text);
+  }
+
+  .rel-related {
+    background: var(--rel-related-bg);
+    color: var(--rel-related-text);
+  }
+
+  .rel-conflict {
+    background: var(--rel-conflict-bg);
+    color: var(--rel-conflict-text);
+  }
+
+  .rel-replacement {
+    background: var(--rel-replacement-bg);
+    color: var(--rel-replacement-text);
+  }
+</style>

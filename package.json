@@ -41,12 +41,17 @@
     "audit": "tsx src/scripts/audit.ts",
     "generate": "tsx src/scripts/generate.ts",
     "discover-relationships": "tsx src/scripts/discover-relationships.ts",
-    "generate-docs": "tsx src/scripts/generate-docs.ts"
+    "generate-docs": "tsx src/scripts/generate-docs.ts",
+    "dev:site": "astro dev --root site",
+    "build:site": "astro build --root site",
+    "preview:site": "astro preview --root site"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.7.0",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/node": "^24.12.2",
     "@vitest/eslint-plugin": "^1.6.15",
+    "astro": "^4.16.19",
     "eslint": "^9.0.0",
     "eslint-plugin-import-x": "^4.16.2",
     "eslint-plugin-jest": "^29.15.2",
