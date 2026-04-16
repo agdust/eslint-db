@@ -1,0 +1,22 @@
+import type { RuleData } from "../../../../types.js";
+import { eslintTypes } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "jsx-curly-newline",
+  description: "Enforce consistent linebreaks in curly braces in JSX attributes and expressions",
+  eslintType: eslintTypes.layout,
+  isDeprecated: false,
+  replacedBy: [],
+  hasAutoFix: true,
+  hasSuggestions: false,
+  requiresTypeChecking: false,
+  belongsToSet: null,
+  docs: "https://eslint.style/rules/jsx-curly-newline",
+  tags: [],
+  rates: {
+    complexity: null,
+    usefulness: null,
+    controversiness: null,
+    universality: null,
+  },
+};

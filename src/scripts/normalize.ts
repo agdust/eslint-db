@@ -45,9 +45,15 @@ function extractReplacedBy(meta: RuleMeta): string[] {
   return [];
 }
 
+const VALID_ESLINT_TYPES = new Set(["problem", "suggestion", "layout"]);
+
 export function normalize(meta: RuleMeta): SyncableFields {
+  const rawType = meta.type ?? "suggestion";
+  const eslintType = VALID_ESLINT_TYPES.has(rawType)
+    ? (rawType as RuleData["eslintType"])
+    : "problem";
   return {
-    eslintType: (meta.type as RuleData["eslintType"]) ?? "suggestion",
+    eslintType,
     description: meta.docs?.description ?? "",
     isDeprecated: typeof meta.deprecated === "object" ? true : !!meta.deprecated,
     replacedBy: extractReplacedBy(meta),

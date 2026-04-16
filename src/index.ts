@@ -24,6 +24,10 @@ export { n } from "./plugins/n/index.js";
 export { promise } from "./plugins/promise/index.js";
 export { jest } from "./plugins/jest/index.js";
 export { vitest } from "./plugins/vitest/index.js";
+export { vue } from "./plugins/vue/index.js";
+export { stylistic } from "./plugins/stylistic/index.js";
+export { regexp } from "./plugins/regexp/index.js";
+export { security } from "./plugins/security/index.js";
 export { relationships } from "./relationships.js";
 
 import type { PluginData } from "./types.js";
@@ -38,6 +42,10 @@ import { n } from "./plugins/n/index.js";
 import { promise } from "./plugins/promise/index.js";
 import { jest } from "./plugins/jest/index.js";
 import { vitest } from "./plugins/vitest/index.js";
+import { vue } from "./plugins/vue/index.js";
+import { stylistic } from "./plugins/stylistic/index.js";
+import { regexp } from "./plugins/regexp/index.js";
+import { security } from "./plugins/security/index.js";
 
 export const plugins: Record<string, PluginData> = {
   eslint,
@@ -51,4 +59,8 @@ export const plugins: Record<string, PluginData> = {
   promise,
   jest,
   vitest,
+  vue,
+  "@stylistic": stylistic,
+  regexp,
+  security,
 };

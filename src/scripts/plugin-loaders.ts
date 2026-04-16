@@ -157,4 +157,60 @@ export const pluginLoaders: PluginLoader[] = [
           ),
       ),
   },
+  {
+    key: "vue",
+    loadRules: () =>
+      import("eslint-plugin-vue").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "@stylistic",
+    loadRules: () =>
+      import("@stylistic/eslint-plugin").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "regexp",
+    loadRules: () =>
+      import("eslint-plugin-regexp").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
+  {
+    key: "security",
+    loadRules: () =>
+      import("eslint-plugin-security").then(
+        (m) =>
+          new Map(
+            Object.entries(
+              ((m.default ?? m) as {
+                rules: Record<string, { meta?: RuleMeta }>;
+              }).rules,
+            ),
+          ),
+      ),
+  },
 ];

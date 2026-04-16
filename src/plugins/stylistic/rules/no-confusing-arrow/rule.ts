@@ -1,0 +1,22 @@
+import type { RuleData } from "../../../../types.js";
+import { eslintTypes } from "../../../../types.js";
+
+export const rule: RuleData = {
+  name: "no-confusing-arrow",
+  description: "Disallow arrow functions where they could be confused with comparisons",
+  eslintType: eslintTypes.layout,
+  isDeprecated: false,
+  replacedBy: [],
+  hasAutoFix: true,
+  hasSuggestions: false,
+  requiresTypeChecking: false,
+  belongsToSet: null,
+  docs: "https://eslint.style/rules/no-confusing-arrow",
+  tags: [],
+  rates: {
+    complexity: null,
+    usefulness: null,
+    controversiness: null,
+    universality: null,
+  },
+};
