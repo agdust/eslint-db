@@ -1,0 +1,205 @@
+---
+import Base from "../layouts/Base.astro";
+import { plugins } from "../../../dist/index.js";
+import type { RuleData } from "../../../dist/index.js";
+
+const allRules = Object.values(plugins).flatMap((p) => Object.values(p.rules));
+const totalRules = allRules.length;
+const totalPlugins = Object.keys(plugins).length;
+
+// Find first example rule for each dimension + level
+type Example = { plugin: string; rule: string } | null;
+type DimExamples = Record<number, Example>;
+
+function findExamples(dim: keyof RuleData["rates"]): DimExamples {
+  const result: DimExamples = { 1: null, 2: null, 3: null, 4: null, 5: null };
+  for (const [pKey, p] of Object.entries(plugins)) {
+    for (const [rName, r] of Object.entries(p.rules)) {
+      const val = r.rates[dim];
+      if (val !== null && !result[val]) {
+        result[val] = { plugin: pKey, rule: rName };
+      }
+    }
+  }
+  return result;
+}
+
+const complexityEx = findExamples("complexity");
+const usefulnessEx = findExamples("usefulness");
+const controversinessEx = findExamples("controversiness");
+const universalityEx = findExamples("universality");
+
+function exLink(ex: Example): string | null {
+  return ex ? `/plugins/${ex.plugin}/${ex.rule}` : null;
+}
+
+function exLabel(ex: Example): string {
+  return ex ? `${ex.plugin}/${ex.rule}` : "\u2013";
+}
+
+const ratingDims = [
+  {
+    name: "Complexity",
+    description: "Internal complexity of the rule implementation. How hard is it to write and maintain? The simplest rules just ban every instance of an AST node (like no-console). The most complex ones track data flow across a codebase, check side-effects, purity, or rely on multiple heuristics.",
+    levels: [
+      { n: 1, label: "Bans a single AST pattern", ex: complexityEx[1] },
+      { n: 2, label: "Simple pattern matching with a few options", ex: complexityEx[2] },
+      { n: 3, label: "Requires scope analysis or multi-node tracking", ex: complexityEx[3] },
+      { n: 4, label: "Many heuristics, options, or edge cases", ex: complexityEx[4] },
+      { n: 5, label: "Cross-file analysis, data flow, side-effect checking", ex: complexityEx[5] },
+    ],
+  },
+  {
+    name: "Usefulness",
+    description: "How much value enabling this rule brings. Rules that catch crashing bugs or security holes score highest. Rules about comma placement or minor formatting score lowest.",
+    levels: [
+      { n: 1, label: "Formatting nitpick", ex: usefulnessEx[1] },
+      { n: 2, label: "Minor style preference", ex: usefulnessEx[2] },
+      { n: 3, label: "Catches real but rare issues", ex: usefulnessEx[3] },
+      { n: 4, label: "Catches common mistakes", ex: usefulnessEx[4] },
+      { n: 5, label: "Catches crashing bugs or security holes", ex: usefulnessEx[5] },
+    ],
+  },
+  {
+    name: "Controversiness",
+    description: "How much disagreement this rule causes among developers. Some rules are universally accepted. Others start team debates every time someone proposes enabling them.",
+    levels: [
+      { n: 1, label: "No one disputes it", ex: controversinessEx[1] },
+      { n: 2, label: "Most teams enable it without debate", ex: controversinessEx[2] },
+      { n: 3, label: "Some teams enable it, others don't", ex: controversinessEx[3] },
+      { n: 4, label: "Often triggers team debates", ex: controversinessEx[4] },
+      { n: 5, label: "Perennial source of arguments", ex: controversinessEx[5] },
+    ],
+  },
+  {
+    name: "Universality",
+    description: "How much you can rely on the rule without thinking. A universality-1 rule like no-debugger is always right \u2014 you never need to question it. A universality-5 rule uses heuristics that produce false positives, so you'll regularly mute it with inline comments.",
+    levels: [
+      { n: 1, label: "Always right, zero false positives", ex: universalityEx[1] },
+      { n: 2, label: "Rarely wrong, occasional edge case", ex: universalityEx[2] },
+      { n: 3, label: "Mostly right, some legitimate exceptions", ex: universalityEx[3] },
+      { n: 4, label: "Often needs inline disables", ex: universalityEx[4] },
+      { n: 5, label: "Heuristic-heavy, frequent false positives", ex: universalityEx[5] },
+    ],
+  },
+];
+---
+
+<Base title="About">
+  <h1>About</h1>
+
+  <p class="intro">
+    Eslint DB is a typed, machine-readable database of {totalRules} ESLint rules across {totalPlugins} plugins.
+    It adds what plugin docs don't provide: curated ratings, cross-plugin relationships, and multi-dimensional tags.
+  </p>
+
+  <h2>Rating system</h2>
+  <p class="rating-intro">
+    Each rule is rated on four dimensions, 1&ndash;5. Ratings are human-assessed.
+    Unreviewed fields are null (shown as &ldquo;&ndash;&rdquo;).
+  </p>
+
+  {ratingDims.map((dim) => (
+    <div class="rate-block">
+      <h3>{dim.name}</h3>
+      <p class="rate-desc">{dim.description}</p>
+      <ol class="levels">
+        {dim.levels.map((lvl) => {
+          const link = exLink(lvl.ex);
+          return (
+            <li class="level">
+              <span class="level-num">{lvl.n}</span>
+              <span class="level-label">{lvl.label}</span>
+              {link ? (
+                <a class="level-ex" href={link}>{exLabel(lvl.ex)}</a>
+              ) : (
+                <span class="level-ex empty">&ndash;</span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  ))}
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .rating-intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .intro + h2 {
+    margin-top: 0;
+  }
+
+  .rate-block {
+    margin-bottom: 2rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .rate-block h3 {
+    margin: 0 0 0.25rem;
+  }
+
+  .rate-desc {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .levels {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .level {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .level:last-child {
+    border-bottom: none;
+  }
+
+  .level-num {
+    font-weight: 700;
+    font-size: 1.375rem;
+    color: var(--link);
+    flex-shrink: 0;
+    width: 1.5rem;
+    text-align: center;
+  }
+
+  .level-label {
+    font-size: 1.0625rem;
+    color: var(--text);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .level-ex {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .level-ex.empty {
+    color: var(--text-muted);
+  }
+</style>

@@ -132,10 +132,10 @@ const hasRates =
     {hasRates && (
       <section class="detail-card">
         <h3>Ratings</h3>
-        <RatingBar label="Complexity" value={rule.rates.complexity} description="1 = trivial, 5 = very complex" />
-        <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = niche, 5 = essential" />
-        <RatingBar label="Controversiness" value={rule.rates.controversiness} description="1 = universally agreed, 5 = highly debated" />
-        <RatingBar label="Universality" value={rule.rates.universality} description="1 = project-specific, 5 = applies everywhere" />
+        <RatingBar label="Complexity" value={rule.rates.complexity} description="1 = bans a single AST pattern, 5 = cross-file analysis / data flow" />
+        <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = formatting nitpick, 5 = catches crashing bugs" />
+        <RatingBar label="Controversiness" value={rule.rates.controversiness} description="1 = no one disputes it, 5 = perennial source of arguments" />
+        <RatingBar label="Universality" value={rule.rates.universality} description="1 = always right, zero false positives, 5 = heuristic-heavy, frequent false positives" />
       </section>
     )}
   </div>
