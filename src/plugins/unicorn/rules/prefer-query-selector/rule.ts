@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/prefer-query-selector.md",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 1,
+    usefulness: 2,
+    controversiness: 2,
+    universality: 1,
   },
 };

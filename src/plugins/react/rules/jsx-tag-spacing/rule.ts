@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/jsx-tag-spacing.md",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 1,
+    usefulness: 1,
+    controversiness: 3,
+    universality: 2,
   },
 };

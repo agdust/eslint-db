@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/explicit-function-return-type",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 2,
+    usefulness: 3,
+    controversiness: 4,
+    universality: 3,
   },
 };

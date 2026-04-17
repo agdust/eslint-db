@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-useless-concat",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 1,
+    usefulness: 2,
+    controversiness: 1,
+    universality: 1,
   },
 };

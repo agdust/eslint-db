@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/no-unassigned-import.md",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 1,
+    usefulness: 2,
+    controversiness: 2,
+    universality: 2,
   },
 };

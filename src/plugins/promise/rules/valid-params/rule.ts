@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/eslint-community/eslint-plugin-promise/blob/main/docs/rules/valid-params.md",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 2,
+    usefulness: 4,
+    controversiness: 2,
+    universality: 2,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/prefer-ts-expect-error",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 1,
+    usefulness: 3,
+    controversiness: 1,
+    universality: 1,
   },
 };

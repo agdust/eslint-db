@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-unexpected-multiline",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 2,
+    usefulness: 4,
+    controversiness: 1,
+    universality: 1,
   },
 };

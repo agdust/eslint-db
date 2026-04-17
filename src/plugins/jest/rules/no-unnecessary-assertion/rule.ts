@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jest-community/eslint-plugin-jest/blob/v29.15.2/docs/rules/no-unnecessary-assertion.md",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 3,
+    usefulness: 2,
+    controversiness: 2,
+    universality: 2,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/no-computed-properties-in-data.html",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 2,
+    usefulness: 5,
+    controversiness: 2,
+    universality: 2,
   },
 };

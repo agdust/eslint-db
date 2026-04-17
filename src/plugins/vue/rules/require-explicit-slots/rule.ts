@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/require-explicit-slots.html",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 2,
+    usefulness: 3,
+    controversiness: 2,
+    universality: 2,
   },
 };

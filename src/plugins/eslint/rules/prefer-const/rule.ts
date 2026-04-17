@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/prefer-const",
   tags: [tags.category.bestPractice, tags.feature.variable],
   rates: {
-    complexity: 1,
-    usefulness: 4,
+    complexity: 2,
+    usefulness: 3,
     controversiness: 2,
-    universality: null,
+    universality: 2,
   },
 };

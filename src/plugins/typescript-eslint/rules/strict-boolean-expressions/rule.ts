@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/strict-boolean-expressions",
   tags: [tags.category.bestPractice, tags.scope.typescript],
   rates: {
-    complexity: 4,
+    complexity: 3,
     usefulness: 3,
     controversiness: 4,
-    universality: null,
+    universality: 4,
   },
 };

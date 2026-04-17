@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/no-array-for-each.md",
   tags: [tags.category.bestPractice, tags.feature.array],
   rates: {
-    complexity: 3,
-    usefulness: 3,
+    complexity: 2,
+    usefulness: 2,
     controversiness: 4,
-    universality: null,
+    universality: 3,
   },
 };

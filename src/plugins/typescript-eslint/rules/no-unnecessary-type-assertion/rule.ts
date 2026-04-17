@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-unnecessary-type-assertion",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 3,
+    usefulness: 3,
+    controversiness: 1,
+    universality: 2,
   },
 };

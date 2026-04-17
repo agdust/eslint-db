@@ -15,8 +15,8 @@ export const rule: RuleData = {
   tags: [tags.category.style],
   rates: {
     complexity: 1,
-    usefulness: 4,
+    usefulness: 3,
     controversiness: 3,
-    universality: null,
+    universality: 1,
   },
 };

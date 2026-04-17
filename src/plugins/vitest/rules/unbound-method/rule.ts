@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/unbound-method.md",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 3,
+    usefulness: 2,
+    controversiness: 2,
+    universality: 2,
   },
 };

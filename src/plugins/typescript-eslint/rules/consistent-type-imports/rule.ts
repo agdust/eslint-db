@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/consistent-type-imports",
   tags: [tags.category.style, tags.scope.typescript, tags.feature.import],
   rates: {
-    complexity: 2,
-    usefulness: 4,
-    controversiness: 2,
-    universality: null,
+    complexity: 3,
+    usefulness: 3,
+    controversiness: 3,
+    universality: 2,
   },
 };

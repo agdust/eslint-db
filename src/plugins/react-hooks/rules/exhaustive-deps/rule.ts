@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/facebook/react/issues/14920",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 4,
+    usefulness: 4,
+    controversiness: 3,
+    universality: 4,
   },
 };

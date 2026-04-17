@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jest-community/eslint-plugin-jest/blob/v29.15.2/docs/rules/no-large-snapshots.md",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 2,
+    usefulness: 2,
+    controversiness: 2,
+    universality: 2,
   },
 };

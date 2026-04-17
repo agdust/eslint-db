@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/prefer-template",
   tags: [tags.category.style, tags.feature.string],
   rates: {
-    complexity: 1,
-    usefulness: 3,
-    controversiness: 2,
-    universality: null,
+    complexity: 2,
+    usefulness: 2,
+    controversiness: 3,
+    universality: 2,
   },
 };

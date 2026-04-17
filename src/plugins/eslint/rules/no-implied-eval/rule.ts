@@ -15,8 +15,8 @@ export const rule: RuleData = {
   tags: [tags.category.security],
   rates: {
     complexity: 2,
-    usefulness: 4,
+    usefulness: 5,
     controversiness: 1,
-    universality: null,
+    universality: 1,
   },
 };

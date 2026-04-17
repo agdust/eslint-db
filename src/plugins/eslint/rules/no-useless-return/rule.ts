@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-useless-return",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 1,
-    usefulness: 3,
+    complexity: 2,
+    usefulness: 2,
     controversiness: 1,
-    universality: null,
+    universality: 1,
   },
 };

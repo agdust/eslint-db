@@ -17,6 +17,6 @@ export const rule: RuleData = {
     complexity: 3,
     usefulness: 4,
     controversiness: 2,
-    universality: null,
+    universality: 3,
   },
 };

@@ -16,7 +16,7 @@ export const rule: RuleData = {
   rates: {
     complexity: 2,
     usefulness: 3,
-    controversiness: 1,
-    universality: null,
+    controversiness: 2,
+    universality: 1,
   },
 };

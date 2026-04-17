@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-misused-promises",
   tags: [tags.category.error, tags.scope.typescript, tags.feature.async],
   rates: {
-    complexity: 3,
+    complexity: 4,
     usefulness: 5,
     controversiness: 1,
-    universality: null,
+    universality: 2,
   },
 };

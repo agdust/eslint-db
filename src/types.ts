@@ -50,13 +50,13 @@ export type RuleTag =
 export type Rating = 1 | 2 | 3 | 4 | 5;
 
 export interface RuleRates {
-  /** 1 = trivial, 5 = very complex */
+  /** Internal implementation complexity. 1 = bans a single AST pattern, 5 = cross-file analysis, data flow, side-effect checking. More heuristics = higher score. */
   complexity: Rating | null;
-  /** 1 = niche, 5 = essential */
+  /** How much value this rule brings. 1 = formatting nitpick, 5 = catches crashing bugs or security holes. */
   usefulness: Rating | null;
   /** 1 = universally agreed, 5 = highly debated */
   controversiness: Rating | null;
-  /** 1 = very project-specific, 5 = applies to every codebase */
+  /** How much you can rely on it without thinking. 1 = always right, zero false positives (like no-debugger), 5 = heuristic-heavy, frequent false positives, many inline disables needed. */
   universality: Rating | null;
 }
 

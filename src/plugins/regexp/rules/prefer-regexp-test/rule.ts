@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://ota-meshi.github.io/eslint-plugin-regexp/rules/prefer-regexp-test.html",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 2,
+    usefulness: 3,
+    controversiness: 2,
+    universality: 2,
   },
 };

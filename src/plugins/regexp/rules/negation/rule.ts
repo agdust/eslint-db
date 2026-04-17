@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://ota-meshi.github.io/eslint-plugin-regexp/rules/negation.html",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 3,
+    usefulness: 3,
+    controversiness: 2,
+    universality: 2,
   },
 };

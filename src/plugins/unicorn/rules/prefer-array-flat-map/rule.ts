@@ -15,8 +15,8 @@ export const rule: RuleData = {
   tags: [tags.category.bestPractice, tags.feature.array],
   rates: {
     complexity: 1,
-    usefulness: 3,
+    usefulness: 2,
     controversiness: 1,
-    universality: null,
+    universality: 1,
   },
 };

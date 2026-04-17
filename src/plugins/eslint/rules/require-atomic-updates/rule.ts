@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/require-atomic-updates",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 4,
+    usefulness: 4,
+    controversiness: 1,
+    universality: 4,
   },
 };

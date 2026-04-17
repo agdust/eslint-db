@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://react.dev/reference/rules/rules-of-hooks",
   tags: [],
   rates: {
-    complexity: null,
-    usefulness: null,
-    controversiness: null,
-    universality: null,
+    complexity: 3,
+    usefulness: 5,
+    controversiness: 1,
+    universality: 1,
   },
 };

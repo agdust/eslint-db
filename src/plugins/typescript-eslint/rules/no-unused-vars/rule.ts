@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-unused-vars",
   tags: [tags.category.error, tags.scope.typescript, tags.feature.variable],
   rates: {
-    complexity: 2,
-    usefulness: 5,
-    controversiness: 1,
-    universality: null,
+    complexity: 3,
+    usefulness: 4,
+    controversiness: 2,
+    universality: 3,
   },
 };

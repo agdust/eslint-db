@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/no-null.md",
   tags: [tags.category.style],
   rates: {
-    complexity: 2,
+    complexity: 1,
     usefulness: 2,
     controversiness: 5,
-    universality: null,
+    universality: 3,
   },
 };

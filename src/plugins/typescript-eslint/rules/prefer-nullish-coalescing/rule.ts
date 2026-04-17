@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/prefer-nullish-coalescing",
   tags: [tags.category.bestPractice, tags.scope.typescript],
   rates: {
-    complexity: 2,
-    usefulness: 4,
-    controversiness: 2,
-    universality: null,
+    complexity: 3,
+    usefulness: 3,
+    controversiness: 3,
+    universality: 3,
   },
 };

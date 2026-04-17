@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-restricted-syntax",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 4,
+    complexity: 3,
     usefulness: 3,
     controversiness: 2,
-    universality: null,
+    universality: 1,
   },
 };
