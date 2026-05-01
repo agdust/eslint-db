@@ -132,10 +132,12 @@ const hasRates =
     {hasRates && (
       <section class="detail-card">
         <h3>Ratings</h3>
-        <RatingBar label="Complexity" value={rule.rates.complexity} description="1 = bans a single AST pattern, 5 = cross-file analysis / data flow" />
-        <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = formatting nitpick, 5 = catches crashing bugs" />
-        <RatingBar label="Controversiness" value={rule.rates.controversiness} description="1 = no one disputes it, 5 = perennial source of arguments" />
-        <RatingBar label="Universality" value={rule.rates.universality} description="1 = always right, zero false positives, 5 = heuristic-heavy, frequent false positives" />
+        <div class="ratings-grid">
+          <RatingBar label="Complexity" value={rule.rates.complexity} description="1 = bans a single AST pattern, 5 = cross-file analysis / data flow" anchor="complexity" />
+          <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = formatting nitpick, 5 = catches crashing bugs" anchor="usefulness" />
+          <RatingBar label="Controversiness" value={rule.rates.controversiness} description="1 = no one disputes it, 5 = perennial source of arguments" anchor="controversiness" />
+          <RatingBar label="Universality" value={rule.rates.universality} description="1 = always right, zero false positives, 5 = heuristic-heavy, frequent false positives" anchor="universality" />
+        </div>
       </section>
     )}
   </div>
@@ -289,19 +291,39 @@ const hasRates =
   .rule-detail-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-    margin-bottom: 1rem;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
   }
 
   .detail-card {
     background: var(--bg-surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 1rem 1.25rem;
+    padding: 1.25rem 1.5rem;
   }
 
   .detail-card h3 {
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .ratings-grid {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: 0 0.5rem;
+  }
+
+  .ratings-grid > :nth-child(4n+1),
+  .ratings-grid > :nth-child(4n+2),
+  .ratings-grid > :nth-child(4n+3),
+  .ratings-grid > :nth-child(4n+4) {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ratings-grid > :nth-last-child(-n+4) {
+    border-bottom: none;
   }
 
   .props-list {
@@ -313,7 +335,7 @@ const hasRates =
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.3rem 0;
+    padding: 0.45rem 0;
     border-bottom: 1px solid var(--border);
   }
 

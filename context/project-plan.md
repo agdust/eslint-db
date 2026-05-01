@@ -12,7 +12,7 @@ A comprehensive, typed, machine-readable database of ESLint rules across all maj
 
 | # | Question | Decision |
 |---|----------|----------|
-| Q1 | Tags vs Category | **Replace** `category` with prefixed `tags` (e.g., `type:error`, `scope:react`, `feature:function`) |
+| Q1 | Tags vs Category | **Replace** `category` with prefixed `tags` (e.g., `category:error`, `scope:react`, `feature:function`) |
 | Q2 | Rule Coverage | **All rules** for any plugin we pick. Not every plugin goes in the DB, but if it does, all its rules are described |
 | Q3 | Rule Options | **Don't document options.** The `docs` field links to original docs for specifics |
 | Q4 | Data vs Toolkit | **Pure data** package for now |
@@ -41,7 +41,7 @@ A comprehensive, typed, machine-readable database of ESLint rules across all maj
 
 ---
 
-## Phase 0: Stabilize Foundation
+## DONE: ~~Phase 0: Stabilize Foundation~~
 
 **Goal**: Get current work committed, drifts fixed, build green.
 
@@ -61,11 +61,11 @@ A comprehensive, typed, machine-readable database of ESLint rules across all maj
 
 ---
 
-## Phase 1: Schema Evolution
+## DONE^ ~~Phase 1: Schema Evolution~~
 
 **Goal**: Extend the type system to support the full vision.
 
-### 1.1 Prefixed Tag System
+### DONE ~~1.1 Prefixed Tag System~~
 
 Replace `category: RuleCategory` with `tags: RuleTag[]`.
 
@@ -73,14 +73,14 @@ Tags use a `group:value` prefix system:
 
 ```typescript
 export type RuleTag =
-  // type: — what kind of problem does it address?
-  | "type:error"          // catches bugs or runtime errors
-  | "type:best-practice"  // enforces patterns that avoid subtle bugs
-  | "type:style"          // enforces cosmetic/formatting preferences
-  | "type:naming"         // enforces naming conventions
-  | "type:performance"    // prevents patterns with measurable perf impact
-  | "type:security"       // prevents security vulnerabilities
-  | "type:a11y"           // enforces accessibility best practices
+  // category: — what kind of problem does it address?
+  | "category:error"          // catches bugs or runtime errors
+  | "category:best-practice"  // enforces patterns that avoid subtle bugs
+  | "category:style"          // enforces cosmetic/formatting preferences
+  | "category:naming"         // enforces naming conventions
+  | "category:performance"    // prevents patterns with measurable perf impact
+  | "category:security"       // prevents security vulnerabilities
+  | "category:a11y"           // enforces accessibility best practices
   // scope: — what ecosystem/runtime does it apply to?
   | "scope:typescript"
   | "scope:react"
@@ -107,7 +107,7 @@ export type RuleTag =
   | "feature:error-handling";
 ```
 
-### 1.2 Nullable Curated Fields
+### DONE ~~1.2 Nullable Curated Fields~~
 
 Since AI agents populate data and unknown fields must be left empty (not filled with placeholders):
 
@@ -133,7 +133,7 @@ export interface RuleData {
 }
 ```
 
-### 1.3 Version Tracking
+### DONE: ~~1.3 Version Tracking~~
 
 ```typescript
 export interface PluginData {
@@ -142,7 +142,7 @@ export interface PluginData {
 }
 ```
 
-### 1.4 Enhanced Relationships
+### DONE: ~~1.4 Enhanced Relationships~~
 
 Add `"conflict"` and `"replacement"` types:
 
@@ -153,24 +153,25 @@ export type RelationshipType =
   | "related" | "conflict" | "replacement";
 ```
 
-### 1.5 Remove Old Types
+### DONE: ~~1.5 Remove Old Types~~
 
 - Remove `RuleCategory` type entirely
 - Remove `category` field from `RuleData`
 - Clean up test assertions for the old field
 
-### 1.6 Update Data Integrity Tests
+### DONE: ~~1.6 Update Data Integrity Tests~~
 
 - Tags: validate each tag matches `RuleTag` type, array can be empty (for unreviewed rules)
 - Curated fields: allow `null` (not yet assessed)
 - Plugin `verifiedVersion`: validate present and non-empty
 - Relationship types: add `"conflict"` and `"replacement"` to valid list
 
-### 1.7 Migrate Existing 45 Rules
+### DONE: ~~1.7 Migrate Existing 45 Rules~~
 
 - Map each old `category` value to appropriate `tags`
 - Keep existing curated scores (they were already human-assessed)
 - Update every `rule.ts` file
+- Update `context/adding-plugins.md` schema reference and templates to match current types
 
 ---
 
@@ -178,7 +179,7 @@ export type RelationshipType =
 
 **Goal**: Build the tools that make data population fast and reliable.
 
-### 2.1 Rule Scaffold Generator
+### DONE: ~~2.1 Rule Scaffold Generator~~
 
 Script: `npm run generate -- --plugin <name>`
 
@@ -193,13 +194,13 @@ What it does:
 
 No placeholder values. Unknown = null/empty.
 
-### 2.2 Enhanced Audit Script
+### ~~2.2 Enhanced Audit Script~~
 
 - **Exit code**: Only fail on metadata drift and removed rules (not uncatalogued rules)
 - **`--fix` mode**: Auto-update rule.ts files when syncable fields drift
 - **JSON output**: `--json` flag for machine-readable output
 
-### 2.3 Relationship Discovery Helper
+### ~~2.3 Relationship Discovery Helper~~
 
 Script: `npm run discover-relationships -- --rule <plugin/rule-name>`
 
@@ -236,14 +237,14 @@ Output: suggested relationships for human review.
 | **P3** | RegExp | `eslint-plugin-regexp` | ~94 |
 | **P3** | Security | `eslint-plugin-security` | 14 |
 
-### 3.1 Complete Existing Plugins
+### DONE: ~~3.1 Complete Existing Plugins~~
 
 Expand from 45 rules to ALL rules for the 3 existing plugins (~484 total):
 - **ESLint core**: 18 → ~290 rules (including deprecated, excluding removed)
 - **typescript-eslint**: 14 → ~134 rules
 - **Unicorn**: 13 → ~58 rules
 
-### 3.2 Add P1 Plugins (Import-X, React ecosystem)
+### DONE: ~~3.2 Add P1 Plugins (Import-X, React ecosystem)~~
 
 ~161 new rules across 4 plugins.
 
@@ -255,23 +256,13 @@ Per-plugin workflow:
 5. Add relationships to existing rules
 6. Run audit to confirm 0 drift
 
-### 3.3 Add P2 Plugins (Node, Promise, Testing)
+### DONE: ~~ 3.3 Add P2 Plugins (Node, Promise, Testing)~~
 
 ~184 new rules across 4 plugins. Same workflow.
 
-### 3.4 Add P3 Plugins (Vue, Stylistic, RegExp, Security)
+### DONE: ~~3.4 Add P3 Plugins (Vue, Stylistic, RegExp, Security)~~
 
 ~372 new rules across 4 plugins. Same workflow.
-
-### Estimated Totals
-
-| Milestone | Total Rules | Total Plugins |
-|---|---|---|
-| Phase 0 complete | 45 | 3 |
-| Phase 3.1 complete | ~484 | 3 |
-| Phase 3.2 complete | ~645 | 7 |
-| Phase 3.3 complete | ~829 | 11 |
-| Phase 3.4 complete | ~1,200 | 15 |
 
 ---
 
@@ -317,4 +308,4 @@ Phase 4 runs in parallel with late Phase 3.
 4. **All rules for picked plugins.** If a plugin is in the DB, every rule is described. Quality comes from plugin selection, not rule cherry-picking.
 5. **Audit keeps data honest.** The audit script catches drift before it ships. It fails on real problems (drift, removals), not on intentional gaps.
 6. **AI-agent-friendly.** Every design decision should consider: "Can an AI agent use this to build a good ESLint config?"
-7. **Prefixed tags over single categories.** Multi-dimensional classification enables flexible queries. `type:error + scope:typescript` beats a single `"typescript"` category.
+7. **Prefixed tags over single categories.** Multi-dimensional classification enables flexible queries. `category:error + scope:typescript` beats a single `"typescript"` category.

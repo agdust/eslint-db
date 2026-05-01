@@ -40,6 +40,7 @@ function exLabel(ex: Example): string {
 const ratingDims = [
   {
     name: "Complexity",
+    id: "complexity",
     description: "Internal complexity of the rule implementation. How hard is it to write and maintain? The simplest rules just ban every instance of an AST node (like no-console). The most complex ones track data flow across a codebase, check side-effects, purity, or rely on multiple heuristics.",
     levels: [
       { n: 1, label: "Bans a single AST pattern", ex: complexityEx[1] },
@@ -51,6 +52,7 @@ const ratingDims = [
   },
   {
     name: "Usefulness",
+    id: "usefulness",
     description: "How much value enabling this rule brings. Rules that catch crashing bugs or security holes score highest. Rules about comma placement or minor formatting score lowest.",
     levels: [
       { n: 1, label: "Formatting nitpick", ex: usefulnessEx[1] },
@@ -62,6 +64,7 @@ const ratingDims = [
   },
   {
     name: "Controversiness",
+    id: "controversiness",
     description: "How much disagreement this rule causes among developers. Some rules are universally accepted. Others start team debates every time someone proposes enabling them.",
     levels: [
       { n: 1, label: "No one disputes it", ex: controversinessEx[1] },
@@ -73,6 +76,7 @@ const ratingDims = [
   },
   {
     name: "Universality",
+    id: "universality",
     description: "How much you can rely on the rule without thinking. A universality-1 rule like no-debugger is always right \u2014 you never need to question it. A universality-5 rule uses heuristics that produce false positives, so you'll regularly mute it with inline comments.",
     levels: [
       { n: 1, label: "Always right, zero false positives", ex: universalityEx[1] },
@@ -100,7 +104,7 @@ const ratingDims = [
   </p>
 
   {ratingDims.map((dim) => (
-    <div class="rate-block">
+    <div class="rate-block" id={dim.id}>
       <h3>{dim.name}</h3>
       <p class="rate-desc">{dim.description}</p>
       <ol class="levels">

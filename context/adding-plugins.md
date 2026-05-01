@@ -54,11 +54,12 @@ Additions are manual and judged case-by-case on quality and relevance. There is 
 
 ```typescript
 interface PluginData {
-  name: string;          // ESLint namespace prefix, e.g. "unicorn", "@typescript-eslint"
-  packageName: string;   // npm package name, e.g. "eslint-plugin-unicorn", "typescript-eslint"
-  description: string;   // One-line description of the plugin
-  url: string;           // Plugin homepage or documentation URL
-  npmUrl: string;        // https://www.npmjs.com/package/<packageName>
+  name: string;            // ESLint namespace prefix, e.g. "unicorn", "@typescript-eslint"
+  packageName: string;     // npm package name, e.g. "eslint-plugin-unicorn", "typescript-eslint"
+  description: string;     // One-line description of the plugin
+  url: string;             // Plugin homepage or documentation URL
+  npmUrl: string;          // https://www.npmjs.com/package/<packageName>
+  verifiedVersion: string; // npm version this data was last verified against
   rules: Record<string, RuleData>;
   configs: Record<string, ConfigData>;
 }
@@ -75,28 +76,26 @@ interface PluginData {
 ```typescript
 interface RuleData {
   // --- Syncable fields (verified by audit script) ---
-  name: string;                              // Rule name without plugin prefix, e.g. "no-console"
-  description: string;                       // From plugin meta.docs.description
-  type: "problem" | "suggestion" | "layout"; // From plugin meta.type
-  deprecated: boolean;                       // From plugin meta.deprecated
-  replacedBy: string[];                      // From plugin meta.replacedBy
-  fixable: "code" | "whitespace" | null;     // From plugin meta.fixable
-  hasSuggestions: boolean;                    // From plugin meta.hasSuggestions
-  requiresTypeChecking: boolean;             // From plugin meta.docs.requiresTypeChecking
-  recommended: boolean | "strict" | "stylistic"; // From plugin meta.docs.recommended
-  docs: string;                              // From plugin meta.docs.url
+  name: string;                // Rule name without plugin prefix, e.g. "no-console"
+  description: string;         // From plugin meta.docs.description
+  eslintType: EslintType;      // From plugin meta.type — "problem" | "suggestion" | "layout"
+  isDeprecated: boolean;       // From plugin meta.deprecated
+  replacedBy: string[];        // From plugin meta.replacedBy
+  hasAutoFix: boolean;         // From plugin meta.fixable (true if fixable)
+  hasSuggestions: boolean;     // From plugin meta.hasSuggestions
+  requiresTypeChecking: boolean; // From plugin meta.docs.requiresTypeChecking
+  belongsToSet: RuleSet | null;  // From plugin meta.docs.recommended — "recommended" | "strict" | "stylistic" | null
+  docs: string;                // From plugin meta.docs.url
 
-  // --- Curated fields (require human judgment) ---
-  category: RuleCategory;                    // See category table in section 3
-  complexity: 1 | 2 | 3 | 4 | 5;            // See complexity scale in section 3
-  usefulness: 1 | 2 | 3 | 4 | 5;            // See usefulness scale in section 3
-  controversiness: 1 | 2 | 3 | 4 | 5;       // See controversiness scale in section 3
+  // --- Curated fields (require human judgment, nullable until assessed) ---
+  tags: RuleTag[];             // See tag taxonomy in section 3
+  rates: RuleRates;            // See rating scales in section 3
 }
 ```
 
-**Syncable fields** are the 10 fields that the audit script (`npm run audit`) can verify automatically against the installed plugin. When the plugin provides this data in its `meta` object, use those values. See section 6 for handling missing metadata.
+**Syncable fields** are the 10 fields that the audit script (`npm run audit`) can verify automatically against the installed plugin. When the plugin provides this data in its `meta` object, use those values. See section 6 for handling missing metadata. Use the enum-like `eslintTypes` and `sets` objects from `types.ts` instead of string literals.
 
-**Curated fields** are the 4 fields that require human assessment. See section 3 for how to rate them.
+**Curated fields** require human assessment. See section 3 for how to rate them. If a curated field has not been assessed yet, set it to `null` (for individual ratings) or `[]` (for tags).
 
 ### ConfigData Fields
 
@@ -114,29 +113,60 @@ interface ConfigData {
 
 ## 3. Curated Field Assessment Guide
 
-### Category Assignment
+### Tag Assignment
 
-Each rule must be assigned one of the 16 `RuleCategory` values. Use the table below to decide which category fits.
+Each rule gets a `tags: RuleTag[]` array. Tags use a `group:value` prefix system across three dimensions. A rule should have **at least one `category:` tag** and may have additional `scope:` and `feature:` tags. Use the enum-like `tags` object from `types.ts` (e.g. `tags.category.error`) instead of string literals.
 
-| Category | When to use | Examples from existing data |
+#### `category:` tags — what kind of problem does the rule address?
+
+| Tag | When to use | Examples |
 |---|---|---|
-| `possible-errors` | Rule catches code that is likely a bug or will throw at runtime | `no-debugger`, `no-constant-condition`, `no-floating-promises` |
-| `best-practices` | Rule enforces patterns that avoid subtle bugs or improve code quality | `eqeqeq`, `curly`, `no-eval`, `no-else-return` |
-| `style` | Rule enforces cosmetic or naming preferences | `prevent-abbreviations`, `filename-case`, `no-null` |
-| `es6` | Rule relates to ES6+ syntax features | `no-var`, `prefer-const`, `prefer-template` |
-| `variables` | Rule relates to variable declarations or scoping | `no-unused-vars`, `no-shadow`, `no-undef` |
-| `performance` | Rule prevents patterns with measurable perf impact | *(none catalogued yet)* |
-| `security` | Rule prevents security vulnerabilities | *(none catalogued yet)* |
-| `accessibility` | Rule enforces a11y best practices | *(none catalogued yet)* |
-| `typescript` | Rule is specific to TypeScript type system features | `no-explicit-any`, `strict-boolean-expressions`, `consistent-type-imports` |
-| `react` | Rule is specific to React patterns | *(none catalogued yet)* |
-| `vue` | Rule is specific to Vue patterns | *(none catalogued yet)* |
-| `node` | Rule is specific to Node.js APIs or patterns | `prefer-node-protocol` |
-| `imports` | Rule relates to import/export statements | `no-duplicate-imports` |
-| `regexp` | Rule relates to regular expressions | `better-regex` |
-| `other` | Rule does not fit any of the above | *(none catalogued yet)* |
+| `category:error` | Catches code that is likely a bug or will throw at runtime | `no-debugger`, `no-constant-condition`, `no-floating-promises` |
+| `category:best-practice` | Enforces patterns that avoid subtle bugs or improve code quality | `eqeqeq`, `no-eval`, `no-else-return`, `no-var` |
+| `category:style` | Enforces cosmetic preferences (formatting, syntax choices) | `curly`, `no-null`, `prefer-ternary`, `no-nested-ternary` |
+| `category:naming` | Enforces naming conventions | `naming-convention`, `prevent-abbreviations`, `filename-case` |
+| `category:performance` | Prevents patterns with measurable perf impact | *(none catalogued yet)* |
+| `category:security` | Prevents security vulnerabilities | `no-eval`, `no-implied-eval` |
+| `category:a11y` | Enforces accessibility best practices | *(none catalogued yet)* |
 
-If a rule could fit multiple categories, choose the **most specific** one. For example, a TypeScript rule about imports should be `typescript` if the rule is fundamentally about type-system features, or `imports` if it applies broadly and just happens to have TS support.
+#### `scope:` tags — what ecosystem/runtime does it apply to?
+
+| Tag | When to use | Examples |
+|---|---|---|
+| `scope:typescript` | Rule is TypeScript-specific or type-checking-aware | `no-explicit-any`, `no-floating-promises`, `consistent-type-imports` |
+| `scope:react` | Rule is React-specific | *(none catalogued yet)* |
+| `scope:vue` | Rule is Vue-specific | *(none catalogued yet)* |
+| `scope:svelte` | Rule is Svelte-specific | *(none catalogued yet)* |
+| `scope:astro` | Rule is Astro-specific | *(none catalogued yet)* |
+| `scope:node` | Rule is Node.js-specific | `prefer-node-protocol` |
+| `scope:browser` | Rule is browser-specific | *(none catalogued yet)* |
+
+#### `feature:` tags — what code area does it address?
+
+| Tag | When to use | Examples |
+|---|---|---|
+| `feature:variable` | Variable declarations, scoping, shadowing | `no-unused-vars`, `no-shadow`, `no-var`, `prefer-const` |
+| `feature:import` | Import/export statements | `no-duplicate-imports`, `consistent-type-imports`, `prefer-node-protocol` |
+| `feature:async` | Promises, async/await | `no-floating-promises`, `no-misused-promises` |
+| `feature:regex` | Regular expressions | `better-regex` |
+| `feature:type` | Type system features | `no-explicit-any`, `no-unsafe-assignment` |
+| `feature:dom` | DOM-related | *(none catalogued yet)* |
+| `feature:testing` | Test-related | *(none catalogued yet)* |
+| `feature:class` | Class declarations and methods | *(none catalogued yet)* |
+| `feature:function` | Function declarations and expressions | *(none catalogued yet)* |
+| `feature:module` | Module system patterns | *(none catalogued yet)* |
+| `feature:array` | Array methods and patterns | `no-array-for-each`, `prefer-array-flat-map` |
+| `feature:object` | Object patterns | *(none catalogued yet)* |
+| `feature:string` | String patterns | `prefer-template` |
+| `feature:number` | Number patterns | `prefer-number-properties` |
+| `feature:error-handling` | Error handling patterns | `error-message` |
+
+#### Tagging guidelines
+
+- Every rule must have **at least one `category:` tag**.
+- Use **multiple tags** when a rule spans dimensions. E.g., `@typescript-eslint/no-floating-promises` gets `["category:error", "scope:typescript", "feature:async"]`.
+- `scope:` tags are only for rules that genuinely require that ecosystem. A rule that works everywhere (like `no-console`) gets no scope tag, even if it's included via a framework-specific plugin.
+- For unreviewed rules (auto-generated scaffolds), `tags` may be `[]` (empty array).
 
 ### Complexity Scale (1-5)
 
@@ -205,22 +235,26 @@ src/plugins/<plugin-name>/
 ```typescript
 // src/plugins/<plugin-name>/rules/<rule-name>/rule.ts
 import type { RuleData } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "<rule-name>",
   description: "<description from plugin meta>",
-  category: "<category>",
-  type: "<problem|suggestion|layout>",
-  deprecated: false,
+  eslintType: eslintTypes.<problem|suggestion|layout>,
+  isDeprecated: false,
   replacedBy: [],
-  fixable: <"code" | "whitespace" | null>,
+  hasAutoFix: <true | false>,
   hasSuggestions: <true | false>,
   requiresTypeChecking: <true | false>,
-  complexity: <1-5>,
-  usefulness: <1-5>,
-  controversiness: <1-5>,
-  recommended: <true | false | "strict" | "stylistic">,
+  belongsToSet: <sets.recommended | sets.strict | sets.stylistic | null>,
   docs: "<docs URL>",
+  tags: [tags.category.<tag>, ...],
+  rates: {
+    complexity: <1-5 | null>,
+    usefulness: <1-5 | null>,
+    controversiness: <1-5 | null>,
+    universality: <1-5 | null>,
+  },
 };
 ```
 
@@ -238,6 +272,7 @@ export const <pluginVarName>: PluginData = {
   description: "<one-line description>",
   url: "<plugin homepage>",
   npmUrl: "https://www.npmjs.com/package/<npm-package-name>",
+  verifiedVersion: "<npm version>",
   rules: {
     [ruleCamelName.name]: ruleCamelName,
     // ... more rules
@@ -327,8 +362,8 @@ Apply the rule selection policy from section 1. Document your selection rational
 
 For each selected rule, create `src/plugins/<plugin-name>/rules/<rule-name>/rule.ts`:
 
-- **Syncable fields**: Copy values from the audit output / plugin meta
-- **Curated fields**: Assess using the guide in section 3
+- **Syncable fields**: Copy values from the audit output / plugin meta. Use enum-like objects (`eslintTypes`, `sets`) instead of string literals
+- **Curated fields**: Assess using the guide in section 3. Use `tags.*` enum objects instead of string literals
 
 ### Step 6: Create Plugin Index
 
@@ -447,7 +482,7 @@ For every catalogued rule, commit a test fixture and a corresponding test that v
 - **Fixture**: A `.js` or `.ts` snippet in the rule's directory that should trigger the rule
 - **Test**: Runs ESLint programmatically against the fixture and asserts the rule reports a diagnostic
 
-If the rule is **fixable** (`fixable: "code"` or `fixable: "whitespace"`), also verify the `--fix` output produces the expected result.
+If the rule is **fixable** (`hasAutoFix: true`), also verify the `--fix` output produces the expected result.
 
 If the rule **has suggestions** (`hasSuggestions: true`), verify the suggestions array is present and non-empty.
 
@@ -598,10 +633,10 @@ Copy this checklist into your PR description for reviewers:
 
 #### Syncable Field Accuracy
 - [ ] `npm run audit` shows 0 metadata drift for this plugin
-- [ ] Description, type, deprecated, replacedBy, fixable, hasSuggestions, requiresTypeChecking, recommended, and docs match plugin metadata
+- [ ] description, eslintType, isDeprecated, replacedBy, hasAutoFix, hasSuggestions, requiresTypeChecking, belongsToSet, and docs match plugin metadata
 
 #### Curated Field Quality
-- [ ] Categories are appropriate per the category table
+- [ ] Tags are appropriate per the tag taxonomy tables
 - [ ] Complexity ratings align with anchor rules
 - [ ] Usefulness ratings align with anchor rules
 - [ ] Controversiness ratings align with anchor rules
