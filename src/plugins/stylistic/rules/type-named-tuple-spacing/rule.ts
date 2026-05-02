@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "type-named-tuple-spacing",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.style/rules/type-named-tuple-spacing",
-  tags: [],
+  tags: [tags.category.style],
   rates: {
     complexity: 1,
     usefulness: 1,

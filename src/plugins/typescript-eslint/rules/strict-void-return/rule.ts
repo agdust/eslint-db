@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "strict-void-return",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/strict-void-return",
-  tags: [],
+  tags: [tags.category.bugPrevention],
   rates: {
     complexity: 3,
     usefulness: 3,

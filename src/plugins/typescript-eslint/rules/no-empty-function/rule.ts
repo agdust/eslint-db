@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-empty-function",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/no-empty-function",
-  tags: [],
+  tags: [tags.category.bugPrevention],
   rates: {
     complexity: 1,
     usefulness: 2,

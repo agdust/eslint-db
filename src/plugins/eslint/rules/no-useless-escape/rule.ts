@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-useless-escape",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://eslint.org/docs/latest/rules/no-useless-escape",
-  tags: [],
+  tags: [tags.category.bugPrevention],
   rates: {
     complexity: 2,
     usefulness: 3,

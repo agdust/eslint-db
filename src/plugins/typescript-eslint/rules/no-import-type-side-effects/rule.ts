@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-import-type-side-effects",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-import-type-side-effects",
-  tags: [],
+  tags: [tags.category.convention],
   rates: {
     complexity: 2,
     usefulness: 3,

@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-unnecessary-qualifier",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-unnecessary-qualifier",
-  tags: [],
+  tags: [tags.category.convention],
   rates: {
     complexity: 2,
     usefulness: 2,

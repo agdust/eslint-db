@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { eslintTypes, sets } from "../../../../types.js";
+import { tags, eslintTypes, sets } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "constructor-super",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://eslint.org/docs/latest/rules/constructor-super",
-  tags: [],
+  tags: [tags.category.error],
   rates: {
     complexity: 2,
     usefulness: 5,

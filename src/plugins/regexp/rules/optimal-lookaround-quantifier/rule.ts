@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "optimal-lookaround-quantifier",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://ota-meshi.github.io/eslint-plugin-regexp/rules/optimal-lookaround-quantifier.html",
-  tags: [],
+  tags: [tags.category.bugPrevention],
   rates: {
     complexity: 3,
     usefulness: 3,

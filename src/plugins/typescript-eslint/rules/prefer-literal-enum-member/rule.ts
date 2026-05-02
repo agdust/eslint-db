@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-literal-enum-member",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/prefer-literal-enum-member",
-  tags: [],
+  tags: [tags.category.bestPractice],
   rates: {
     complexity: 1,
     usefulness: 3,

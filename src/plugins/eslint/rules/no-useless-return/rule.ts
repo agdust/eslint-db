@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-useless-return",
-  tags: [tags.category.bestPractice],
+  tags: [tags.category.convention],
   rates: {
     complexity: 2,
     usefulness: 2,

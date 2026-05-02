@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-mixed-enums",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/no-mixed-enums",
-  tags: [],
+  tags: [tags.category.bugPrevention],
   rates: {
     complexity: 3,
     usefulness: 4,

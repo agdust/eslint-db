@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-potential-component-option-typo",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/no-potential-component-option-typo.html",
-  tags: [],
+  tags: [tags.category.bugPrevention],
   rates: {
     complexity: 2,
     usefulness: 2,

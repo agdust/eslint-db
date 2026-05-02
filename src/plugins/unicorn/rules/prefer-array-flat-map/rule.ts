@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/prefer-array-flat-map.md",
-  tags: [tags.category.bestPractice, tags.feature.array],
+  tags: [tags.category.convention, tags.feature.array],
   rates: {
     complexity: 1,
     usefulness: 2,

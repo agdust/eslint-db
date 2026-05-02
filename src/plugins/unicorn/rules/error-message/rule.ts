@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/error-message.md",
-  tags: [tags.category.bestPractice, tags.feature.errorHandling],
+  tags: [tags.category.bugPrevention, tags.feature.errorHandling],
   rates: {
     complexity: 1,
     usefulness: 3,

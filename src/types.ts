@@ -2,10 +2,16 @@
 export const tags = {
   /** category: — what kind of problem does it address? */
   category: {
+    /** Catches code that is almost certainly a bug or will throw at runtime (e.g. `no-debugger`, `no-constant-condition`). */
     error: "category:error",
+    /** Bans patterns whose misuse is a common source of hard-to-debug bugs, even if the code itself runs fine (e.g. `eqeqeq`, `no-implicit-coercion`, `no-bitwise`). Sits between `error` and `best-practice`. */
+    bugPrevention: "category:bug-prevention",
+    /** Enforces a substantive code change that affects what the program does or can do — adds branches, restricts mutation, requires handling, etc. (e.g. `default-case`, `prefer-const`, `no-var`, `consistent-return`). Test: would the runtime behavior or set of allowed programs change if the rule were enforced? If yes → `bestPractice`. */
     bestPractice: "category:best-practice",
+    /** Pure visual formatting handled by a formatter — whitespace, punctuation, line breaks, character choices (e.g. `semi`, `indent`, `quotes`, `comma-dangle`, `*-spacing`). Test: would Prettier (or similar) make this rule redundant? If yes → `style`. */
     style: "category:style",
-    naming: "category:naming",
+    /** Code-shape or expression-form choices with no behavioral impact — "we agreed to write code this way" (e.g. `camelcase`, `naming-convention`, `filename-case`, `no-null`, `curly`, `prefer-template`, `consistent-type-imports`). Test: does the rule pick between equivalent ways to express the same intent? If yes → `convention`. */
+    convention: "category:convention",
     performance: "category:performance",
     security: "category:security",
     a11y: "category:a11y",

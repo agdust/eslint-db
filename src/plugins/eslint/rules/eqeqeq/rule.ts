@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/eqeqeq",
-  tags: [tags.category.bestPractice],
+  tags: [tags.category.bugPrevention],
   rates: {
     complexity: 1,
     usefulness: 4,

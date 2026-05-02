@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "ban-tslint-comment",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/ban-tslint-comment",
-  tags: [],
+  tags: [tags.category.convention],
   rates: {
     complexity: 2,
     usefulness: 3,

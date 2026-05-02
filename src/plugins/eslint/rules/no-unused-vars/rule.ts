@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://eslint.org/docs/latest/rules/no-unused-vars",
-  tags: [tags.category.error, tags.feature.variable],
+  tags: [tags.category.bugPrevention, tags.feature.variable],
   rates: {
     complexity: 3,
     usefulness: 4,

@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { sets, eslintTypes } from "../../../../types.js";
+import { tags, sets, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "prefer-find",
@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/prefer-find",
-  tags: [],
+  tags: [tags.category.performance],
   rates: {
     complexity: 2,
     usefulness: 2,

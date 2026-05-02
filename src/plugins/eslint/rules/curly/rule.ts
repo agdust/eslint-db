@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/curly",
-  tags: [tags.category.style],
+  tags: [tags.category.convention],
   rates: {
     complexity: 1,
     usefulness: 3,

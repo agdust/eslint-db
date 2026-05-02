@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/prefer-node-protocol.md",
-  tags: [tags.category.bestPractice, tags.scope.node, tags.feature.import],
+  tags: [tags.category.convention, tags.scope.node, tags.feature.import],
   rates: {
     complexity: 1,
     usefulness: 2,

@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/no-unnecessary-condition",
-  tags: [tags.category.bestPractice, tags.scope.typescript],
+  tags: [tags.category.bugPrevention, tags.scope.typescript],
   rates: {
     complexity: 3,
     usefulness: 3,

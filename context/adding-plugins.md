@@ -121,13 +121,28 @@ Each rule gets a `tags: RuleTag[]` array. Tags use a `group:value` prefix system
 
 | Tag | When to use | Examples |
 |---|---|---|
-| `category:error` | Catches code that is likely a bug or will throw at runtime | `no-debugger`, `no-constant-condition`, `no-floating-promises` |
-| `category:best-practice` | Enforces patterns that avoid subtle bugs or improve code quality | `eqeqeq`, `no-eval`, `no-else-return`, `no-var` |
-| `category:style` | Enforces cosmetic preferences (formatting, syntax choices) | `curly`, `no-null`, `prefer-ternary`, `no-nested-ternary` |
-| `category:naming` | Enforces naming conventions | `naming-convention`, `prevent-abbreviations`, `filename-case` |
+| `category:error` | Catches code that is almost certainly a bug or will throw at runtime. **Test:** would a normal program ever want this? | `no-debugger`, `no-constant-condition`, `no-floating-promises`, `no-fallthrough`, `no-unreachable`, `no-undef` |
+| `category:bug-prevention` | Bans patterns whose misuse is a common source of hard-to-debug bugs, even if the code itself runs fine. Sits between `error` and `best-practice`. **Test:** the code works, but does the pattern frequently lead to subtle bugs? | `eqeqeq`, `no-implicit-coercion`, `no-bitwise`, `no-param-reassign`, `no-mixed-operators`, `no-return-assign`, `no-shadow`, `radix` |
+| `category:best-practice` | Enforces a substantive code change that affects what the program does or what programs are allowed — adds branches, restricts mutation, requires handling. **Test:** does enforcing the rule change runtime behavior or rule out a class of programs? | `default-case`, `prefer-const`, `no-var`, `consistent-return`, `require-await`, `no-throw-literal` |
+| `category:style` | Pure visual formatting — whitespace, punctuation, line breaks, character choices. **Test:** would a formatter (Prettier, dprint) make this rule redundant? | `semi`, `indent`, `quotes`, `comma-dangle`, `*-spacing`, `eol-last`, `max-len`, `no-trailing-spaces`, `linebreak-style` |
+| `category:convention` | Code-shape or expression-form choices with no behavioral impact — picks between equivalent ways to express the same intent. Covers naming and "how we write it". **Test:** does the rule pick one of several semantically equivalent expressions? | `camelcase`, `naming-convention`, `filename-case`, `prevent-abbreviations`, `no-null`, `no-useless-undefined`, `curly`, `prefer-template`, `prefer-ternary`, `no-nested-ternary`, `no-confusing-arrow`, `consistent-type-imports`, `member-delimiter-style`, `jsx-pascal-case`, `jsx-self-closing-comp`, `no-else-return` |
 | `category:performance` | Prevents patterns with measurable perf impact | *(none catalogued yet)* |
 | `category:security` | Prevents security vulnerabilities | `no-eval`, `no-implied-eval` |
 | `category:a11y` | Enforces accessibility best practices | *(none catalogued yet)* |
+
+##### Borderline cases and how to call them
+
+The boundary between adjacent categories is the most common source of mis-tagging. Rules of thumb:
+
+- **`style` vs `convention`.** Both are non-behavioral. The cut is *what is being chosen*. `style` chooses between visual variants of the *same code* (where do spaces go, do we use `'` or `"`, do we put trailing commas). `convention` chooses between *different ways of writing the code* that compile/run equivalently (`if (x) { y; }` vs `if (x) y;`, `null` vs `undefined`, `\`foo${x}\`` vs `"foo" + x`, `import type X` vs `import { type X }`). A formatter can do `style`. A formatter generally cannot do `convention` because the choice is at the AST level, not the token level. → `curly`, `no-null`, `prefer-template`, `prefer-ternary`, `consistent-type-imports`, `jsx-self-closing-comp` are all `convention`, not `style`.
+
+- **`convention` vs `best-practice`.** Both can change AST shape. The cut is *whether behavior changes*. `prefer-const` is `best-practice` because `const` actually disallows reassignment — it rules out programs `let` would allow. `no-var` is `best-practice` because `var` has different scoping than `let`/`const` (real semantic difference). `no-else-return` is `convention` because `if (x) return a; else return b` and `if (x) return a; return b` are exactly equivalent. `default-case` is `best-practice` because forcing a `default:` clause makes the developer decide what happens for unhandled values (changes the set of programs that pass review).
+
+- **`convention` vs `bug-prevention`.** If the *only* reason for the rule is "we agreed", it's `convention`. If the rule exists because the banned pattern is a known bug source, it's `bug-prevention`. `no-mixed-operators` is `bug-prevention` (precedence confusion is a real bug source), not `convention`. `no-bitwise` is `bug-prevention` (`|` vs `||` typos are a classic bug), even though some teams ban bitwise purely as convention — when in doubt, prefer the category that explains the rule's *origin*, not just one team's reason for adopting it.
+
+- **Multiple categories.** A rule may carry more than one `category:` tag if both genuinely apply. `no-eval` is both `bug-prevention` (eval'd code can have surprising bugs) and `security` (XSS vector); both tags are appropriate. Don't pile on tags speculatively, but don't be afraid to use two when the rule has two distinct justifications.
+
+- **Naming as a sub-case of convention.** Naming rules (`camelcase`, `naming-convention`, `filename-case`, `prevent-abbreviations`, `jsx-pascal-case`, `id-length`, etc.) are all `convention`. There is no separate `category:naming` — naming is the canonical example of a convention.
 
 #### `scope:` tags — what ecosystem/runtime does it apply to?
 

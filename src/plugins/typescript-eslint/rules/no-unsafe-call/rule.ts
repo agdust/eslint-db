@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-unsafe-call",
-  tags: [tags.category.error, tags.scope.typescript, tags.feature.type],
+  tags: [tags.category.bugPrevention, tags.scope.typescript, tags.feature.type],
   rates: {
     complexity: 3,
     usefulness: 5,

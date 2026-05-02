@@ -169,7 +169,7 @@ Tags use a `group:value` prefix system across three dimensions:
 
 | Group | Values |
 |-------|--------|
-| `category:` | `error`, `best-practice`, `style`, `naming`, `performance`, `security`, `a11y` |
+| `category:` | `error`, `bug-prevention`, `best-practice`, `style`, `convention`, `performance`, `security`, `a11y` |
 | `scope:` | `typescript`, `react`, `vue`, `svelte`, `astro`, `node`, `browser` |
 | `feature:` | `variable`, `import`, `async`, `regex`, `type`, `dom`, `testing`, `class`, `function`, `module`, `array`, `object`, `string`, `number`, `error-handling` |
 

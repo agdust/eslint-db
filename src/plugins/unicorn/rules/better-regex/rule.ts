@@ -12,7 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/better-regex.md",
-  tags: [tags.category.bestPractice, tags.feature.regex],
+  tags: [tags.category.convention, tags.feature.regex],
   rates: {
     complexity: 3,
     usefulness: 2,
