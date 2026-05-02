@@ -3,10 +3,9 @@ interface Props {
   label: string;
   value: number | null;
   description: string;
-  anchor?: string;
 }
 
-const { label, value, description, anchor } = Astro.props;
+const { label, value, description } = Astro.props;
 ---
 
 <span class="rating-label" title={description}>{label}</span>
@@ -16,23 +15,22 @@ const { label, value, description, anchor } = Astro.props;
   ))}
 </div>
 <span class="rating-value">{value ?? "\u2013"}</span>
-{anchor ? <a class="rating-help" href={`/about#${anchor}`} title={`What is ${label}?`}>?</a> : <span />}
 
 <style>
   .rating-label {
     color: var(--text-muted);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
   }
 
   .rating-dots {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.35rem;
     align-items: center;
   }
 
   .dot {
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     background: var(--bg-muted);
     border: 1px solid var(--border);
@@ -44,29 +42,8 @@ const { label, value, description, anchor } = Astro.props;
   }
 
   .rating-value {
-    font-size: 1rem;
+    font-size: 1.125rem;
     color: var(--text-muted);
     text-align: center;
-  }
-
-  .rating-help {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.1em;
-    height: 1.1em;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    font-size: 0.7em;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-decoration: none;
-    justify-self: center;
-  }
-
-  .rating-help:hover {
-    color: var(--link);
-    border-color: var(--link);
-    text-decoration: none;
   }
 </style>

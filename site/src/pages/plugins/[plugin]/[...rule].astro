@@ -4,7 +4,6 @@ import TypeBadge from "../../../components/TypeBadge.astro";
 import SetBadge from "../../../components/SetBadge.astro";
 import TagPill from "../../../components/TagPill.astro";
 import BoolIcon from "../../../components/BoolIcon.astro";
-import RelTypeBadge from "../../../components/RelTypeBadge.astro";
 import RatingBar from "../../../components/RatingBar.astro";
 import { plugins, relationships } from "../../../../../dist/index.js";
 import type { RuleData, PluginData } from "../../../../../dist/index.js";
@@ -40,10 +39,23 @@ const ruleRelationships = relationships.filter(
   (rel) => rel.rules[0] === qualifiedName || rel.rules[1] === qualifiedName
 );
 
-// Which configs include this rule
-const configMembership = Object.values(plugin.configs).filter(
-  (cfg) => ruleName in cfg.rules
-);
+// Group relationships by natural category
+const relationshipGroups: { heading: string; rels: typeof ruleRelationships }[] = [];
+const groupDefs: { types: string[]; heading: string }[] = [
+  { types: ["identical", "semi-identical"], heading: "Similar rules" },
+  { types: ["superset"], heading: "Superset rules" },
+  { types: ["subset"], heading: "Subset rules" },
+  { types: ["opposite"], heading: "Opposite rules" },
+  { types: ["conflict"], heading: "Conflicting rules" },
+  { types: ["replacement"], heading: "Replacement rules" },
+  { types: ["related"], heading: "Related rules" },
+];
+for (const gd of groupDefs) {
+  const matched = ruleRelationships.filter((r) => gd.types.includes(r.type));
+  if (matched.length > 0) {
+    relationshipGroups.push({ heading: gd.heading, rels: matched });
+  }
+}
 
 // Replaced-by rules
 const replacedByEntries = rule.replacedBy.map((name) => {
@@ -77,29 +89,37 @@ const hasRates =
 ---
 
 <Base title={`${pluginKey}/${ruleName}`}>
-  <nav class="breadcrumb">
-    <a href="/">Home</a>
-    <span class="sep">/</span>
-    <a href={`/plugins/${pluginKey}`}>{plugin.name}</a>
-    <span class="sep">/</span>
-    <span>{ruleName}</span>
-  </nav>
-
   <div class="rule-header">
-    <h1>{qualifiedName}</h1>
+    <h1><a href={`/plugins/${pluginKey}`} class="title-prefix">{pluginKey}</a><span class="title-sep">/</span>{ruleName}</h1>
+    {rule.isDeprecated && (
+      <div class="deprecated-warning">
+        This rule has been deprecated by its maintainers and may be removed in a future release.
+      </div>
+    )}
     <p class="rule-description">{rule.description}</p>
-
-    <div class="rule-badges">
-      <TypeBadge type={rule.eslintType} />
-      <SetBadge set={rule.belongsToSet} />
-      {rule.isDeprecated && <span class="badge badge-deprecated">deprecated</span>}
-    </div>
+    {rule.docs ? (
+      <a href={rule.docs} target="_blank" rel="noopener noreferrer" class="docs-link">
+        View original docs &rarr;
+      </a>
+    ) : (
+      <span class="docs-link docs-link-none">No external docs available</span>
+    )}
   </div>
 
   <div class="rule-detail-grid">
     <section class="detail-card">
       <h3>Properties</h3>
       <dl class="props-list">
+        <div class="prop-row">
+          <dt>Type</dt>
+          <dd><TypeBadge type={rule.eslintType} /></dd>
+        </div>
+        {rule.belongsToSet && (
+          <div class="prop-row">
+            <dt>Config set</dt>
+            <dd><SetBadge set={rule.belongsToSet} /></dd>
+          </div>
+        )}
         <div class="prop-row">
           <dt>Autofix</dt>
           <dd><BoolIcon value={rule.hasAutoFix} /></dd>
@@ -112,20 +132,6 @@ const hasRates =
           <dt>Type-checking</dt>
           <dd><BoolIcon value={rule.requiresTypeChecking} /></dd>
         </div>
-        <div class="prop-row">
-          <dt>Deprecated</dt>
-          <dd><BoolIcon value={rule.isDeprecated} /></dd>
-        </div>
-        <div class="prop-row">
-          <dt>Type</dt>
-          <dd><TypeBadge type={rule.eslintType} /></dd>
-        </div>
-        {rule.belongsToSet && (
-          <div class="prop-row">
-            <dt>Config set</dt>
-            <dd><SetBadge set={rule.belongsToSet} /></dd>
-          </div>
-        )}
       </dl>
     </section>
 
@@ -133,25 +139,15 @@ const hasRates =
       <section class="detail-card">
         <h3>Ratings</h3>
         <div class="ratings-grid">
-          <RatingBar label="Complexity" value={rule.rates.complexity} description="1 = bans a single AST pattern, 5 = cross-file analysis / data flow" anchor="complexity" />
-          <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = formatting nitpick, 5 = catches crashing bugs" anchor="usefulness" />
-          <RatingBar label="Controversiness" value={rule.rates.controversiness} description="1 = no one disputes it, 5 = perennial source of arguments" anchor="controversiness" />
-          <RatingBar label="Universality" value={rule.rates.universality} description="1 = always right, zero false positives, 5 = heuristic-heavy, frequent false positives" anchor="universality" />
+          <RatingBar label="Complexity" value={rule.rates.complexity} description="1 = bans a single AST pattern, 5 = cross-file analysis / data flow" />
+          <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = formatting nitpick, 5 = catches crashing bugs" />
+          <RatingBar label="Controversiness" value={rule.rates.controversiness} description="1 = no one disputes it, 5 = perennial source of arguments" />
+          <RatingBar label="Universality" value={rule.rates.universality} description="1 = always right, zero false positives, 5 = heuristic-heavy, frequent false positives" />
         </div>
+        <a href="/about#ratings" class="ratings-help">What do these ratings mean?</a>
       </section>
     )}
   </div>
-
-  {rule.tags.length > 0 && (
-    <>
-      <h2>Tags</h2>
-      <div class="tags-section">
-        {rule.tags.map((tag) => (
-          <TagPill tag={tag} />
-        ))}
-      </div>
-    </>
-  )}
 
   {replacedByEntries.length > 0 && (
     <>
@@ -170,122 +166,79 @@ const hasRates =
     </>
   )}
 
-  {configMembership.length > 0 && (
+  {relationshipGroups.map((group) => (
     <>
-      <h2>Config membership</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Config</th>
-              <th>Description</th>
-              <th>Severity</th>
-            </tr>
-          </thead>
-          <tbody>
-            {configMembership.map((cfg) => {
-              const setting = cfg.rules[ruleName];
-              const severity = Array.isArray(setting) ? setting[0] : setting;
-              return (
-                <tr>
-                  <td><code>{cfg.name}</code></td>
-                  <td class="wrap">{cfg.description}</td>
-                  <td><code>{severity}</code></td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+      <h2>{group.heading}</h2>
+      <ul class="rel-list">
+        {group.rels.map((rel) => {
+          const other = rel.rules[0] === qualifiedName ? rel.rules[1] : rel.rules[0];
+          const otherUrl = rulePageUrl(other);
+          return (
+            <li>
+              {otherUrl ? (
+                <a href={otherUrl}>{other}</a>
+              ) : (
+                <code>{other}</code>
+              )}
+              {rel.description && <span class="rel-desc"> &mdash; {rel.description}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  ))}
+
+  {rule.tags.length > 0 && (
+    <>
+      <h2>Tags</h2>
+      <div class="tags-section">
+        {rule.tags.map((tag) => (
+          <TagPill tag={tag} />
+        ))}
       </div>
     </>
   )}
 
-  {ruleRelationships.length > 0 && (
-    <>
-      <h2>Relationships</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Type</th>
-              <th>Related rule</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ruleRelationships.map((rel) => {
-              const other = rel.rules[0] === qualifiedName ? rel.rules[1] : rel.rules[0];
-              const otherUrl = rulePageUrl(other);
-              return (
-                <tr>
-                  <td><RelTypeBadge type={rel.type} /></td>
-                  <td>
-                    {otherUrl ? (
-                      <a href={otherUrl}>{other}</a>
-                    ) : (
-                      <code>{other}</code>
-                    )}
-                  </td>
-                  <td class="wrap">{rel.description}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </>
-  )}
-
-  <div class="rule-links">
-    {rule.docs && (
-      <a href={rule.docs} target="_blank" rel="noopener noreferrer" class="ext-link">
-        Original docs &rarr;
-      </a>
-    )}
-    <a href={`/plugins/${pluginKey}`} class="ext-link">
-      &larr; Back to {plugin.name}
-    </a>
-  </div>
 </Base>
 
 <style>
-  .breadcrumb {
-    font-size: 1.0625rem;
-    margin-bottom: 1rem;
-    color: var(--text-muted);
-  }
-
-  .breadcrumb a {
-    color: var(--text-muted);
-  }
-
-  .breadcrumb a:hover {
+  .title-prefix {
     color: var(--link);
+    text-decoration: none;
+    font-weight: inherit;
   }
 
-  .breadcrumb .sep {
-    margin: 0 0.35rem;
+  .title-sep {
+    color: var(--text-muted);
+    margin: 0 0.1em;
   }
 
   .rule-header {
-    margin-bottom: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .deprecated-warning {
+    background: var(--problem-bg);
+    color: var(--problem-text);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-size: 1.0625rem;
+    margin-bottom: 1rem;
   }
 
   .rule-description {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+
+  .docs-link {
+    font-size: 1.125rem;
+    color: var(--link);
+  }
+
+  .docs-link-none {
     color: var(--text-muted);
-    font-size: 1.3125rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .rule-badges {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .badge-deprecated {
-    background: var(--problem-bg);
-    color: var(--problem-text);
   }
 
   .rule-detail-grid {
@@ -308,22 +261,28 @@ const hasRates =
 
   .ratings-grid {
     display: grid;
-    grid-template-columns: auto auto auto auto;
+    grid-template-columns: auto auto auto;
     justify-content: start;
     align-items: center;
     gap: 0 0.5rem;
   }
 
-  .ratings-grid > :nth-child(4n+1),
-  .ratings-grid > :nth-child(4n+2),
-  .ratings-grid > :nth-child(4n+3),
-  .ratings-grid > :nth-child(4n+4) {
+  .ratings-grid > :nth-child(3n+1),
+  .ratings-grid > :nth-child(3n+2),
+  .ratings-grid > :nth-child(3n+3) {
     padding: 0.45rem 0;
     border-bottom: 1px solid var(--border);
   }
 
-  .ratings-grid > :nth-last-child(-n+4) {
+  .ratings-grid > :nth-last-child(-n+3) {
     border-bottom: none;
+  }
+
+  .ratings-help {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: var(--link);
   }
 
   .props-list {
@@ -369,16 +328,17 @@ const hasRates =
     margin-bottom: 0.25rem;
   }
 
-  .rule-links {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
+  .rel-list {
+    padding-left: 1.25rem;
     font-size: 1.125rem;
+    margin-bottom: 1rem;
   }
 
-  .ext-link {
-    color: var(--link);
+  .rel-list li {
+    margin-bottom: 0.25rem;
+  }
+
+  .rel-desc {
+    color: var(--text-muted);
   }
 </style>
