@@ -1,50 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
 import PluginTable from "../components/PluginTable.astro";
-import { plugins, relationships } from "../../../dist/index.js";
+import { plugins } from "../../../dist/index.js";
 
-const allRules = Object.values(plugins).flatMap((p) => Object.values(p.rules));
-const totalRules = allRules.length;
+const totalRules = Object.values(plugins).flatMap((p) => Object.values(p.rules)).length;
 const totalPlugins = Object.keys(plugins).length;
-const totalAutofix = allRules.filter((r) => r.hasAutoFix).length;
-const totalDeprecated = allRules.filter((r) => r.isDeprecated).length;
-const totalRelationships = relationships.length;
-const totalTypeChecking = allRules.filter((r) => r.requiresTypeChecking).length;
 ---
 
 <Base title="Home">
-  <h1>Eslint DB</h1>
+  <h1>Catalogue of ESLint plugins and rules</h1>
   <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-    A typed catalogue of ESLint plugins, rules, configs, and relationships.
+    {totalPlugins} plugins, {totalRules} rules
   </p>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <span class="value">{totalRules}</span>
-      <span class="label">Rules</span>
-    </div>
-    <div class="stat-card">
-      <span class="value">{totalPlugins}</span>
-      <span class="label">Plugins</span>
-    </div>
-    <div class="stat-card">
-      <span class="value">{totalAutofix}</span>
-      <span class="label">Autofixable</span>
-    </div>
-    <div class="stat-card">
-      <span class="value">{totalDeprecated}</span>
-      <span class="label">Deprecated</span>
-    </div>
-    <div class="stat-card">
-      <span class="value">{totalRelationships}</span>
-      <span class="label">Relationships</span>
-    </div>
-    <div class="stat-card">
-      <span class="value">{totalTypeChecking}</span>
-      <span class="label">Type-checking</span>
-    </div>
-  </div>
-
-  <h2>Plugins</h2>
   <PluginTable plugins={plugins} />
 </Base>
