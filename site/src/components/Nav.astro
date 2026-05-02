@@ -2,7 +2,6 @@
 const links = [
   { href: "/about", label: "About" },
 ];
-const currentPath = Astro.url.pathname;
 ---
 
 <nav>
@@ -10,10 +9,7 @@ const currentPath = Astro.url.pathname;
     <a href="/" class="nav-brand">Eslint DB</a>
     <div class="nav-links">
       {links.map((link) => (
-        <a
-          href={link.href}
-          class:list={[{ active: currentPath === link.href || (link.href !== "/" && currentPath.startsWith(link.href)) }]}
-        >
+        <a href={link.href}>
           {link.label}
         </a>
       ))}
@@ -56,8 +52,7 @@ const currentPath = Astro.url.pathname;
     color: var(--text-muted);
   }
 
-  .nav-links a:hover,
-  .nav-links a.active {
+  .nav-links a:hover {
     color: var(--link);
     text-decoration: none;
   }

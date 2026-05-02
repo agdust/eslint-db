@@ -1,24 +1,21 @@
 ---
 import type { RuleData } from "../../../dist/index.js";
 import TypeBadge from "./TypeBadge.astro";
-import SetBadge from "./SetBadge.astro";
 import TagPill from "./TagPill.astro";
 import BoolIcon from "./BoolIcon.astro";
 
 interface Props {
   rules: Record<string, RuleData>;
   pluginKey: string;
+  variant?: "deprecated";
 }
 
-const { rules, pluginKey } = Astro.props;
+const { rules, pluginKey, variant } = Astro.props;
 
-const rows = Object.values(rules).sort((a, b) => {
-  if (a.isDeprecated !== b.isDeprecated) return a.isDeprecated ? 1 : -1;
-  return a.name.localeCompare(b.name);
-});
+const rows = Object.values(rules).sort((a, b) => a.name.localeCompare(b.name));
 ---
 
-<div class="table-wrap">
+<div class:list={["table-wrap", { "table-deprecated": variant === "deprecated" }]}>
   <table>
     <thead>
       <tr>
@@ -28,14 +25,12 @@ const rows = Object.values(rules).sort((a, b) => {
         <th>Fix</th>
         <th>Suggest</th>
         <th>Types</th>
-        <th>Depr.</th>
-        <th>Set</th>
         <th>Tags</th>
       </tr>
     </thead>
     <tbody>
       {rows.map((rule) => (
-        <tr class:list={[{ deprecated: rule.isDeprecated }]}>
+        <tr>
           <td>
             <a href={`/plugins/${pluginKey}/${rule.name}`}>
               {rule.name}
@@ -46,8 +41,6 @@ const rows = Object.values(rules).sort((a, b) => {
           <td><BoolIcon value={rule.hasAutoFix} /></td>
           <td><BoolIcon value={rule.hasSuggestions} /></td>
           <td><BoolIcon value={rule.requiresTypeChecking} /></td>
-          <td><BoolIcon value={rule.isDeprecated} /></td>
-          <td><SetBadge set={rule.belongsToSet} /></td>
           <td class="wrap">
             {rule.tags.map((tag) => (
               <TagPill tag={tag} />
@@ -60,7 +53,14 @@ const rows = Object.values(rules).sort((a, b) => {
 </div>
 
 <style>
-  tr.deprecated td {
-    opacity: 0.5;
+  .table-deprecated {
+    background: #fff0f0;
+    border-radius: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .table-deprecated {
+      background: #2a1818;
+    }
   }
 </style>

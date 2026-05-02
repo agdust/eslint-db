@@ -218,9 +218,6 @@ th {
   top: 0;
 }
 
-tr:hover {
-  background: var(--bg-surface);
-}
 
 td.wrap {
   white-space: normal;
@@ -290,24 +287,30 @@ details .rule-list li {
 }
 
 /* Plugin header */
-.plugin-header {
-  margin-bottom: 2rem;
+.page-header {
+  margin-bottom: 3rem;
 }
 
-.plugin-header p {
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
+.page-header .page-description {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  margin-bottom: 1rem;
 }
 
-.plugin-meta {
+.page-header .page-meta {
   display: flex;
   gap: 1rem;
   font-size: 1.0625rem;
   flex-wrap: wrap;
 }
 
-.plugin-meta span {
+.page-header .page-meta span {
   color: var(--text-muted);
+}
+
+.title-muted {
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
 /* Footer */

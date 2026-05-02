@@ -89,14 +89,14 @@ const hasRates =
 ---
 
 <Base title={`${pluginKey}/${ruleName}`}>
-  <div class="rule-header">
+  <div class="page-header">
     <h1><a href={`/plugins/${pluginKey}`} class="title-prefix">{pluginKey}</a><span class="title-sep">/</span>{ruleName}</h1>
     {rule.isDeprecated && (
       <div class="deprecated-warning">
         This rule has been deprecated by its maintainers and may be removed in a future release.
       </div>
     )}
-    <p class="rule-description">{rule.description}</p>
+    <p class="page-description">{rule.description}</p>
     {rule.docs ? (
       <a href={rule.docs} target="_blank" rel="noopener noreferrer" class="docs-link">
         View original docs &rarr;
@@ -213,22 +213,12 @@ const hasRates =
     margin: 0 0.1em;
   }
 
-  .rule-header {
-    margin-bottom: 3rem;
-  }
-
   .deprecated-warning {
     background: var(--problem-bg);
     color: var(--problem-text);
     border-radius: 6px;
     padding: 0.6rem 1rem;
     font-size: 1.0625rem;
-    margin-bottom: 1rem;
-  }
-
-  .rule-description {
-    font-size: 1.5rem;
-    line-height: 1.4;
     margin-bottom: 1rem;
   }
 

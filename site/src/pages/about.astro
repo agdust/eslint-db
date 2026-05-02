@@ -41,49 +41,101 @@ const ratingDims = [
   {
     name: "Complexity",
     id: "complexity",
-    description: "Internal complexity of the rule implementation. How hard is it to write and maintain? The simplest rules just ban every instance of an AST node (like no-console). The most complex ones track data flow across a codebase, check side-effects, purity, or rely on multiple heuristics.",
+    description:
+      "Internal complexity of the rule implementation. How hard is it to write and maintain? The simplest rules just ban every instance of an AST node (like no-console). The most complex ones track data flow across a codebase, check side-effects, purity, or rely on multiple heuristics.",
     levels: [
       { n: 1, label: "Bans a single AST pattern", ex: complexityEx[1] },
-      { n: 2, label: "Simple pattern matching with a few options", ex: complexityEx[2] },
-      { n: 3, label: "Requires scope analysis or multi-node tracking", ex: complexityEx[3] },
-      { n: 4, label: "Many heuristics, options, or edge cases", ex: complexityEx[4] },
-      { n: 5, label: "Cross-file analysis, data flow, side-effect checking", ex: complexityEx[5] },
+      {
+        n: 2,
+        label: "Simple pattern matching with a few options",
+        ex: complexityEx[2],
+      },
+      {
+        n: 3,
+        label: "Requires scope analysis or multi-node tracking",
+        ex: complexityEx[3],
+      },
+      {
+        n: 4,
+        label: "Many heuristics, options, or edge cases",
+        ex: complexityEx[4],
+      },
+      {
+        n: 5,
+        label: "Cross-file analysis, data flow, side-effect checking",
+        ex: complexityEx[5],
+      },
     ],
   },
   {
     name: "Usefulness",
     id: "usefulness",
-    description: "How much value enabling this rule brings. Rules that catch crashing bugs or security holes score highest. Rules about comma placement or minor formatting score lowest.",
+    description:
+      "How much value enabling this rule brings. Rules that catch crashing bugs or security holes score highest. Rules about comma placement or minor formatting score lowest.",
     levels: [
       { n: 1, label: "Formatting nitpick", ex: usefulnessEx[1] },
       { n: 2, label: "Minor style preference", ex: usefulnessEx[2] },
       { n: 3, label: "Catches real but rare issues", ex: usefulnessEx[3] },
       { n: 4, label: "Catches common mistakes", ex: usefulnessEx[4] },
-      { n: 5, label: "Catches crashing bugs or security holes", ex: usefulnessEx[5] },
+      {
+        n: 5,
+        label: "Catches crashing bugs or security holes",
+        ex: usefulnessEx[5],
+      },
     ],
   },
   {
     name: "Controversiness",
     id: "controversiness",
-    description: "How much disagreement this rule causes among developers. Some rules are universally accepted. Others start team debates every time someone proposes enabling them.",
+    description:
+      "How much disagreement this rule causes among developers. Some rules are universally accepted. Others start team debates every time someone proposes enabling them.",
     levels: [
       { n: 1, label: "No one disputes it", ex: controversinessEx[1] },
-      { n: 2, label: "Most teams enable it without debate", ex: controversinessEx[2] },
-      { n: 3, label: "Some teams enable it, others don't", ex: controversinessEx[3] },
+      {
+        n: 2,
+        label: "Most teams enable it without debate",
+        ex: controversinessEx[2],
+      },
+      {
+        n: 3,
+        label: "Some teams enable it, others don't",
+        ex: controversinessEx[3],
+      },
       { n: 4, label: "Often triggers team debates", ex: controversinessEx[4] },
-      { n: 5, label: "Perennial source of arguments", ex: controversinessEx[5] },
+      {
+        n: 5,
+        label: "Perennial source of arguments",
+        ex: controversinessEx[5],
+      },
     ],
   },
   {
     name: "Universality",
     id: "universality",
-    description: "How much you can rely on the rule without thinking. A universality-1 rule like no-debugger is always right \u2014 you never need to question it. A universality-5 rule uses heuristics that produce false positives, so you'll regularly mute it with inline comments.",
+    description:
+      "How much you can rely on the rule without thinking. A universality-1 rule like no-debugger is always right \u2014 you never need to question it. A universality-5 rule uses heuristics that produce false positives, so you'll regularly mute it with inline comments.",
     levels: [
-      { n: 1, label: "Always right, zero false positives", ex: universalityEx[1] },
-      { n: 2, label: "Rarely wrong, occasional edge case", ex: universalityEx[2] },
-      { n: 3, label: "Mostly right, some legitimate exceptions", ex: universalityEx[3] },
+      {
+        n: 1,
+        label: "Always right, zero false positives",
+        ex: universalityEx[1],
+      },
+      {
+        n: 2,
+        label: "Rarely wrong, occasional edge case",
+        ex: universalityEx[2],
+      },
+      {
+        n: 3,
+        label: "Mostly right, some legitimate exceptions",
+        ex: universalityEx[3],
+      },
       { n: 4, label: "Often needs inline disables", ex: universalityEx[4] },
-      { n: 5, label: "Heuristic-heavy, frequent false positives", ex: universalityEx[5] },
+      {
+        n: 5,
+        label: "Heuristic-heavy, frequent false positives",
+        ex: universalityEx[5],
+      },
     ],
   },
 ];
@@ -93,38 +145,43 @@ const ratingDims = [
   <h1>About</h1>
 
   <p class="intro">
-    Eslint DB is a typed, machine-readable database of {totalRules} ESLint rules across {totalPlugins} plugins.
-    It adds what plugin docs don't provide: curated ratings, cross-plugin relationships, and multi-dimensional tags.
+    Eslint DB is a typed, machine-readable database of {totalRules} ESLint rules across
+    {totalPlugins} plugins. It adds what plugin docs don't provide: curated ratings,
+    cross-plugin relationships, and multi-dimensional tags.
   </p>
 
   <h2>Rating system</h2>
   <p class="rating-intro">
-    Each rule is rated on four dimensions, 1&ndash;5. Ratings are human-assessed.
-    Unreviewed fields are null (shown as &ldquo;&ndash;&rdquo;).
+    Each rule is rated on four dimensions, 1&ndash;5. Ratings are
+    human-assessed. Unreviewed fields are null (shown as &ldquo;&ndash;&rdquo;).
   </p>
 
-  {ratingDims.map((dim) => (
-    <div class="rate-block" id={dim.id}>
-      <h3>{dim.name}</h3>
-      <p class="rate-desc">{dim.description}</p>
-      <ol class="levels">
-        {dim.levels.map((lvl) => {
-          const link = exLink(lvl.ex);
-          return (
-            <li class="level">
-              <span class="level-num">{lvl.n}</span>
-              <span class="level-label">{lvl.label}</span>
-              {link ? (
-                <a class="level-ex" href={link}>{exLabel(lvl.ex)}</a>
-              ) : (
-                <span class="level-ex empty">&ndash;</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  ))}
+  {
+    ratingDims.map((dim) => (
+      <div class="rate-block" id={dim.id}>
+        <h3>{dim.name}</h3>
+        <p class="rate-desc">{dim.description}</p>
+        <ol class="levels">
+          {dim.levels.map((lvl) => {
+            const link = exLink(lvl.ex);
+            return (
+              <li class="level">
+                <span class="level-num">{lvl.n}</span>
+                <span class="level-label">{lvl.label}</span>
+                {link ? (
+                  <a class="level-ex" href={link}>
+                    {exLabel(lvl.ex)}
+                  </a>
+                ) : (
+                  <span class="level-ex empty">&ndash;</span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))
+  }
 </Base>
 
 <style>
@@ -188,6 +245,8 @@ const ratingDims = [
     flex-shrink: 0;
     width: 1.5rem;
     text-align: center;
+    top: 2px;
+    position: relative;
   }
 
   .level-label {
