@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/no-console-spaces.md",
   tags: [tags.category.style],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 1,
-    controversiness: 1,
-    universality: 1,
+    consensus: 5,
+    reliability: 5,
   },
 };

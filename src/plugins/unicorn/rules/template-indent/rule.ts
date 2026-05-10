@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/template-indent.md",
   tags: [tags.category.style],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 1,
-    controversiness: 3,
-    universality: 2,
+    consensus: 3,
+    reliability: 4,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/no-watch-after-await.html",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 5,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

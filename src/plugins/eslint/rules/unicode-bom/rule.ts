@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/unicode-bom",
   tags: [tags.category.style],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 2,
-    controversiness: 1,
-    universality: 1,
+    consensus: 5,
+    reliability: 5,
   },
 };

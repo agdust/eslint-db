@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/no-unsafe.md",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 5,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

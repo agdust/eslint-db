@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/prefer-optional-catch-binding.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 2,
-    controversiness: 2,
-    universality: 1,
+    consensus: 4,
+    reliability: 5,
   },
 };

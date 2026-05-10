@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/enforce-style-attribute.html",
   tags: [tags.category.convention],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 3,
-    controversiness: 3,
-    universality: 2,
+    consensus: 3,
+    reliability: 4,
   },
 };

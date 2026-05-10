@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/restrict-template-expressions",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 3,
-    controversiness: 3,
-    universality: 3,
+    consensus: 3,
+    reliability: 3,
   },
 };

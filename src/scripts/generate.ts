@@ -75,10 +75,10 @@ export const rule: RuleData = {
   docs: ${JSON.stringify(fields.docs)},
   tags: [],
   rates: {
-    complexity: null,
+    simplicity: null,
     usefulness: null,
-    controversiness: null,
-    universality: null,
+    consensus: null,
+    reliability: null,
   },
 };
 `;

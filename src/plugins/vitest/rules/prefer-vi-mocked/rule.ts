@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/prefer-vi-mocked.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 2,
-    controversiness: 3,
-    universality: 2,
+    consensus: 3,
+    reliability: 4,
   },
 };

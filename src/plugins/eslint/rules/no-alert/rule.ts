@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-alert",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 3,
-    controversiness: 1,
-    universality: 2,
+    consensus: 5,
+    reliability: 4,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/explicit-module-boundary-types",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 3,
-    controversiness: 4,
-    universality: 3,
+    consensus: 2,
+    reliability: 3,
   },
 };

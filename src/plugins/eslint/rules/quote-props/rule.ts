@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/quote-props",
   tags: [tags.category.convention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 3,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

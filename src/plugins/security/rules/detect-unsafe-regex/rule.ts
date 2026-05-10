@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/eslint-community/eslint-plugin-security/blob/main/docs/rules/detect-unsafe-regex.md",
   tags: [tags.category.security],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 5,
-    controversiness: 1,
-    universality: 2,
+    consensus: 5,
+    reliability: 4,
   },
 };

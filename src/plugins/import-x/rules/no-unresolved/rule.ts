@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/no-unresolved.md",
   tags: [tags.category.error],
   rates: {
-    complexity: 4,
+    simplicity: 2,
     usefulness: 5,
-    controversiness: 1,
-    universality: 3,
+    consensus: 5,
+    reliability: 3,
   },
 };

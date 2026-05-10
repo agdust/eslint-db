@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/no-children-prop.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 4,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

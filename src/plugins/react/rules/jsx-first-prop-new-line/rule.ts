@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/jsx-first-prop-new-line.md",
   tags: [tags.category.style],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 3,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

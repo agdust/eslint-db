@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/dynamic-import-chunkname.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 2,
-    controversiness: 3,
-    universality: 2,
+    consensus: 3,
+    reliability: 4,
   },
 };

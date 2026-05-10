@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jest-community/eslint-plugin-jest/blob/v29.15.2/docs/rules/no-focused-tests.md",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 4,
-    controversiness: 1,
-    universality: 1,
+    consensus: 5,
+    reliability: 5,
   },
 };

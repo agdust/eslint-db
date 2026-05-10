@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/eslint-community/eslint-plugin-security/blob/main/docs/rules/detect-no-csrf-before-method-override.md",
   tags: [tags.category.security],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 4,
-    controversiness: 1,
-    universality: 2,
+    consensus: 5,
+    reliability: 4,
   },
 };

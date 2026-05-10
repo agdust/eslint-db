@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/mustache-interpolation-spacing.html",
   tags: [tags.category.style],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 1,
-    controversiness: 3,
-    universality: 1,
+    consensus: 3,
+    reliability: 5,
   },
 };

@@ -183,17 +183,17 @@ The boundary between adjacent categories is the most common source of mis-taggin
 - `scope:` tags are only for rules that genuinely require that ecosystem. A rule that works everywhere (like `no-console`) gets no scope tag, even if it's included via a framework-specific plugin.
 - For unreviewed rules (auto-generated scaffolds), `tags` may be `[]` (empty array).
 
-### Complexity Scale (1-5)
+### Simplicity Scale (1-5)
 
-How hard is this rule to understand, configure, and work with?
+How simple and direct is this rule to understand, configure, and work with? **Higher = simpler.**
 
 | Score | Meaning | Anchor rules |
 |---|---|---|
-| **1** | Trivial — no configuration, obvious what it does | `no-debugger` (1), `no-console` (1), `eqeqeq` (1) |
-| **2** | Simple — may have basic options, easy to understand | `no-unused-vars` (2), `no-null` (2) |
+| **1** | Very complex — large configuration surface, intricate behavior | `naming-convention` (1) |
+| **2** | Complex — requires understanding subtle semantics, many options | `strict-boolean-expressions` (2), `no-restricted-syntax` (2) |
 | **3** | Moderate — meaningful configuration surface or nuanced behavior | `no-floating-promises` (3), `better-regex` (3), `prevent-abbreviations` (3) |
-| **4** | Complex — requires understanding subtle semantics, many options | `strict-boolean-expressions` (4), `no-restricted-syntax` (4) |
-| **5** | Very complex — large configuration surface, intricate behavior | `naming-convention` (5) |
+| **4** | Simple — may have basic options, easy to understand | `no-unused-vars` (4), `no-null` (4) |
+| **5** | Trivial — no configuration, obvious what it does | `no-debugger` (5), `no-console` (5), `eqeqeq` (5) |
 
 ### Usefulness Scale (1-5)
 
@@ -207,24 +207,36 @@ How broadly valuable is this rule across different projects?
 | **4** | Very useful — most projects should consider enabling | *(none catalogued at 4 yet)* |
 | **5** | Essential — nearly every project benefits from this rule | `no-unused-vars` (5), `no-debugger` (5), `eqeqeq` (5), `no-floating-promises` (5) |
 
-### Controversiness Scale (1-5)
+### Consensus Scale (1-5)
 
-How much debate surrounds whether this rule should be enabled?
+How much practitioners agree on whether this rule should be enabled. **Higher = more consensus.**
 
 | Score | Meaning | Anchor rules |
 |---|---|---|
-| **1** | Universally agreed — almost nobody disables this | `no-debugger` (1), `eqeqeq` (1), `no-unused-vars` (1), `no-floating-promises` (1) |
-| **2** | Broadly accepted — occasional legitimate reasons to disable | `no-restricted-syntax` (2) |
+| **1** | Highly debated — strong camps for and against | `prevent-abbreviations` (1), `no-null` (1) |
+| **2** | Controversial — frequently debated, many teams disable | `strict-boolean-expressions` (2), `naming-convention` (2) |
 | **3** | Mixed opinions — reasonable people disagree | `no-console` (3) |
-| **4** | Controversial — frequently debated, many teams disable | `strict-boolean-expressions` (4), `naming-convention` (4) |
-| **5** | Highly debated — strong camps for and against | `prevent-abbreviations` (5), `no-null` (5) |
+| **4** | Broadly accepted — occasional legitimate reasons to disable | `no-restricted-syntax` (4) |
+| **5** | Universally agreed — almost nobody disables this | `no-debugger` (5), `eqeqeq` (5), `no-unused-vars` (5), `no-floating-promises` (5) |
+
+### Reliability Scale (1-5)
+
+How much you can rely on the rule's signal without thinking. **Higher = more reliable** (fewer false positives, fewer inline disables needed).
+
+| Score | Meaning | Anchor rules |
+|---|---|---|
+| **1** | Heuristic-heavy, frequent false positives, many inline disables | *(populate as rules are reviewed)* |
+| **2** | Often needs inline disables to silence legitimate exceptions | *(populate as rules are reviewed)* |
+| **3** | Mostly right, some legitimate exceptions | *(populate as rules are reviewed)* |
+| **4** | Rarely wrong, occasional edge case | *(populate as rules are reviewed)* |
+| **5** | Always right, zero false positives | `no-debugger` (5), `eqeqeq` (5) |
 
 ### Assessment Process
 
 1. **Read the rule's documentation** thoroughly
-2. **Check GitHub issues** for the rule — frequent complaints or requests to change defaults indicate higher controversiness
+2. **Check GitHub issues** for the rule — frequent complaints or requests to change defaults indicate lower `consensus`; reports of false positives indicate lower `reliability`
 3. **Compare against anchor rules** in the tables above
-4. **Justify outlier ratings** in your PR if any score differs significantly from what the anchor rules would suggest
+4. **Justify outlier ratings** in your PR if any score differs significantly from what the anchor rules would suggest. Remember: all rates use **higher = better**, so a `consensus: 5` means "no one disputes it" and `consensus: 1` means "perennial argument"
 
 ---
 
@@ -265,10 +277,10 @@ export const rule: RuleData = {
   docs: "<docs URL>",
   tags: [tags.category.<tag>, ...],
   rates: {
-    complexity: <1-5 | null>,
+    simplicity: <1-5 | null>,
     usefulness: <1-5 | null>,
-    controversiness: <1-5 | null>,
-    universality: <1-5 | null>,
+    consensus: <1-5 | null>,
+    reliability: <1-5 | null>,
   },
 };
 ```
@@ -652,9 +664,10 @@ Copy this checklist into your PR description for reviewers:
 
 #### Curated Field Quality
 - [ ] Tags are appropriate per the tag taxonomy tables
-- [ ] Complexity ratings align with anchor rules
+- [ ] Simplicity ratings align with anchor rules
 - [ ] Usefulness ratings align with anchor rules
-- [ ] Controversiness ratings align with anchor rules
+- [ ] Consensus ratings align with anchor rules
+- [ ] Reliability ratings align with anchor rules
 - [ ] Outlier ratings are justified in the PR description
 
 #### Relationships

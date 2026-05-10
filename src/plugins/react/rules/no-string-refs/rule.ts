@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/no-string-refs.md",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 4,
-    controversiness: 2,
-    universality: 1,
+    consensus: 4,
+    reliability: 5,
   },
 };

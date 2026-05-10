@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-buffer-constructor",
   tags: [tags.category.error, tags.category.security],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 4,
-    controversiness: 1,
-    universality: 1,
+    consensus: 5,
+    reliability: 5,
   },
 };

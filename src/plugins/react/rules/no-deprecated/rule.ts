@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/no-deprecated.md",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 4,
-    controversiness: 1,
-    universality: 1,
+    consensus: 5,
+    reliability: 5,
   },
 };

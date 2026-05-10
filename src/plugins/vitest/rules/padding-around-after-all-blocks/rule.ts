@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/vitest-dev/eslint-plugin-vitest/blob/main/docs/rules/padding-around-after-all-blocks.md",
   tags: [tags.category.style],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 2,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

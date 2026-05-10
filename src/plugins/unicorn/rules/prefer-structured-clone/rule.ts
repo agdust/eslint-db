@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/sindresorhus/eslint-plugin-unicorn/blob/v64.0.0/docs/rules/prefer-structured-clone.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 3,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

@@ -29,7 +29,7 @@ For the vision of AI-driven config generation, more coverage = better recommenda
 
 **Options**:
 - **(A)** Stay highly curated (~30-50% of important rules per plugin) — quality over quantity
-- **(B)** Catalogue all non-deprecated rules, but curated fields (complexity/usefulness/controversiness) can initially be approximate and refined over time
+- **(B)** Catalogue all non-deprecated rules, but curated fields (simplicity/usefulness/consensus/reliability) can initially be approximate and refined over time
 - **(C)** Two tiers: "curated" rules with full human-assessed scores, and "indexed" rules with only syncable metadata and auto-generated placeholder scores
 
 **Your answer**:
@@ -85,7 +85,7 @@ Yes, deprecated also should be described
 
 ## Q6: Auto-Generation Script
 
-Adding rules manually is slow. We could build a script that reads plugin metadata and generates `rule.ts` scaffold files automatically, with syncable fields pre-filled and curated fields set to placeholder values (e.g., `complexity: 3, usefulness: 3, controversiness: 3`).
+Adding rules manually is slow. We could build a script that reads plugin metadata and generates `rule.ts` scaffold files automatically, with syncable fields pre-filled and curated fields set to placeholder values (e.g., `simplicity: 3, usefulness: 3, consensus: 3`).
 
 **Options**:
 - **(A)** Build it — speed up data population massively, refine curated scores later

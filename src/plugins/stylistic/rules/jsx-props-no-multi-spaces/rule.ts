@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.style/rules/jsx-props-no-multi-spaces",
   tags: [tags.category.style],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 3,
-    controversiness: 3,
-    universality: 1,
+    consensus: 3,
+    reliability: 5,
   },
 };

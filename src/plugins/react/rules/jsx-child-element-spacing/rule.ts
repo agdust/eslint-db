@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/jsx-child-element-spacing.md",
   tags: [tags.category.style],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 1,
-    controversiness: 3,
-    universality: 2,
+    consensus: 3,
+    reliability: 4,
   },
 };

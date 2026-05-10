@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jest-community/eslint-plugin-jest/blob/v29.15.2/docs/rules/no-error-equal.md",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 2,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

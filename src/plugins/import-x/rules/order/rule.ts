@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/order.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 2,
-    controversiness: 4,
-    universality: 2,
+    consensus: 2,
+    reliability: 4,
   },
 };

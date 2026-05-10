@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-dynamic-delete",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 2,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

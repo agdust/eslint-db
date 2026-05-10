@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-mixed-requires.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 3,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

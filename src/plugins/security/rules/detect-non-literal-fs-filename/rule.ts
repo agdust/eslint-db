@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/eslint-community/eslint-plugin-security/blob/main/docs/rules/detect-non-literal-fs-filename.md",
   tags: [tags.category.security],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 4,
-    controversiness: 1,
-    universality: 4,
+    consensus: 5,
+    reliability: 2,
   },
 };

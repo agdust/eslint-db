@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-new-require",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 3,
-    controversiness: 1,
-    universality: 1,
+    consensus: 5,
+    reliability: 5,
   },
 };

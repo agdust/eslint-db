@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/use-unknown-in-catch-callback-variable",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 3,
-    controversiness: 3,
-    universality: 3,
+    consensus: 3,
+    reliability: 3,
   },
 };

@@ -127,9 +127,9 @@ export interface RuleData {
 
   // --- Curated fields (nullable until human-reviewed) ---
   tags: RuleTag[];                           // replaces category
-  complexity: Complexity | null;             // null = not yet assessed
+  simplicity: Simplicity | null;             // null = not yet assessed
   usefulness: Usefulness | null;             // null = not yet assessed
-  controversiness: Controversiness | null;   // null = not yet assessed
+  consensus: Consensus | null;   // null = not yet assessed
 }
 ```
 
@@ -188,7 +188,7 @@ What it does:
 2. For every rule not yet in the DB, generates `rule.ts` with:
    - All 10 syncable fields pre-filled from plugin meta
    - `tags: []` (empty — awaiting human review)
-   - `complexity: null`, `usefulness: null`, `controversiness: null`
+   - `simplicity: null`, `usefulness: null`, `consensus: null`
 3. Updates plugin `index.ts` with new imports
 4. Prints a summary for human review
 

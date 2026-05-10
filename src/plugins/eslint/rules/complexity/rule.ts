@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/complexity",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 3,
-    controversiness: 3,
-    universality: 3,
+    consensus: 3,
+    reliability: 3,
   },
 };

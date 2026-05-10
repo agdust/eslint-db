@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/jsx-eslint/eslint-plugin-react/tree/master/docs/rules/jsx-sort-props.md",
   tags: [tags.category.convention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 1,
-    controversiness: 3,
-    universality: 1,
+    consensus: 3,
+    reliability: 5,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/facebook/react/issues/14920",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 4,
+    simplicity: 2,
     usefulness: 4,
-    controversiness: 3,
-    universality: 4,
+    consensus: 3,
+    reliability: 2,
   },
 };

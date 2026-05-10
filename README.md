@@ -143,10 +143,10 @@ interface RuleData {
 ```typescript
   tags: RuleTag[];                    // Multi-dimensional classification
   rates: {
-    complexity: Rating | null;        // 1 (trivial) to 5 (very complex)
-    usefulness: Rating | null;        // 1 (niche) to 5 (essential)
-    controversiness: Rating | null;   // 1 (universally agreed) to 5 (highly debated)
-    universality: Rating | null;      // 1 (project-specific) to 5 (every codebase)
+    simplicity: Rating | null;     // 1 (heavy heuristics / cross-file) to 5 (single AST pattern)
+    usefulness: Rating | null;     // 1 (formatting nitpick) to 5 (catches crashing bugs)
+    consensus: Rating | null;      // 1 (perennial argument) to 5 (no one disputes it)
+    reliability: Rating | null;    // 1 (frequent false positives) to 5 (always right)
   };
 }
 ```

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-ternary",
   tags: [tags.category.convention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 1,
-    controversiness: 5,
-    universality: 1,
+    consensus: 1,
+    reliability: 5,
   },
 };

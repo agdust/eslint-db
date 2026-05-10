@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/no-template-target-blank.html",
   tags: [tags.category.security],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 3,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-explicit-any",
   tags: [tags.category.bestPractice, tags.scope.typescript, tags.feature.type],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 3,
-    controversiness: 4,
-    universality: 4,
+    consensus: 2,
+    reliability: 2,
   },
 };

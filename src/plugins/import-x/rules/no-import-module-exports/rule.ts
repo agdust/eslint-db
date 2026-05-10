@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/no-import-module-exports.md",
   tags: [tags.category.error],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 3,
-    controversiness: 1,
-    universality: 2,
+    consensus: 5,
+    reliability: 4,
   },
 };

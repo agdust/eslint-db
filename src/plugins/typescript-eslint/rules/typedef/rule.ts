@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/typedef",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 2,
-    controversiness: 4,
-    universality: 2,
+    consensus: 2,
+    reliability: 4,
   },
 };

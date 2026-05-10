@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-base-to-string",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 4,
-    controversiness: 1,
-    universality: 2,
+    consensus: 5,
+    reliability: 4,
   },
 };

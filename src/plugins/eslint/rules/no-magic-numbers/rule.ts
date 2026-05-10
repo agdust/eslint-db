@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-magic-numbers",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 3,
-    controversiness: 4,
-    universality: 4,
+    consensus: 2,
+    reliability: 2,
   },
 };

@@ -82,10 +82,10 @@ function rulePageUrl(qualifiedName: string): string | null {
 }
 
 const hasRates =
-  rule.rates.complexity !== null ||
+  rule.rates.simplicity !== null ||
   rule.rates.usefulness !== null ||
-  rule.rates.controversiness !== null ||
-  rule.rates.universality !== null;
+  rule.rates.consensus !== null ||
+  rule.rates.reliability !== null;
 ---
 
 <Base title={`${pluginKey}/${ruleName}`}>
@@ -139,10 +139,10 @@ const hasRates =
       <section class="detail-card">
         <h3>Ratings</h3>
         <div class="ratings-grid">
-          <RatingBar label="Complexity" value={rule.rates.complexity} description="1 = bans a single AST pattern, 5 = cross-file analysis / data flow" />
+          <RatingBar label="Simplicity" value={rule.rates.simplicity} description="1 = cross-file analysis / data flow, 5 = bans a single AST pattern" />
           <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = formatting nitpick, 5 = catches crashing bugs" />
-          <RatingBar label="Controversiness" value={rule.rates.controversiness} description="1 = no one disputes it, 5 = perennial source of arguments" />
-          <RatingBar label="Universality" value={rule.rates.universality} description="1 = always right, zero false positives, 5 = heuristic-heavy, frequent false positives" />
+          <RatingBar label="Consensus" value={rule.rates.consensus} description="1 = perennial source of arguments, 5 = no one disputes it" />
+          <RatingBar label="Reliability" value={rule.rates.reliability} description="1 = heuristic-heavy, frequent false positives, 5 = always right, zero false positives" />
         </div>
         <a href="/about#ratings" class="ratings-help">What do these ratings mean?</a>
       </section>

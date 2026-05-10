@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-multi-str",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 2,
-    controversiness: 2,
-    universality: 1,
+    consensus: 4,
+    reliability: 5,
   },
 };

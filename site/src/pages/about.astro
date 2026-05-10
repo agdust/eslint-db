@@ -24,10 +24,10 @@ function findExamples(dim: keyof RuleData["rates"]): DimExamples {
   return result;
 }
 
-const complexityEx = findExamples("complexity");
+const simplicityEx = findExamples("simplicity");
 const usefulnessEx = findExamples("usefulness");
-const controversinessEx = findExamples("controversiness");
-const universalityEx = findExamples("universality");
+const consensusEx = findExamples("consensus");
+const reliabilityEx = findExamples("reliability");
 
 function exLink(ex: Example): string | null {
   return ex ? `/plugins/${ex.plugin}/${ex.rule}` : null;
@@ -39,32 +39,32 @@ function exLabel(ex: Example): string {
 
 const ratingDims = [
   {
-    name: "Complexity",
-    id: "complexity",
+    name: "Simplicity",
+    id: "simplicity",
     description:
-      "Internal complexity of the rule implementation. How hard is it to write and maintain? The simplest rules just ban every instance of an AST node (like no-console). The most complex ones track data flow across a codebase, check side-effects, purity, or rely on multiple heuristics.",
+      "How simple and direct the rule's check is. The simplest rules just ban every instance of an AST node (like no-debugger). The most complex track data flow across a codebase, check side-effects, purity, or rely on multiple heuristics. Higher = simpler, easier to reason about.",
     levels: [
-      { n: 1, label: "Bans a single AST pattern", ex: complexityEx[1] },
+      {
+        n: 1,
+        label: "Cross-file analysis, data flow, side-effect checking",
+        ex: simplicityEx[1],
+      },
       {
         n: 2,
-        label: "Simple pattern matching with a few options",
-        ex: complexityEx[2],
+        label: "Many heuristics, options, or edge cases",
+        ex: simplicityEx[2],
       },
       {
         n: 3,
         label: "Requires scope analysis or multi-node tracking",
-        ex: complexityEx[3],
+        ex: simplicityEx[3],
       },
       {
         n: 4,
-        label: "Many heuristics, options, or edge cases",
-        ex: complexityEx[4],
+        label: "Simple pattern matching with a few options",
+        ex: simplicityEx[4],
       },
-      {
-        n: 5,
-        label: "Cross-file analysis, data flow, side-effect checking",
-        ex: complexityEx[5],
-      },
+      { n: 5, label: "Bans a single AST pattern", ex: simplicityEx[5] },
     ],
   },
   {
@@ -85,56 +85,56 @@ const ratingDims = [
     ],
   },
   {
-    name: "Controversiness",
-    id: "controversiness",
+    name: "Consensus",
+    id: "consensus",
     description:
-      "How much disagreement this rule causes among developers. Some rules are universally accepted. Others start team debates every time someone proposes enabling them.",
-    levels: [
-      { n: 1, label: "No one disputes it", ex: controversinessEx[1] },
-      {
-        n: 2,
-        label: "Most teams enable it without debate",
-        ex: controversinessEx[2],
-      },
-      {
-        n: 3,
-        label: "Some teams enable it, others don't",
-        ex: controversinessEx[3],
-      },
-      { n: 4, label: "Often triggers team debates", ex: controversinessEx[4] },
-      {
-        n: 5,
-        label: "Perennial source of arguments",
-        ex: controversinessEx[5],
-      },
-    ],
-  },
-  {
-    name: "Universality",
-    id: "universality",
-    description:
-      "How much you can rely on the rule without thinking. A universality-1 rule like no-debugger is always right \u2014 you never need to question it. A universality-5 rule uses heuristics that produce false positives, so you'll regularly mute it with inline comments.",
+      "How much practitioners agree on this rule. Some rules are universally accepted. Others start team debates every time someone proposes enabling them. Higher = more consensus.",
     levels: [
       {
         n: 1,
-        label: "Always right, zero false positives",
-        ex: universalityEx[1],
+        label: "Perennial source of arguments",
+        ex: consensusEx[1],
+      },
+      { n: 2, label: "Often triggers team debates", ex: consensusEx[2] },
+      {
+        n: 3,
+        label: "Some teams enable it, others don't",
+        ex: consensusEx[3],
       },
       {
-        n: 2,
-        label: "Rarely wrong, occasional edge case",
-        ex: universalityEx[2],
+        n: 4,
+        label: "Most teams enable it without debate",
+        ex: consensusEx[4],
       },
+      { n: 5, label: "No one disputes it", ex: consensusEx[5] },
+    ],
+  },
+  {
+    name: "Reliability",
+    id: "reliability",
+    description:
+      "How much you can rely on the rule without thinking. A reliability-5 rule like no-debugger is always right \u2014 you never need to question it. A reliability-1 rule uses heuristics that produce false positives, so you'll regularly mute it with inline comments.",
+    levels: [
+      {
+        n: 1,
+        label: "Heuristic-heavy, frequent false positives",
+        ex: reliabilityEx[1],
+      },
+      { n: 2, label: "Often needs inline disables", ex: reliabilityEx[2] },
       {
         n: 3,
         label: "Mostly right, some legitimate exceptions",
-        ex: universalityEx[3],
+        ex: reliabilityEx[3],
       },
-      { n: 4, label: "Often needs inline disables", ex: universalityEx[4] },
+      {
+        n: 4,
+        label: "Rarely wrong, occasional edge case",
+        ex: reliabilityEx[4],
+      },
       {
         n: 5,
-        label: "Heuristic-heavy, frequent false positives",
-        ex: universalityEx[5],
+        label: "Always right, zero false positives",
+        ex: reliabilityEx[5],
       },
     ],
   },

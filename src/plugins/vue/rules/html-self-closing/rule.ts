@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/html-self-closing.html",
   tags: [tags.category.convention],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 1,
-    controversiness: 3,
-    universality: 1,
+    consensus: 3,
+    reliability: 5,
   },
 };

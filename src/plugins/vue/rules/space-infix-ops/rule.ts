@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/space-infix-ops.html",
   tags: [tags.category.style],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 1,
-    controversiness: 3,
-    universality: 2,
+    consensus: 3,
+    reliability: 4,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-restricted-imports",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 3,
-    controversiness: 2,
-    universality: 1,
+    consensus: 4,
+    reliability: 5,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.style/rules/no-mixed-operators",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 1,
-    controversiness: 3,
-    universality: 1,
+    consensus: 3,
+    reliability: 5,
   },
 };

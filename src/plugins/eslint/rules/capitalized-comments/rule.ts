@@ -15,9 +15,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/capitalized-comments",
   tags: [tags.category.convention],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 1,
-    controversiness: 4,
-    universality: 3,
+    consensus: 2,
+    reliability: 3,
   },
 };

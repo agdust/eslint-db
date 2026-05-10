@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/naming-convention",
   tags: [tags.category.convention, tags.scope.typescript],
   rates: {
-    complexity: 4,
+    simplicity: 2,
     usefulness: 2,
-    controversiness: 4,
-    universality: 3,
+    consensus: 2,
+    reliability: 3,
   },
 };

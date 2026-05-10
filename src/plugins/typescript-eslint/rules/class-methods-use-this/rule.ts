@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/class-methods-use-this",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 2,
+    simplicity: 4,
     usefulness: 2,
-    controversiness: 3,
-    universality: 4,
+    consensus: 3,
+    reliability: 2,
   },
 };

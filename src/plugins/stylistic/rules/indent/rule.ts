@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.style/rules/indent",
   tags: [tags.category.style],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 1,
-    controversiness: 3,
-    universality: 1,
+    consensus: 3,
+    reliability: 5,
   },
 };

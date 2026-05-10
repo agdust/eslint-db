@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://ota-meshi.github.io/eslint-plugin-regexp/rules/grapheme-string-literal.html",
   tags: [tags.category.convention],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 3,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

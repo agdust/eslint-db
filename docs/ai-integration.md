@@ -9,7 +9,7 @@ ESLint plugin documentation is scattered across dozens of repositories with inco
 - Structured metadata for every rule across 15 plugins (1,449 rules)
 - Cross-plugin relationships (identical rules, supersets, conflicts)
 - Classification tags for filtering by category, scope, and feature area
-- Curated ratings for complexity, usefulness, and controversiness
+- Curated ratings for simplicity, usefulness, consensus, and reliability
 
 ## Loading the database
 
@@ -197,12 +197,14 @@ function findReplacement(pluginName: string, ruleName: string) {
 
 ### Ratings for prioritization
 
+All ratings follow "higher = better".
+
 | Rating | Use for |
 |--------|---------|
-| `usefulness` | Prioritizing which rules to enable first |
-| `controversiness` | Deciding between `"error"` vs. `"warn"` severity |
-| `complexity` | Estimating configuration effort |
-| `universality` | Deciding if a rule applies to this specific project |
+| `usefulness` | Prioritizing which rules to enable first (5 = catches crashing bugs) |
+| `consensus` | Deciding between `"error"` vs. `"warn"` severity (5 = no one disputes it) |
+| `simplicity` | Estimating configuration effort and reasoning cost (5 = single AST check) |
+| `reliability` | Deciding how much to trust the rule's signal (5 = always right, no false positives) |
 
 ## Best practices for agents
 

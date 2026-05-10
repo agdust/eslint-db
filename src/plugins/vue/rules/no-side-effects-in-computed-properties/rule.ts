@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.vuejs.org/rules/no-side-effects-in-computed-properties.html",
   tags: [tags.category.error],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 5,
-    controversiness: 2,
-    universality: 2,
+    consensus: 4,
+    reliability: 4,
   },
 };

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/eslint-community/eslint-plugin-security/blob/main/docs/rules/detect-non-literal-regexp.md",
   tags: [tags.category.security],
   rates: {
-    complexity: 1,
+    simplicity: 5,
     usefulness: 4,
-    controversiness: 1,
-    universality: 3,
+    consensus: 5,
+    reliability: 3,
   },
 };

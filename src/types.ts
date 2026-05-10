@@ -56,14 +56,14 @@ export type RuleTag =
 export type Rating = 1 | 2 | 3 | 4 | 5;
 
 export interface RuleRates {
-  /** Internal implementation complexity. 1 = bans a single AST pattern, 5 = cross-file analysis, data flow, side-effect checking. More heuristics = higher score. */
-  complexity: Rating | null;
-  /** How much value this rule brings. 1 = formatting nitpick, 5 = catches crashing bugs or security holes. */
+  /** How simple/direct the rule's check is. 1 = heavy heuristics, cross-file analysis, data flow; 5 = bans a single AST pattern. Higher = simpler, easier to reason about. */
+  simplicity: Rating | null;
+  /** How much value this rule brings. 1 = formatting nitpick, 5 = catches crashing bugs or security holes. Higher = more useful. */
   usefulness: Rating | null;
-  /** 1 = universally agreed, 5 = highly debated */
-  controversiness: Rating | null;
-  /** How much you can rely on it without thinking. 1 = always right, zero false positives (like no-debugger), 5 = heuristic-heavy, frequent false positives, many inline disables needed. */
-  universality: Rating | null;
+  /** Agreement among practitioners. 1 = perennial source of arguments, 5 = no one disputes it. Higher = more consensus. */
+  consensus: Rating | null;
+  /** How much you can rely on the rule without thinking. 1 = heuristic-heavy, frequent false positives, many inline disables; 5 = always right, zero false positives (like `no-debugger`). Higher = more reliable. */
+  reliability: Rating | null;
 }
 
 /** Enum-like set objects for plugin config sets (recommended, strict, etc.). */

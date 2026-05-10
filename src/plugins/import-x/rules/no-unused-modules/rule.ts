@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/no-unused-modules.md",
   tags: [tags.category.bugPrevention],
   rates: {
-    complexity: 4,
+    simplicity: 2,
     usefulness: 3,
-    controversiness: 2,
-    universality: 4,
+    consensus: 4,
+    reliability: 2,
   },
 };

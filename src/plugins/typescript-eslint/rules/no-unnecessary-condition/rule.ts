@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-unnecessary-condition",
   tags: [tags.category.bugPrevention, tags.scope.typescript],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 3,
-    controversiness: 2,
-    universality: 3,
+    consensus: 4,
+    reliability: 3,
   },
 };

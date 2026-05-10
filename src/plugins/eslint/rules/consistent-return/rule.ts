@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/consistent-return",
   tags: [tags.category.bestPractice],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 4,
-    controversiness: 2,
-    universality: 3,
+    consensus: 4,
+    reliability: 3,
   },
 };

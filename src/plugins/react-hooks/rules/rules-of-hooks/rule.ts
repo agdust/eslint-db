@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://react.dev/reference/rules/rules-of-hooks",
   tags: [tags.category.error],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 5,
-    controversiness: 1,
-    universality: 1,
+    consensus: 5,
+    reliability: 5,
   },
 };

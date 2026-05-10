@@ -75,10 +75,10 @@ describe("plugin data", () => {
           it("should have valid rates", () => {
             expect(rule.rates).toBeDefined();
             for (const key of [
-              "complexity",
+              "simplicity",
               "usefulness",
-              "controversiness",
-              "universality",
+              "consensus",
+              "reliability",
             ] as const) {
               const val = rule.rates[key];
               if (val !== null) {

@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://typescript-eslint.io/rules/no-unsafe-return",
   tags: [tags.category.bugPrevention, tags.scope.typescript, tags.feature.type],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 5,
-    controversiness: 1,
-    universality: 2,
+    consensus: 5,
+    reliability: 4,
   },
 };

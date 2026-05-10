@@ -14,9 +14,9 @@ export const rule: RuleData = {
   docs: "https://eslint.org/docs/latest/rules/no-undef",
   tags: [tags.category.error, tags.feature.variable],
   rates: {
-    complexity: 3,
+    simplicity: 3,
     usefulness: 5,
-    controversiness: 1,
-    universality: 2,
+    consensus: 5,
+    reliability: 4,
   },
 };
