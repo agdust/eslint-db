@@ -3,6 +3,6 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   tseslint.configs.recommended,
   {
-    ignores: ["dist/"],
+    ignores: ["dist/", "site/dist/", "site/.astro/", "site/src/env.d.ts"],
   },
 );

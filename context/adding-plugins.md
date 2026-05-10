@@ -189,11 +189,11 @@ How simple and direct is this rule to understand, configure, and work with? **Hi
 
 | Score | Meaning | Anchor rules |
 |---|---|---|
-| **1** | Very complex — large configuration surface, intricate behavior | `naming-convention` (1) |
-| **2** | Complex — requires understanding subtle semantics, many options | `strict-boolean-expressions` (2), `no-restricted-syntax` (2) |
-| **3** | Moderate — meaningful configuration surface or nuanced behavior | `no-floating-promises` (3), `better-regex` (3), `prevent-abbreviations` (3) |
-| **4** | Simple — may have basic options, easy to understand | `no-unused-vars` (4), `no-null` (4) |
-| **5** | Trivial — no configuration, obvious what it does | `no-debugger` (5), `no-console` (5), `eqeqeq` (5) |
+| **1** | Very complex — cross-file analysis, data flow, intricate behavior | `import-x/no-cycle` (1) |
+| **2** | Complex — many heuristics, large configuration surface | `naming-convention` (2), `react-hooks/exhaustive-deps` (2), `no-misused-promises` (2) |
+| **3** | Moderate — meaningful configuration or multi-node tracking | `no-unused-vars` (3), `strict-boolean-expressions` (3), `no-restricted-syntax` (3), `no-floating-promises` (3), `better-regex` (3), `prevent-abbreviations` (3) |
+| **4** | Simple — basic options, easy to understand | `prefer-const` (4), `no-dupe-else-if` (4), `no-redeclare` (4) |
+| **5** | Trivial — single AST pattern, obvious what it does | `no-debugger` (5), `no-console` (5), `eqeqeq` (5), `no-null` (5) |
 
 ### Usefulness Scale (1-5)
 
@@ -201,11 +201,11 @@ How broadly valuable is this rule across different projects?
 
 | Score | Meaning | Anchor rules |
 |---|---|---|
-| **1** | Niche — useful in very specific circumstances only | *(none catalogued at 1 yet)* |
-| **2** | Somewhat useful — helps in certain project types or styles | `no-null` (2) |
-| **3** | Moderately useful — many projects benefit but not essential | `no-console` (3), `naming-convention` (3), `strict-boolean-expressions` (3) |
-| **4** | Very useful — most projects should consider enabling | *(none catalogued at 4 yet)* |
-| **5** | Essential — nearly every project benefits from this rule | `no-unused-vars` (5), `no-debugger` (5), `eqeqeq` (5), `no-floating-promises` (5) |
+| **1** | Niche — formatting nitpick or very specific circumstances | `quotes` (1), `jsx-newline` (1), `line-comment-position` (1) |
+| **2** | Somewhat useful — helps in certain project types or styles | `no-null` (2), `naming-convention` (2), `prevent-abbreviations` (2), `better-regex` (2) |
+| **3** | Moderately useful — many projects benefit but not essential | `no-console` (3), `strict-boolean-expressions` (3), `no-restricted-syntax` (3) |
+| **4** | Very useful — most projects should consider enabling | `no-unused-vars` (4), `eqeqeq` (4) |
+| **5** | Essential — catches crashing bugs or security holes | `no-debugger` (5), `no-floating-promises` (5) |
 
 ### Consensus Scale (1-5)
 
@@ -215,9 +215,9 @@ How much practitioners agree on whether this rule should be enabled. **Higher = 
 |---|---|---|
 | **1** | Highly debated — strong camps for and against | `prevent-abbreviations` (1), `no-null` (1) |
 | **2** | Controversial — frequently debated, many teams disable | `strict-boolean-expressions` (2), `naming-convention` (2) |
-| **3** | Mixed opinions — reasonable people disagree | `no-console` (3) |
-| **4** | Broadly accepted — occasional legitimate reasons to disable | `no-restricted-syntax` (4) |
-| **5** | Universally agreed — almost nobody disables this | `no-debugger` (5), `eqeqeq` (5), `no-unused-vars` (5), `no-floating-promises` (5) |
+| **3** | Mixed opinions — reasonable people disagree | `no-console` (3), `no-implicit-coercion` (3), `camelcase` (3), `max-depth` (3) |
+| **4** | Broadly accepted — occasional legitimate reasons to disable | `no-restricted-syntax` (4), `no-unused-vars` (4), `eqeqeq` (4), `better-regex` (4) |
+| **5** | Universally agreed — almost nobody disables this | `no-debugger` (5), `no-floating-promises` (5) |
 
 ### Reliability Scale (1-5)
 
@@ -225,11 +225,11 @@ How much you can rely on the rule's signal without thinking. **Higher = more rel
 
 | Score | Meaning | Anchor rules |
 |---|---|---|
-| **1** | Heuristic-heavy, frequent false positives, many inline disables | *(populate as rules are reviewed)* |
-| **2** | Often needs inline disables to silence legitimate exceptions | *(populate as rules are reviewed)* |
-| **3** | Mostly right, some legitimate exceptions | *(populate as rules are reviewed)* |
-| **4** | Rarely wrong, occasional edge case | *(populate as rules are reviewed)* |
-| **5** | Always right, zero false positives | `no-debugger` (5), `eqeqeq` (5) |
+| **1** | Heuristic-heavy, frequent false positives, many inline disables | `security/detect-object-injection` (1) |
+| **2** | Often needs inline disables to silence legitimate exceptions | `class-methods-use-this` (2), `no-magic-numbers` (2), `prevent-abbreviations` (2), `strict-boolean-expressions` (2) |
+| **3** | Mostly right, some legitimate exceptions | `no-console` (3), `no-unused-vars` (3), `no-null` (3), `naming-convention` (3) |
+| **4** | Rarely wrong, occasional edge case | `eqeqeq` (4), `no-floating-promises` (4), `better-regex` (4) |
+| **5** | Always right, zero false positives | `no-debugger` (5), `no-restricted-syntax` (5) |
 
 ### Assessment Process
 

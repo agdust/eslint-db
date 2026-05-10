@@ -1,5 +1,5 @@
 import type { RuleData } from "../../../../types.js";
-import { tags, sets, eslintTypes } from "../../../../types.js";
+import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "no-var",
