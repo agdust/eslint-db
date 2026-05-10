@@ -87,6 +87,9 @@ interface RuleData {
   belongsToSet: RuleSet | null;  // From plugin meta.docs.recommended — "recommended" | "strict" | "stylistic" | null
   docs: string;                // From plugin meta.docs.url
 
+  // --- Curatorial gate ---
+  validated: boolean;          // Default false. See "Validation gate" below.
+
   // --- Curated fields (require human judgment, nullable until assessed) ---
   tags: RuleTag[];             // See tag taxonomy in section 3
   rates: RuleRates;            // See rating scales in section 3
@@ -96,6 +99,8 @@ interface RuleData {
 **Syncable fields** are the 10 fields that the audit script (`npm run audit`) can verify automatically against the installed plugin. When the plugin provides this data in its `meta` object, use those values. See section 6 for handling missing metadata. Use the enum-like `eslintTypes` and `sets` objects from `types.ts` instead of string literals.
 
 **Curated fields** require human assessment. See section 3 for how to rate them. If a curated field has not been assessed yet, set it to `null` (for individual ratings) or `[]` (for tags).
+
+**Validation gate** — every rule carries a `validated: boolean` that gates whether downstream consumers (the site, query helpers, AI agents) should surface its curated fields. New scaffolds and any LLM-generated content **must** start with `validated: false`. A reviewer flips it to `true` only after visually verifying the tags, rates, and any cross-rule relationships involving the rule. Until then, consumers hide tags, rates, and relationships from end users — only the syncable fields and the rule's name/description/docs are surfaced.
 
 ### ConfigData Fields
 
@@ -275,6 +280,7 @@ export const rule: RuleData = {
   requiresTypeChecking: <true | false>,
   belongsToSet: <sets.recommended | sets.strict | sets.stylistic | null>,
   docs: "<docs URL>",
+  validated: false,
   tags: [tags.category.<tag>, ...],
   rates: {
     simplicity: <1-5 | null>,
@@ -669,6 +675,7 @@ Copy this checklist into your PR description for reviewers:
 - [ ] Consensus ratings align with anchor rules
 - [ ] Reliability ratings align with anchor rules
 - [ ] Outlier ratings are justified in the PR description
+- [ ] `validated` is `true` only if a human has reviewed the tags, rates, and relationships for this rule (otherwise leave `false`)
 
 #### Relationships
 - [ ] New rules checked against all existing rules for relationships

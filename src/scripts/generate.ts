@@ -73,6 +73,7 @@ export const rule: RuleData = {
   requiresTypeChecking: ${fields.requiresTypeChecking},
   belongsToSet: ${belongsToSetExpr(fields.belongsToSet)},
   docs: ${JSON.stringify(fields.docs)},
+  validated: false,
   tags: [],
   rates: {
     simplicity: null,

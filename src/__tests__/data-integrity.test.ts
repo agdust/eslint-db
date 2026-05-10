@@ -91,6 +91,10 @@ describe("plugin data", () => {
             expect(typeof rule.isDeprecated).toBe("boolean");
           });
 
+          it("should have boolean validated flag", () => {
+            expect(typeof rule.validated).toBe("boolean");
+          });
+
           it("should have boolean hasAutoFix flag", () => {
             expect(typeof rule.hasAutoFix).toBe("boolean");
           });

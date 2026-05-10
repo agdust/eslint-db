@@ -208,14 +208,16 @@ All ratings follow "higher = better".
 
 ## Best practices for agents
 
-1. **Always check `isDeprecated`** before suggesting a rule. Deprecated rules should be excluded from new configs.
+1. **Always check `validated`** before relying on a rule's curated fields. When `validated` is `false`, treat `tags`, `rates`, and any `RuleRelationship` involving the rule as untrusted — they may have been auto-generated and not yet reviewed. Syncable fields (`description`, `eslintType`, `isDeprecated`, `replacedBy`, `hasAutoFix`, `hasSuggestions`, `requiresTypeChecking`, `belongsToSet`, `docs`) come from plugin metadata and are reliable regardless of `validated`.
 
-2. **Use relationships to avoid conflicts.** When two `identical` rules are both available, prefer the more specific variant (e.g. the TypeScript-aware version over the base ESLint version).
+2. **Always check `isDeprecated`** before suggesting a rule. Deprecated rules should be excluded from new configs.
 
-3. **Respect `requiresTypeChecking`.** Rules that require type checking need `parserOptions.project` configured. Group these separately and warn users about the performance cost.
+3. **Use relationships to avoid conflicts.** When two `identical` rules are both available, prefer the more specific variant (e.g. the TypeScript-aware version over the base ESLint version). Note that relationships involving an unvalidated rule should be ignored until both sides are validated.
 
-4. **Use `belongsToSet` as a starting point.** Rules in the `"recommended"` set are safe defaults. Rules outside any set need more careful consideration.
+4. **Respect `requiresTypeChecking`.** Rules that require type checking need `parserOptions.project` configured. Group these separately and warn users about the performance cost.
 
-5. **Link to `docs` for human review.** Always provide the documentation URL so users can review rule details before enabling.
+5. **Use `belongsToSet` as a starting point.** Rules in the `"recommended"` set are safe defaults. Rules outside any set need more careful consideration.
 
-6. **Check `verifiedVersion`** on the plugin to ensure your recommendations match the user's installed version.
+6. **Link to `docs` for human review.** Always provide the documentation URL so users can review rule details before enabling.
+
+7. **Check `verifiedVersion`** on the plugin to ensure your recommendations match the user's installed version.

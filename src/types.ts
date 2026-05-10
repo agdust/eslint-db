@@ -99,6 +99,10 @@ export interface RuleData {
   belongsToSet: RuleSet | null;
   docs: string;
 
+  // --- Curatorial gate ---
+  /** Whether the curated fields below (tags, rates) and any cross-rule relationships have been human-reviewed. When `false`, consumers should hide curated info from end users. New scaffolds and LLM-generated content default to `false` until a reviewer flips it to `true`. */
+  validated: boolean;
+
   // --- Curated fields (nullable until human-reviewed) ---
   tags: RuleTag[];
   rates: RuleRates;

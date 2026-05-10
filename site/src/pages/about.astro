@@ -15,6 +15,7 @@ function findExamples(dim: keyof RuleData["rates"]): DimExamples {
   const result: DimExamples = { 1: null, 2: null, 3: null, 4: null, 5: null };
   for (const [pKey, p] of Object.entries(plugins)) {
     for (const [rName, r] of Object.entries(p.rules)) {
+      if (!r.validated) continue;
       const val = r.rates[dim];
       if (val !== null && !result[val]) {
         result[val] = { plugin: pKey, rule: rName };

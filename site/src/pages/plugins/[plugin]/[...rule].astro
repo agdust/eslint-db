@@ -4,14 +4,18 @@ import TypeBadge from "../../../components/TypeBadge.astro";
 import SetBadge from "../../../components/SetBadge.astro";
 import TagPill from "../../../components/TagPill.astro";
 import BoolIcon from "../../../components/BoolIcon.astro";
-import RatingBar from "../../../components/RatingBar.astro";
 import { plugins, relationships } from "../../../../../dist/index.js";
 import type { RuleData, PluginData } from "../../../../../dist/index.js";
 
 export function getStaticPaths() {
   const paths: {
     params: { plugin: string; rule: string };
-    props: { pluginKey: string; plugin: PluginData; ruleName: string; rule: RuleData };
+    props: {
+      pluginKey: string;
+      plugin: PluginData;
+      ruleName: string;
+      rule: RuleData;
+    };
   }[] = [];
   for (const [pluginKey, pluginData] of Object.entries(plugins)) {
     for (const [ruleName, ruleData] of Object.entries(pluginData.rules)) {
@@ -34,13 +38,33 @@ interface Props {
 const { pluginKey, plugin, ruleName, rule } = Astro.props;
 const qualifiedName = `${pluginKey}/${ruleName}`;
 
-// Relationships involving this rule
-const ruleRelationships = relationships.filter(
-  (rel) => rel.rules[0] === qualifiedName || rel.rules[1] === qualifiedName
-);
+// Helper: look up a rule by "plugin/name" qualified key
+function ruleByQualified(qualifiedName: string): RuleData | null {
+  const slashIndex = qualifiedName.indexOf("/");
+  if (slashIndex === -1) return null;
+  const pKey = qualifiedName.slice(0, slashIndex);
+  const rName = qualifiedName.slice(slashIndex + 1);
+  return plugins[pKey]?.rules[rName] ?? null;
+}
+
+// Relationships involving this rule. Hide a relationship if the *other* rule
+// is unvalidated, since that would surface curated info about an unvalidated peer.
+const ruleRelationships = rule.validated
+  ? relationships.filter((rel) => {
+      if (rel.rules[0] !== qualifiedName && rel.rules[1] !== qualifiedName)
+        return false;
+      const otherName =
+        rel.rules[0] === qualifiedName ? rel.rules[1] : rel.rules[0];
+      const other = ruleByQualified(otherName);
+      return other ? other.validated : false;
+    })
+  : [];
 
 // Group relationships by natural category
-const relationshipGroups: { heading: string; rels: typeof ruleRelationships }[] = [];
+const relationshipGroups: {
+  heading: string;
+  rels: typeof ruleRelationships;
+}[] = [];
 const groupDefs: { types: string[]; heading: string }[] = [
   { types: ["identical", "semi-identical"], heading: "Similar rules" },
   { types: ["superset"], heading: "Superset rules" },
@@ -61,7 +85,10 @@ for (const gd of groupDefs) {
 const replacedByEntries = rule.replacedBy.map((name) => {
   // Try to find it in the same plugin first, then globally
   if (plugin.rules[name]) {
-    return { qualified: `${pluginKey}/${name}`, url: `/plugins/${pluginKey}/${name}` };
+    return {
+      qualified: `${pluginKey}/${name}`,
+      url: `/plugins/${pluginKey}/${name}`,
+    };
   }
   for (const [pKey, pData] of Object.entries(plugins)) {
     if (pData.rules[name]) {
@@ -82,123 +109,201 @@ function rulePageUrl(qualifiedName: string): string | null {
 }
 
 const hasRates =
-  rule.rates.simplicity !== null ||
-  rule.rates.usefulness !== null ||
-  rule.rates.consensus !== null ||
-  rule.rates.reliability !== null;
+  rule.validated &&
+  (rule.rates.simplicity !== null ||
+    rule.rates.usefulness !== null ||
+    rule.rates.consensus !== null ||
+    rule.rates.reliability !== null);
+
+const ratingRows: { label: string; value: number | null; description: string }[] =
+  hasRates
+    ? [
+        {
+          label: "Simplicity",
+          value: rule.rates.simplicity,
+          description:
+            "1 = cross-file analysis / data flow, 5 = bans a single AST pattern",
+        },
+        {
+          label: "Usefulness",
+          value: rule.rates.usefulness,
+          description: "1 = formatting nitpick, 5 = catches crashing bugs",
+        },
+        {
+          label: "Consensus",
+          value: rule.rates.consensus,
+          description:
+            "1 = perennial source of arguments, 5 = no one disputes it",
+        },
+        {
+          label: "Reliability",
+          value: rule.rates.reliability,
+          description:
+            "1 = heuristic-heavy, frequent false positives, 5 = always right, zero false positives",
+        },
+      ]
+    : [];
 ---
 
 <Base title={`${pluginKey}/${ruleName}`}>
   <div class="page-header">
-    <h1><a href={`/plugins/${pluginKey}`} class="title-prefix">{pluginKey}</a><span class="title-sep">/</span>{ruleName}</h1>
-    {rule.isDeprecated && (
-      <div class="deprecated-warning">
-        This rule has been deprecated by its maintainers and may be removed in a future release.
-      </div>
-    )}
+    <h1>
+      <a href={`/plugins/${pluginKey}`} class="title-prefix">{pluginKey}</a
+      ><span class="title-sep">/</span>{ruleName}
+    </h1>
+    {
+      rule.isDeprecated && (
+        <div class="deprecated-warning">
+          This rule has been deprecated by its maintainers and may be removed in
+          a future release.
+        </div>
+      )
+    }
     <p class="page-description">{rule.description}</p>
-    {rule.docs ? (
-      <a href={rule.docs} target="_blank" rel="noopener noreferrer" class="docs-link">
-        View original docs &rarr;
-      </a>
-    ) : (
-      <span class="docs-link docs-link-none">No external docs available</span>
-    )}
+    {
+      rule.docs ? (
+        <a
+          href={rule.docs}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="docs-link"
+        >
+          View original docs &rarr;
+        </a>
+      ) : (
+        <span class="docs-link docs-link-none">No external docs available</span>
+      )
+    }
   </div>
 
   <div class="rule-detail-grid">
-    <section class="detail-card">
-      <h3>Properties</h3>
-      <dl class="props-list">
-        <div class="prop-row">
-          <dt>Type</dt>
-          <dd><TypeBadge type={rule.eslintType} /></dd>
-        </div>
-        {rule.belongsToSet && (
+    <dl class="props-list">
+      <div class="prop-row">
+        <dt>Type</dt>
+        <dd><TypeBadge type={rule.eslintType} /></dd>
+      </div>
+      {
+        rule.belongsToSet && (
           <div class="prop-row">
             <dt>Config set</dt>
-            <dd><SetBadge set={rule.belongsToSet} /></dd>
+            <dd>
+              <SetBadge set={rule.belongsToSet} />
+            </dd>
           </div>
-        )}
-        <div class="prop-row">
-          <dt>Autofix</dt>
-          <dd><BoolIcon value={rule.hasAutoFix} /></dd>
-        </div>
-        <div class="prop-row">
-          <dt>Suggestions</dt>
-          <dd><BoolIcon value={rule.hasSuggestions} /></dd>
-        </div>
-        <div class="prop-row">
-          <dt>Type-checking</dt>
-          <dd><BoolIcon value={rule.requiresTypeChecking} /></dd>
-        </div>
-      </dl>
-    </section>
+        )
+      }
+      <div class="prop-row">
+        <dt>Autofix</dt>
+        <dd><BoolIcon value={rule.hasAutoFix} /></dd>
+      </div>
+      <div class="prop-row">
+        <dt>Suggestions</dt>
+        <dd><BoolIcon value={rule.hasSuggestions} /></dd>
+      </div>
+      <div class="prop-row">
+        <dt>Type-checking</dt>
+        <dd><BoolIcon value={rule.requiresTypeChecking} /></dd>
+      </div>
+    </dl>
 
-    {hasRates && (
-      <section class="detail-card">
-        <h3>Ratings</h3>
-        <div class="ratings-grid">
-          <RatingBar label="Simplicity" value={rule.rates.simplicity} description="1 = cross-file analysis / data flow, 5 = bans a single AST pattern" />
-          <RatingBar label="Usefulness" value={rule.rates.usefulness} description="1 = formatting nitpick, 5 = catches crashing bugs" />
-          <RatingBar label="Consensus" value={rule.rates.consensus} description="1 = perennial source of arguments, 5 = no one disputes it" />
-          <RatingBar label="Reliability" value={rule.rates.reliability} description="1 = heuristic-heavy, frequent false positives, 5 = always right, zero false positives" />
+    {
+      hasRates && (
+        <div>
+          <dl class="props-list rates-list">
+            {ratingRows.map((r) => (
+              <div class="prop-row">
+                <dt title={r.description}>{r.label}</dt>
+                <dd class="rating-cell">
+                  <span class="rating-dots" data-value={r.value ?? ""}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <span
+                        class:list={[
+                          "dot",
+                          { filled: r.value !== null && n <= r.value },
+                        ]}
+                      />
+                    ))}
+                  </span>
+                  <span class="rating-num">{r.value ?? "–"}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <a href="/about#ratings" class="ratings-help">
+            What do these ratings mean?
+          </a>
         </div>
-        <a href="/about#ratings" class="ratings-help">What do these ratings mean?</a>
-      </section>
-    )}
+      )
+    }
   </div>
 
-  {replacedByEntries.length > 0 && (
-    <>
-      <h2>Replaced by</h2>
-      <ul class="replaced-list">
-        {replacedByEntries.map((entry) => (
-          <li>
-            {entry.url ? (
-              <a href={entry.url}>{entry.qualified}</a>
-            ) : (
-              <code>{entry.qualified}</code>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
-
-  {relationshipGroups.map((group) => (
-    <>
-      <h2>{group.heading}</h2>
-      <ul class="rel-list">
-        {group.rels.map((rel) => {
-          const other = rel.rules[0] === qualifiedName ? rel.rules[1] : rel.rules[0];
-          const otherUrl = rulePageUrl(other);
-          return (
+  {
+    replacedByEntries.length > 0 && (
+      <>
+        <h2>Replaced by</h2>
+        <ul class="replaced-list">
+          {replacedByEntries.map((entry) => (
             <li>
-              {otherUrl ? (
-                <a href={otherUrl}>{other}</a>
+              {entry.url ? (
+                <a href={entry.url}>{entry.qualified}</a>
               ) : (
-                <code>{other}</code>
+                <code>{entry.qualified}</code>
               )}
-              {rel.description && <span class="rel-desc"> &mdash; {rel.description}</span>}
             </li>
-          );
-        })}
-      </ul>
-    </>
-  ))}
+          ))}
+        </ul>
+      </>
+    )
+  }
 
-  {rule.tags.length > 0 && (
-    <>
-      <h2>Tags</h2>
-      <div class="tags-section">
-        {rule.tags.map((tag) => (
-          <TagPill tag={tag} />
-        ))}
+  {
+    relationshipGroups.map((group) => (
+      <>
+        <h2>{group.heading}</h2>
+        <ul class="rel-list">
+          {group.rels.map((rel) => {
+            const other =
+              rel.rules[0] === qualifiedName ? rel.rules[1] : rel.rules[0];
+            const otherUrl = rulePageUrl(other);
+            return (
+              <li>
+                {otherUrl ? (
+                  <a href={otherUrl}>{other}</a>
+                ) : (
+                  <code>{other}</code>
+                )}
+                {rel.description && (
+                  <span class="rel-desc"> &mdash; {rel.description}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    ))
+  }
+
+  {
+    rule.validated && rule.tags.length > 0 && (
+      <>
+        <h2>Tags</h2>
+        <div class="tags-section">
+          {rule.tags.map((tag) => (
+            <TagPill tag={tag} />
+          ))}
+        </div>
+      </>
+    )
+  }
+
+  {
+    !rule.validated && (
+      <div class="unvalidated-notice">
+        <strong>Not yet validated.</strong> Tags, ratings, and relationships are
+        hidden until this rule has been human-reviewed.
       </div>
-    </>
-  )}
-
+    )
+  }
 </Base>
 
 <style>
@@ -222,6 +327,21 @@ const hasRates =
     margin-bottom: 1rem;
   }
 
+  .unvalidated-notice {
+    background: var(--card-bg, #f3f4f6);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    margin-top: var(--block-gap);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .unvalidated-notice {
+      background: #1f2024;
+    }
+  }
+
   .docs-link {
     font-size: 1.125rem;
     color: var(--link);
@@ -232,40 +352,15 @@ const hasRates =
   }
 
   .rule-detail-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 4rem;
+    margin-bottom: var(--block-gap);
+    align-items: start;
   }
 
-  .detail-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.25rem 1.5rem;
-  }
-
-  .detail-card h3 {
-    margin-bottom: 1rem;
-  }
-
-  .ratings-grid {
-    display: grid;
-    grid-template-columns: auto auto auto;
-    justify-content: start;
-    align-items: center;
-    gap: 0 0.5rem;
-  }
-
-  .ratings-grid > :nth-child(3n+1),
-  .ratings-grid > :nth-child(3n+2),
-  .ratings-grid > :nth-child(3n+3) {
-    padding: 0.45rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .ratings-grid > :nth-last-child(-n+3) {
-    border-bottom: none;
+  .rule-detail-grid > .props-list {
+    min-width: 16rem;
   }
 
   .ratings-help {
@@ -275,30 +370,95 @@ const hasRates =
     color: var(--link);
   }
 
+  .rating-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .rating-dots {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+  }
+
+  .rating-dots[data-value="1"] .dot.filled {
+    background: #ef4444;
+    border-color: #ef4444;
+  }
+  .rating-dots[data-value="2"] .dot.filled {
+    background: #f97316;
+    border-color: #f97316;
+  }
+  .rating-dots[data-value="3"] .dot.filled {
+    background: #eab308;
+    border-color: #eab308;
+  }
+  .rating-dots[data-value="4"] .dot.filled {
+    background: #84cc16;
+    border-color: #84cc16;
+  }
+  .rating-dots[data-value="5"] .dot.filled {
+    background: #22c55e;
+    border-color: #22c55e;
+  }
+
+  .rating-num {
+    font-size: 1rem;
+    color: var(--text-muted);
+    min-width: 1ch;
+    text-align: right;
+  }
+
   .props-list {
     display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 0.5rem;
+    justify-content: start;
     gap: 0;
   }
 
   .prop-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.45rem 0;
-    border-bottom: 1px solid var(--border);
+    display: contents;
   }
 
-  .prop-row:last-child {
+  .prop-row dt,
+  .prop-row dd {
+    padding: 0.45rem 0;
+  }
+
+  .prop-row:last-child dt,
+  .prop-row:last-child dd {
     border-bottom: none;
   }
 
   .prop-row dt {
     font-size: 1.0625rem;
     color: var(--text-muted);
+    text-align: right;
+    margin-right: 1rem;
   }
 
   .prop-row dd {
     margin: 0;
+    text-align: left;
+  }
+
+  .rates-list {
+    column-gap: 1.5rem;
+  }
+
+  .rates-list .prop-row dt {
+    text-align: left;
+    margin-right: 0;
   }
 
   .tags-section {

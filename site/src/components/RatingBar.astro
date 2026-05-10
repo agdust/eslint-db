@@ -9,7 +9,7 @@ const { label, value, description } = Astro.props;
 ---
 
 <span class="rating-label" title={description}>{label}</span>
-<div class="rating-dots" title={description}>
+<div class="rating-dots" title={description} data-value={value ?? ""}>
   {[1, 2, 3, 4, 5].map((n) => (
     <span class:list={["dot", { filled: value !== null && n <= value }]} />
   ))}
@@ -36,9 +36,25 @@ const { label, value, description } = Astro.props;
     border: 1px solid var(--border);
   }
 
-  .dot.filled {
-    background: var(--link);
-    border-color: var(--link);
+  .rating-dots[data-value="1"] .dot.filled {
+    background: #ef4444;
+    border-color: #ef4444;
+  }
+  .rating-dots[data-value="2"] .dot.filled {
+    background: #f97316;
+    border-color: #f97316;
+  }
+  .rating-dots[data-value="3"] .dot.filled {
+    background: #eab308;
+    border-color: #eab308;
+  }
+  .rating-dots[data-value="4"] .dot.filled {
+    background: #84cc16;
+    border-color: #84cc16;
+  }
+  .rating-dots[data-value="5"] .dot.filled {
+    background: #22c55e;
+    border-color: #22c55e;
   }
 
   .rating-value {

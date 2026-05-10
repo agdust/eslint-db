@@ -42,9 +42,11 @@ const rows = Object.values(rules).sort((a, b) => a.name.localeCompare(b.name));
           <td><BoolIcon value={rule.hasSuggestions} /></td>
           <td><BoolIcon value={rule.requiresTypeChecking} /></td>
           <td class="wrap">
-            {rule.tags.map((tag) => (
-              <TagPill tag={tag} />
-            ))}
+            {rule.validated ? (
+              rule.tags.map((tag) => <TagPill tag={tag} />)
+            ) : (
+              <span class="unvalidated">&mdash;</span>
+            )}
           </td>
         </tr>
       ))}
@@ -56,6 +58,10 @@ const rows = Object.values(rules).sort((a, b) => a.name.localeCompare(b.name));
   .table-deprecated {
     background: #fff0f0;
     border-radius: 8px;
+  }
+
+  .unvalidated {
+    color: var(--text-muted);
   }
 
   @media (prefers-color-scheme: dark) {

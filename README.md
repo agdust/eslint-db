@@ -138,6 +138,14 @@ interface RuleData {
   docs: string;                       // Documentation URL
 ```
 
+**Curatorial gate** — every rule carries a single boolean that tells consumers whether the curated fields below have been human-reviewed:
+
+```typescript
+  validated: boolean;                 // Default false. Hide curated info if false.
+```
+
+When `validated` is `false`, consumers (UIs, configurators, AI agents) should treat `tags`, `rates`, and any `RuleRelationship` involving the rule as not-yet-trusted and avoid surfacing them to end users. New scaffolds and any LLM-generated content default to `false` until a human flips it to `true`.
+
 **Curated fields** require human judgment and are nullable until assessed:
 
 ```typescript
