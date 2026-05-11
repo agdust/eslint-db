@@ -1,6 +1,5 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import TypeBadge from "../../../components/TypeBadge.astro";
 import SetBadge from "../../../components/SetBadge.astro";
 import TagPill from "../../../components/TagPill.astro";
 import BoolIcon from "../../../components/BoolIcon.astro";
@@ -115,34 +114,37 @@ const hasRates =
     rule.rates.consensus !== null ||
     rule.rates.reliability !== null);
 
-const ratingRows: { label: string; value: number | null; description: string }[] =
-  hasRates
-    ? [
-        {
-          label: "Simplicity",
-          value: rule.rates.simplicity,
-          description:
-            "1 = cross-file analysis / data flow, 5 = bans a single AST pattern",
-        },
-        {
-          label: "Usefulness",
-          value: rule.rates.usefulness,
-          description: "1 = formatting nitpick, 5 = catches crashing bugs",
-        },
-        {
-          label: "Consensus",
-          value: rule.rates.consensus,
-          description:
-            "1 = perennial source of arguments, 5 = no one disputes it",
-        },
-        {
-          label: "Reliability",
-          value: rule.rates.reliability,
-          description:
-            "1 = heuristic-heavy, frequent false positives, 5 = always right, zero false positives",
-        },
-      ]
-    : [];
+const ratingRows: {
+  label: string;
+  value: number | null;
+  description: string;
+}[] = hasRates
+  ? [
+      {
+        label: "Simplicity",
+        value: rule.rates.simplicity,
+        description:
+          "1 = cross-file analysis / data flow, 5 = bans a single AST pattern",
+      },
+      {
+        label: "Usefulness",
+        value: rule.rates.usefulness,
+        description: "1 = formatting nitpick, 5 = catches crashing bugs",
+      },
+      {
+        label: "Consensus",
+        value: rule.rates.consensus,
+        description:
+          "1 = perennial source of arguments, 5 = no one disputes it",
+      },
+      {
+        label: "Reliability",
+        value: rule.rates.reliability,
+        description:
+          "1 = heuristic-heavy, frequent false positives, 5 = always right, zero false positives",
+      },
+    ]
+  : [];
 ---
 
 <Base title={`${pluginKey}/${ruleName}`}>
@@ -179,19 +181,12 @@ const ratingRows: { label: string; value: number | null; description: string }[]
   <div class="rule-detail-grid">
     <dl class="props-list">
       <div class="prop-row">
-        <dt>Type</dt>
-        <dd><TypeBadge type={rule.eslintType} /></dd>
+        <dt>Config set</dt>
+        <dd>
+          {rule.belongsToSet && <SetBadge set={rule.belongsToSet} />}
+          {!rule.belongsToSet && <BoolIcon value={false} />}
+        </dd>
       </div>
-      {
-        rule.belongsToSet && (
-          <div class="prop-row">
-            <dt>Config set</dt>
-            <dd>
-              <SetBadge set={rule.belongsToSet} />
-            </dd>
-          </div>
-        )
-      }
       <div class="prop-row">
         <dt>Autofix</dt>
         <dd><BoolIcon value={rule.hasAutoFix} /></dd>
