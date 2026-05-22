@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/jest-community/eslint-plugin-jest/blob/v29.15.2/docs/rules/padding-around-before-all-blocks.md",
+  validated: false,
   tags: [tags.category.style],
   rates: {
     simplicity: 4,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-misused-new",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

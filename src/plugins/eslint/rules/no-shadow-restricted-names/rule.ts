@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://eslint.org/docs/latest/rules/no-shadow-restricted-names",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 5,

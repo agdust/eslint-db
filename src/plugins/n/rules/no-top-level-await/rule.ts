@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-top-level-await.md",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

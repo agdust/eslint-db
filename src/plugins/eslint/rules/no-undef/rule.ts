@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://eslint.org/docs/latest/rules/no-undef",
+  validated: false,
   tags: [tags.category.error, tags.feature.variable],
   rates: {
     simplicity: 3,

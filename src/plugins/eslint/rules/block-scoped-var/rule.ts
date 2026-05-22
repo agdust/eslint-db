@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/block-scoped-var",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 3,

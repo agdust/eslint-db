@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.style/rules/generator-star-spacing",
+  validated: false,
   tags: [tags.category.style],
   rates: {
     simplicity: 5,

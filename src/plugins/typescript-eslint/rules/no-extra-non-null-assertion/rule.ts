@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-extra-non-null-assertion",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 4,

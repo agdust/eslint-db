@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/prefer-regexp-exec",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

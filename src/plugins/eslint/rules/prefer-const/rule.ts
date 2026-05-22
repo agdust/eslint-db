@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/prefer-const",
+  validated: false,
   tags: [tags.category.bestPractice, tags.feature.variable],
   rates: {
     simplicity: 4,

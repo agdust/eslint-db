@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-unsafe-declaration-merging",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 4,

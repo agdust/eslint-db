@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-unnecessary-type-assertion",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 3,

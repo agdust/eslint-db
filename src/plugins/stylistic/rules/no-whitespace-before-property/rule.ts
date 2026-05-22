@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.style/rules/no-whitespace-before-property",
+  validated: false,
   tags: [tags.category.style],
   rates: {
     simplicity: 5,

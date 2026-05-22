@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/no-deprecated",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 3,

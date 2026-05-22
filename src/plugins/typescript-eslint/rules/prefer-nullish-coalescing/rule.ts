@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/prefer-nullish-coalescing",
+  validated: false,
   tags: [tags.category.bugPrevention, tags.scope.typescript],
   rates: {
     simplicity: 3,

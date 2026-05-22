@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 3,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://eslint.org/docs/latest/rules/no-unsafe-finally",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

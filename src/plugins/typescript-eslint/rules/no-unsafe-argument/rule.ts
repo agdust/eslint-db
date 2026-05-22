@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-unsafe-argument",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 3,

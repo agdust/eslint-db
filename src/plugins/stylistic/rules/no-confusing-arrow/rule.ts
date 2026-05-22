@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.style/rules/no-confusing-arrow",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 5,

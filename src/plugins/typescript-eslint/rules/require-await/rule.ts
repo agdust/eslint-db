@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/require-await",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 3,

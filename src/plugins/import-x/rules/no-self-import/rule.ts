@@ -12,10 +12,11 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/no-self-import.md",
+  validated: true,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,
-    usefulness: 4,
+    usefulness: 5,
     consensus: 5,
     reliability: 5,
   },

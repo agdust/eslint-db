@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/html-closing-bracket-newline.html",
+  validated: false,
   tags: [tags.category.style],
   rates: {
     simplicity: 4,

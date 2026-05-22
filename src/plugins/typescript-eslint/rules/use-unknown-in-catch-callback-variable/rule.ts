@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/use-unknown-in-catch-callback-variable",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 4,

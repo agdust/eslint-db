@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/ban-ts-comment",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 5,

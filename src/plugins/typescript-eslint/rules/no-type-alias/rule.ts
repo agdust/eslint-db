@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-type-alias",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 4,

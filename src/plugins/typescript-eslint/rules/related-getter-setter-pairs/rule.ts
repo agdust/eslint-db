@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/related-getter-setter-pairs",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

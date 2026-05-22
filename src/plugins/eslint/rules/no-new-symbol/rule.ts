@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-new-symbol",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 5,

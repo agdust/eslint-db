@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.style/rules/no-mixed-operators",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 5,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-script-url",
+  validated: false,
   tags: [tags.category.security],
   rates: {
     simplicity: 4,

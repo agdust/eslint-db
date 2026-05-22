@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/eslint-community/eslint-plugin-promise/blob/main/docs/rules/valid-params.md",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

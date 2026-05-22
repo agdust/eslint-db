@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/no-deprecated-slot-scope-attribute.html",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 3,

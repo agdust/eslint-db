@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/prefer-namespace-keyword",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 5,

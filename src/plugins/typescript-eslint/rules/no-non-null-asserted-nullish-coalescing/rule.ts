@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/no-non-null-asserted-nullish-coalescing",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 4,

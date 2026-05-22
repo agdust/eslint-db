@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/no-empty-function",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 5,

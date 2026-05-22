@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/prefer-literal-enum-member",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 5,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-floating-promises",
+  validated: false,
   tags: [tags.category.error, tags.scope.typescript, tags.feature.async],
   rates: {
     simplicity: 3,

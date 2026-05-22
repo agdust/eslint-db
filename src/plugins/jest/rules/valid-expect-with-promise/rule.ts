@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://github.com/jest-community/eslint-plugin-jest/blob/v29.15.2/docs/rules/valid-expect-with-promise.md",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 3,

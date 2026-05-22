@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/promise-function-async",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

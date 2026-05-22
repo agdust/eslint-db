@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/consistent-type-imports",
+  validated: false,
   tags: [tags.category.convention, tags.scope.typescript, tags.feature.import],
   rates: {
     simplicity: 3,

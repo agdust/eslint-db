@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-unsafe-assignment",
+  validated: false,
   tags: [tags.category.bugPrevention, tags.scope.typescript, tags.feature.type],
   rates: {
     simplicity: 3,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-unnecessary-qualifier",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

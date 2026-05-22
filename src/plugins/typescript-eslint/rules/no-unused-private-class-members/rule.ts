@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-unused-private-class-members",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 3,

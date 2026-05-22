@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/no-unnecessary-boolean-literal-compare",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

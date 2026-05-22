@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-unused-vars",
+  validated: false,
   tags: [tags.category.bugPrevention, tags.scope.typescript, tags.feature.variable],
   rates: {
     simplicity: 3,

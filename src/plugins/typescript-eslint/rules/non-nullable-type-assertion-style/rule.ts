@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/non-nullable-type-assertion-style",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 3,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://eslint.vuejs.org/rules/no-sparse-arrays.html",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

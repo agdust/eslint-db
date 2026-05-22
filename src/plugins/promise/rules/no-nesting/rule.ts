@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/eslint-community/eslint-plugin-promise/blob/main/docs/rules/no-nesting.md",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-invisible-character.html",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 4,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-unmodified-loop-condition",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 3,

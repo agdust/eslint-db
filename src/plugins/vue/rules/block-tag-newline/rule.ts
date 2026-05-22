@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/block-tag-newline.html",
+  validated: false,
   tags: [tags.category.style],
   rates: {
     simplicity: 5,

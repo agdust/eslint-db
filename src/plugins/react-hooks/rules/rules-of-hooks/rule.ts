@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://react.dev/reference/rules/rules-of-hooks",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 3,

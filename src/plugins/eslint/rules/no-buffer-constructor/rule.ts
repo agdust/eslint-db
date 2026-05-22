@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-buffer-constructor",
+  validated: false,
   tags: [tags.category.error, tags.category.security],
   rates: {
     simplicity: 5,

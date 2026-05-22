@@ -13,6 +13,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/new-parens",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 5,

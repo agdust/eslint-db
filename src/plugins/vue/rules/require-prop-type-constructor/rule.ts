@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/require-prop-type-constructor.html",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 4,

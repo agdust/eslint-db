@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-implied-eval",
+  validated: false,
   tags: [tags.category.bugPrevention, tags.category.security, tags.scope.typescript],
   rates: {
     simplicity: 4,

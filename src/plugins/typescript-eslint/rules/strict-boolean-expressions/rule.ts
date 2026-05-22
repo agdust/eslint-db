@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/strict-boolean-expressions",
+  validated: false,
   tags: [tags.category.bestPractice, tags.scope.typescript],
   rates: {
     simplicity: 3,

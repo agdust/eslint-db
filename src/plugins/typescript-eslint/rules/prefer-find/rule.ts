@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.stylistic,
   docs: "https://typescript-eslint.io/rules/prefer-find",
+  validated: false,
   tags: [tags.category.performance],
   rates: {
     simplicity: 4,

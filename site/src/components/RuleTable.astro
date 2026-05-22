@@ -4,60 +4,89 @@ import TypeBadge from "./TypeBadge.astro";
 import TagPill from "./TagPill.astro";
 import BoolIcon from "./BoolIcon.astro";
 
-interface Props {
+interface Section {
+  title: string;
   rules: Record<string, RuleData>;
-  pluginKey: string;
   variant?: "deprecated";
 }
 
-const { rules, pluginKey, variant } = Astro.props;
+interface Props {
+  sections: Section[];
+  pluginKey: string;
+}
 
-const rows = Object.values(rules).sort((a, b) => a.name.localeCompare(b.name));
+const { sections, pluginKey } = Astro.props;
+
+const visibleSections = sections
+  .filter((s) => Object.keys(s.rules).length > 0)
+  .map((s) => ({
+    ...s,
+    rows: Object.values(s.rules).sort((a, b) => a.name.localeCompare(b.name)),
+  }));
+
+const COLUMNS = 7;
 ---
 
-<div class:list={["table-wrap", { "table-deprecated": variant === "deprecated" }]}>
+<div class="table-wrap">
   <table>
-    <thead>
-      <tr>
-        <th>Rule</th>
-        <th>Description</th>
-        <th>Type</th>
-        <th>Fix</th>
-        <th>Suggest</th>
-        <th>Types</th>
-        <th>Tags</th>
-      </tr>
-    </thead>
-    <tbody>
-      {rows.map((rule) => (
-        <tr>
-          <td>
-            <a href={`/plugins/${pluginKey}/${rule.name}`}>
-              {rule.name}
-            </a>
-          </td>
-          <td class="wrap">{rule.description}</td>
-          <td><TypeBadge type={rule.eslintType} /></td>
-          <td><BoolIcon value={rule.hasAutoFix} /></td>
-          <td><BoolIcon value={rule.hasSuggestions} /></td>
-          <td><BoolIcon value={rule.requiresTypeChecking} /></td>
-          <td class="wrap">
-            {rule.validated ? (
-              rule.tags.map((tag) => <TagPill tag={tag} />)
-            ) : (
-              <span class="unvalidated">&mdash;</span>
-            )}
-          </td>
+    {visibleSections.map((section) => (
+      <tbody class:list={["rule-section", { "rule-section-deprecated": section.variant === "deprecated" }]}>
+        <tr class="rule-section-heading">
+          <th colspan={COLUMNS}><h2>{section.title}</h2></th>
         </tr>
-      ))}
-    </tbody>
+        <tr class="rule-column-headings">
+          <th>Rule</th>
+          <th>Description</th>
+          <th>Type</th>
+          <th>Fix</th>
+          <th>Suggest</th>
+          <th>Types</th>
+          <th>Tags</th>
+        </tr>
+        {section.rows.map((rule) => (
+          <tr>
+            <td>
+              <a href={`/plugins/${pluginKey}/${rule.name}`}>
+                {rule.name}
+              </a>
+            </td>
+            <td class="wrap">{rule.description}</td>
+            <td><TypeBadge type={rule.eslintType} /></td>
+            <td><BoolIcon value={rule.hasAutoFix} /></td>
+            <td><BoolIcon value={rule.hasSuggestions} /></td>
+            <td><BoolIcon value={rule.requiresTypeChecking} /></td>
+            <td class="wrap">
+              {rule.validated ? (
+                rule.tags.map((tag) => <TagPill tag={tag} />)
+              ) : (
+                <span class="unvalidated">&mdash;</span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    ))}
   </table>
 </div>
 
 <style>
-  .table-deprecated {
+  .rule-section-heading th {
+    background: var(--bg);
+    border-bottom: none;
+    padding: 0;
+    position: static;
+  }
+
+  .rule-section-heading h2 {
+    margin: 0;
+  }
+
+  .rule-section + .rule-section .rule-section-heading th {
+    padding-top: var(--block-gap);
+  }
+
+  .rule-section-deprecated tr:not(.rule-section-heading) {
     background: #fff0f0;
-    border-radius: 8px;
   }
 
   .unvalidated {
@@ -65,7 +94,7 @@ const rows = Object.values(rules).sort((a, b) => a.name.localeCompare(b.name));
   }
 
   @media (prefers-color-scheme: dark) {
-    .table-deprecated {
+    .rule-section-deprecated tr:not(.rule-section-heading) {
       background: #2a1818;
     }
   }

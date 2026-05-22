@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/unified-signatures",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

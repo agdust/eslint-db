@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.strict,
   docs: "https://typescript-eslint.io/rules/no-invalid-void-type",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

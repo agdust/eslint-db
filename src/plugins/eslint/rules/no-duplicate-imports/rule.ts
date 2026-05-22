@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-duplicate-imports",
+  validated: false,
   tags: [tags.category.convention, tags.feature.import],
   rates: {
     simplicity: 4,

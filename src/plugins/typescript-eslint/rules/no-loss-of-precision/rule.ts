@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-loss-of-precision",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

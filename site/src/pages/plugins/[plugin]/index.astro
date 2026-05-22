@@ -36,8 +36,12 @@ for (const [name, rule] of Object.entries(plugin.rules)) {
 }
 
 const hasRecommended = Object.keys(recommendedRules).length > 0;
-const hasNormal = Object.keys(normalRules).length > 0;
-const hasDeprecated = Object.keys(deprecatedRules).length > 0;
+
+const sections = [
+  { title: "Recommended rules", rules: recommendedRules },
+  { title: hasRecommended ? "Optional rules" : "Rules", rules: normalRules },
+  { title: "Deprecated rules", rules: deprecatedRules, variant: "deprecated" as const },
+];
 ---
 
 <Base title={plugin.name}>
@@ -53,24 +57,5 @@ const hasDeprecated = Object.keys(deprecatedRules).length > 0;
     </div>
   </div>
 
-  {hasRecommended && (
-    <>
-      <h2>Recommended rules</h2>
-      <RuleTable rules={recommendedRules} pluginKey={pluginKey} />
-    </>
-  )}
-
-  {hasNormal && (
-    <>
-      <h2>{hasRecommended ? "Optional rules" : "Rules"}</h2>
-      <RuleTable rules={normalRules} pluginKey={pluginKey} />
-    </>
-  )}
-
-  {hasDeprecated && (
-    <>
-      <h2>Deprecated rules</h2>
-      <RuleTable rules={deprecatedRules} pluginKey={pluginKey} variant="deprecated" />
-    </>
-  )}
+  <RuleTable sections={sections} pluginKey={pluginKey} />
 </Base>

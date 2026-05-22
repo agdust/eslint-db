@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-undef-init",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

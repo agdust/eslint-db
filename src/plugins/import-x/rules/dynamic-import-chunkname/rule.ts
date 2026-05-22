@@ -3,7 +3,8 @@ import { tags, eslintTypes } from "../../../../types.js";
 
 export const rule: RuleData = {
   name: "dynamic-import-chunkname",
-  description: "Enforce a leading comment with the webpackChunkName for dynamic imports.",
+  description:
+    "Enforce a leading comment with the webpackChunkName for dynamic imports.",
   eslintType: eslintTypes.suggestion,
   isDeprecated: false,
   replacedBy: [],
@@ -12,6 +13,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://github.com/un-ts/eslint-plugin-import-x/blob/v4.16.2/docs/rules/dynamic-import-chunkname.md",
+  validated: true,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

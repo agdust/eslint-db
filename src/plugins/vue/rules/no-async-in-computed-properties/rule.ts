@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/no-async-in-computed-properties.html",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-array-delete",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 5,

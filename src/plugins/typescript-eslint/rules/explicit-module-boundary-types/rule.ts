@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/explicit-module-boundary-types",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 3,

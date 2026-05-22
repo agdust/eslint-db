@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/require-await",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 4,

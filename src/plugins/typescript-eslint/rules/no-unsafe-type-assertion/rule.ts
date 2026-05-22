@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-unsafe-type-assertion",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 3,

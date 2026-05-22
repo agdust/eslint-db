@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: true,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/naming-convention",
+  validated: false,
   tags: [tags.category.convention, tags.scope.typescript],
   rates: {
     simplicity: 2,

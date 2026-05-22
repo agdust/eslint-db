@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-restricted-properties",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 4,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-magic-numbers",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 5,

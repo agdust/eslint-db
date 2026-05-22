@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/no-invalid-this",
+  validated: false,
   tags: [tags.category.bugPrevention],
   rates: {
     simplicity: 3,

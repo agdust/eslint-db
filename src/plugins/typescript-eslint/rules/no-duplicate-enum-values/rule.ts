@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: sets.recommended,
   docs: "https://typescript-eslint.io/rules/no-duplicate-enum-values",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 5,

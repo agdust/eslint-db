@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.org/docs/latest/rules/brace-style",
+  validated: false,
   tags: [tags.category.style],
   rates: {
     simplicity: 5,

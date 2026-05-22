@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/sort-keys.html",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

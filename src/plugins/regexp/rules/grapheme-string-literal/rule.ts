@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://ota-meshi.github.io/eslint-plugin-regexp/rules/grapheme-string-literal.html",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 3,

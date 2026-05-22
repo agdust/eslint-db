@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/static-class-names-order.html",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 4,

@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/no-shadow",
+  validated: false,
   tags: [tags.category.bugPrevention, tags.scope.typescript, tags.feature.variable],
   rates: {
     simplicity: 3,

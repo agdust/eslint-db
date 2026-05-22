@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/require-slots-as-functions.html",
+  validated: false,
   tags: [tags.category.error],
   rates: {
     simplicity: 4,

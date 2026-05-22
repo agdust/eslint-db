@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://eslint.vuejs.org/rules/require-default-prop.html",
+  validated: false,
   tags: [tags.category.bestPractice],
   rates: {
     simplicity: 4,

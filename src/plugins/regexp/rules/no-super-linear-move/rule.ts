@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://ota-meshi.github.io/eslint-plugin-regexp/rules/no-super-linear-move.html",
+  validated: false,
   tags: [tags.category.performance, tags.category.security],
   rates: {
     simplicity: 4,

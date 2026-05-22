@@ -12,6 +12,7 @@ export const rule: RuleData = {
   requiresTypeChecking: false,
   belongsToSet: null,
   docs: "https://typescript-eslint.io/rules/init-declarations",
+  validated: false,
   tags: [tags.category.convention],
   rates: {
     simplicity: 5,
